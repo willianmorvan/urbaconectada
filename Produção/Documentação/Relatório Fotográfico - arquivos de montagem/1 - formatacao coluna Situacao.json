@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "elmType": "div",
+  "style": {
+    "display": "inline-block",
+    "padding": "2px 12px",
+    "border-radius": "12px",
+    "font-weight": "600",
+    "background-color": "=if(@currentField == 'Respondeu', '#E6F2EC', if(@currentField == 'Atrasada', '#FBE9E7', '#FFF1DE'))",
+    "color": "=if(@currentField == 'Respondeu', '#2F8A5F', if(@currentField == 'Atrasada', '#C8473B', '#9A5B0C'))"
+  },
+  "txtContent": "@currentField"
+}
