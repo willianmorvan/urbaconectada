@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="pt-BR">
+<!-- MRV-CLASSIFICACAO: USO-INTERNO -->
+<head>
+<meta charset="utf-8">
+<meta name="mrv-classificacao" content="uso-interno">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apuração de Obras (CÓPIA DE TESTE: banco leve)</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon-urba.svg">
+<link rel="stylesheet" href="css/apuracao.css">
+<link rel="stylesheet" href="css/clean-layout.css">
+<link rel="stylesheet" href="css/tema-site.css">
+<link rel="stylesheet" href="css/resumo.css">
+<link rel="stylesheet" href="../../css/faixa-urba.css">
+<style>
+.ecossistema-back{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 12px;border-radius:10px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none;font:700 13px/1 "Segoe UI",sans-serif;white-space:nowrap;transition:.18s ease}
+.ecossistema-back:hover{background:rgba(255,255,255,.18)}
+@media (max-width:900px){.ecossistema-back{height:30px;padding:0 10px;font-size:12px}}
+/* melhorias do teste crítico (04/12/2026) */
+tr.fixada td{background-image:linear-gradient(rgba(223,163,86,.10),rgba(223,163,86,.10))}
+tr.fixada td.fx1{box-shadow:inset 3px 0 0 #DFA356}
+.selo__tag--velho,.menu__velho{background:#FDECEA;color:#B3261E;border:1px solid #F2B8B5;border-radius:100px;padding:2px 8px;font-size:11px;font-weight:700;text-transform:none;letter-spacing:0}
+.menu__velho{display:inline-block;margin-top:6px}
+.chip.velho{background:#FDECEA;color:#B3261E}
+.chip.pend{background:#FFF4E0;color:#9A5B00}
+.obra-item__velho{display:block;color:#B3261E;font-size:11.5px;font-weight:600}
+.kpis--nav .kpi[data-filtro]{cursor:pointer}
+</style>
+</head>
+<body class="tela-abertura">
+<script>
+  // Entrada iniciada pela Central: oculta a capa antes de carregar os scripts.
+  // 04/12/2026: abrindo direto (sem ?origem=central) também vai para a escolha da obra, sem a capa "Iniciar".
+  document.body.className = 'tela-selecao';
+</script>
+<!-- ===================== TELA DE ABERTURA ===================== -->
+<section id="telaAbertura" class="abertura">
+  <a href="../../index.html" class="ecossistema-back ecossistema-back--tela" title="Voltar à Central">← Central</a>
+  <div class="abertura__conteudo">
+    <img class="abertura__logo" alt="Urba" src="assets/urba-logo.png">
+    <h1 class="abertura__titulo">Ferramenta para apuração das obras</h1>
+    <p class="abertura__sub">Planejamento e Controle</p>
+    <button class="btn-iniciar" id="btnIniciar">Iniciar</button>
+    <p class="abertura__status" id="stAbertura">&nbsp;</p>
+  </div>
+</section>
+
+<!-- ===================== CONEXÃO DAS PASTAS (primeira vez) ===================== -->
+<section id="telaMenu" class="abertura">
+  <a href="../../index.html" class="ecossistema-back ecossistema-back--tela" title="Voltar à Central">← Central</a>
+  <div class="menu">
+    <img class="conexao__logo" alt="Urba" src="assets/urba-logo.png">
+    <div class="menu__obra"><span class="menu__rot">Obra</span><h1 id="menuObra"></h1><span class="selo__tag" id="menuTag"></span><span class="menu__velho" id="menuExtVelha" hidden></span></div>
+    <div class="menu__cards">
+      <button class="menu-card" data-vista="apuracao">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 17l3 3 6-6M16 29l3 3 6-6M29 18h4M29 30h4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="menu-card__tit">Apuração</span>
+        <span class="menu-card__txt">Classificar os lançamentos: mês, categoria, divisões e linhas provisórias</span>
+        <span class="menu-card__info" id="menuInfoApu"></span>
+      </button>
+      <button class="menu-card" data-vista="resumo">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="11" y="24" width="6" height="12" rx="1.5" fill="currentColor"/><rect x="21" y="14" width="6" height="22" rx="1.5" fill="currentColor"/><rect x="31" y="19" width="6" height="17" rx="1.5" fill="currentColor"/></svg>
+        <span class="menu-card__tit">Resumo</span>
+        <span class="menu-card__txt">Valor de cada categoria por mês, com ou sem os provisórios</span>
+        <span class="menu-card__info" id="menuInfoRes"></span>
+      </button>
+    </div>
+    <a href="#" class="menu__trocar" id="menuTrocar">Trocar obra</a>
+  </div>
+</section>
+
+<section id="telaConexao" class="abertura">
+  <a href="../../index.html" class="ecossistema-back ecossistema-back--tela" title="Voltar à Central">← Central</a>
+  <div class="conexao">
+    <img class="conexao__logo" alt="Urba" src="assets/urba-logo.png">
+    <div class="conexao__card">
+      <h2 class="conexao__titulo">Conecte suas pastas</h2>
+      <p class="conexao__texto">Só na primeira vez. A ferramenta guarda o caminho e, nas próximas vezes, basta clicar em <b>Iniciar</b>.</p>
+      <div class="procura">
+        <button class="btn btn--laranja" id="btnProcurar">Procurar as pastas automaticamente</button>
+        <span>Escolha uma pasta <b>de cima</b> (ex.: o seu OneDrive). A ferramenta encontra nela a pasta com Categorias, Extrações e Apurações e, se ela mudar de lugar, encontra novamente automaticamente. Para escolher uma por uma, use <b>Trocar</b> abaixo.</span>
+      </div>
+      <div class="pasta">
+        <span class="pt" id="ptPB"></span>
+        <div class="pasta__txt"><b>Categorias</b><span>Pasta que contém as categorias e o de-para</span><span class="pasta__st" id="stPB">não conectada</span></div>
+        <button class="btn btn--sec" id="btnPB">Conectar</button><button class="btn" id="btnLibPB" hidden>Liberar acesso</button>
+      </div>
+      <div class="pasta">
+        <span class="pt" id="ptPE"></span>
+        <div class="pasta__txt"><b>Extrações</b><span>Pasta onde ficam todas as extrações do SAP</span><span class="pasta__st" id="stPE">não conectada</span></div>
+        <button class="btn btn--sec" id="btnPE">Conectar</button><button class="btn" id="btnLibPE" hidden>Liberar acesso</button>
+      </div>
+      <div class="pasta">
+        <span class="pt" id="ptPA"></span>
+        <div class="pasta__txt"><b>Apurações</b><span>Pasta para extração das apurações</span><span class="pasta__st" id="stPA">não conectada</span></div>
+        <button class="btn btn--sec" id="btnPA">Conectar</button><button class="btn" id="btnLibPA" hidden>Liberar acesso</button>
+      </div>
+      <div class="conexao__rod">
+        <a href="#" id="lnkAvulso">Abrir um arquivo avulso</a>
+        <button class="btn btn--laranja btn--grande" id="btnContinuar" disabled>Continuar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TELA DE EDIÇÃO ===================== -->
+<div id="telaEdicao" data-vista="apuracao" class="tem-faixa">
+<div class="faixa-urba"><a class="faixa-urba__logo" href="https://www.urba.com.br" target="_blank" rel="noopener" title="Site da Urba"><img src="../../assets/urba-logo-branco.svg" alt="Urba"></a><span class="faixa-urba__sep"></span><span class="faixa-urba__trilha"><a href="../../index.html">Planejamento e Controle</a> › <span class="faixa-urba__nome">Apuração de Custos</span></span><span class="faixa-urba__tag">EM DESENVOLVIMENTO</span><span class="faixa-urba__esp"></span><a class="faixa-urba__voltar" href="../../index.html" title="Voltar à Central">← Central</a></div>
+<header class="masthead"><div class="masthead__inner">
+  <a href="../../index.html" class="ecossistema-back" title="Voltar à central">← Central</a>
+  <img class="masthead__logo" alt="Urba" src="assets/urba-logo-cor.svg">
+  <div class="masthead__centro">
+    <span class="masthead__titulo masthead__titulo--peq">Ferramenta para apuração das obras</span>
+    <div class="seg" id="segVista">
+      <button data-vista="apuracao" class="ativo">Apuração</button>
+      <button data-vista="resumo">Resumo</button>
+    </div>
+  </div>
+  <div class="masthead__dir">
+    <div class="selo" id="boxObra">
+      <span class="selo__rot">Obra</span>
+      <span class="selo__obra" id="nomeObra"></span>
+      <select id="selObra" hidden></select>
+      <span class="selo__tag" id="tagRev"></span>
+      <span class="selo__tag selo__tag--velho" id="tagExtVelha" hidden></span>
+    </div>
+    <div class="acoes acoes--limpo">
+      <button class="btn-topo" id="btnTrocar">Trocar obra</button>
+      <button class="btn-topo" id="btnExcel" title="Baixa a apuração e o Resumo em Excel (pasta Downloads): painel, tabela dinâmica e dados">⇩ Exportar Excel</button>
+      <button class="btn-topo btn-topo--forte" id="btnExportar" data-uc-editar>Salvar apuração</button>
+      <div class="mais" id="boxMais">
+        <button class="btn-topo btn-topo--mais" id="btnMais" title="Mais ações" aria-haspopup="true">⋯</button>
+        <div class="mais__menu" id="menuMais" hidden>
+          <div id="acoesBase">
+            <button id="btnVerificar"><b>🔎 Verificar novidades</b><span>Confere se chegou extração nova ou se as bases mudaram (não roda automaticamente)</span></button>
+            <button id="btnAtualizar"><b>↻ Atualizar</b><span>Relê as extrações e as bases sem perder o que você já fez</span></button>
+            <button id="btnNovaExt"><b>+ Nova extração</b><span>Coloca um relatório do SAP na pasta Extrações</span></button>
+          </div>
+          <button id="btnPastasMais"><b>Trocar pastas</b><span>Procurar as pastas automaticamente ou trocar Categorias, Extrações e Apurações</span></button>
+          <button id="btnDPMais"><b>De-Para</b><span>Cadastrar nomes de projetos e obras</span></button>
+          <div class="mais__sep">Cargas antigas</div>
+          <button id="btnImpAnt"><b>⇪ Apuração anterior</b><span>Traz mês e categoria de uma planilha antiga. A Carga inicial da Central já faz isso.</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<nav class="nav" id="navApp"><div class="nav__inner">
+  <div class="nav__abas" id="abas"></div>
+  <div class="filtro-mes filtros-pop">
+    <button class="pilula pilula--filtros" id="btnFiltros" title="Filtros de situação das linhas">Filtros ▾</button>
+    <div class="popover popover--filtros" id="popFiltros" hidden>
+      <div class="pc-tit">Filtrar linhas <span class="muted">· clique escolhe um · Ctrl+clique combina</span></div>
+      <div class="situacao situacao--pop" id="situacao"></div>
+      <div class="pc-rod"><span class="muted" id="filtrosResumo"></span><button class="btn btn--sec btn--peq" id="filtrosLimpar">Limpar filtros</button></div>
+    </div>
+  </div>
+  <span class="filtros-ativos" id="filtrosAtivos"></span>
+  <div class="filtro">
+    <span class="filtro__rot">Filtrar</span>
+    <input type="search" id="busca" placeholder="Buscar doc, fornecedor, texto, material…">
+    <button class="pilula pilula--foco" id="pilFoco" hidden title="Volta ao Resumo no mesmo ponto em que você estava"></button>
+    <button class="pilula pilula--revisar" id="pilRevisar" hidden></button>
+    <button class="pilula pilula--colf" id="pilColFiltros" hidden></button>
+    <div class="filtro-mes"><button class="pilula" id="btnColunas" title="Mostrar, esconder e reordenar colunas">Colunas ▾</button>
+      <div class="popover popover--cols" id="popColunas" hidden>
+        <div class="pc-tit">Colunas da tabela <span class="muted">(ficam salvas neste navegador)</span></div>
+        <div id="pcLista"></div>
+        <div class="pc-rod"><span class="muted">Dica: também é possível arrastar o título da coluna.</span><button class="btn btn--sec btn--peq" id="pcPadrao">Restaurar padrão</button></div>
+      </div>
+    </div>
+    <span class="nav__sep"></span>
+    <button class="pilula pilula--base" id="btnCats" title="Categorias finais e denominações finais (BD_Categorias)">Categorias</button>
+    <button class="pilula pilula--base" id="btnDP" title="Cadastrar nomes no De-Para" hidden>De-Para</button>
+    <button class="btn-ajuda" data-ajuda="dlgAjudaApu" title="Manual da Apuração: como usar cada função">?</button>
+<button class="btn-ui" id="uiDensidade" type="button" aria-pressed="true" title="Alternar linhas compactas / normais">▤ Compacto</button>
+<button class="btn-ui" id="uiFoco" type="button" aria-pressed="false" title="Ampliar a tabela">⛶ Expandir</button>
+  </div>
+</div></nav>
+<div class="faixa faixa--obj" id="faixaObj" hidden>
+  <span id="faixaObjTxt"></span>
+  <button class="btn" id="faixaObjBtn">Incluir nas categorias</button>
+  <button class="faixa__x" id="faixaObjX" title="Agora não">✕</button>
+</div>
+<div class="popcol" id="popCol" hidden>
+  <div class="popcol__tit" id="fcTit"></div>
+  <div class="popcol__ord"><button data-ordem="asc">↑ Ordenar do menor para o maior</button><button data-ordem="desc">↓ Do maior para o menor</button></div>
+  <input type="search" id="fcBusca" class="campo campo--largo" placeholder="Pesquisar…">
+  <div class="popcol__lista" id="fcLista"></div>
+  <div class="popcol__rod"><button class="btn btn--sec" id="fcLimpar">Limpar filtro</button><button class="btn" id="fcOk">OK</button></div>
+</div>
+<div class="faixa" id="faixa" hidden>
+  <span id="faixaTxt"></span>
+  <button class="btn btn--laranja" id="faixaBtn">↻ Atualizar agora</button>
+  <button class="faixa__x" id="faixaX" title="Fechar">✕</button>
+</div>
+
+<main>
+  <section id="app" style="display:flex;flex-direction:column;gap:18px">
+    <div class="kpis" id="totais"></div>
+
+    <div class="bloco" id="lote"><div class="lote">
+      <span class="lote__qtd" id="qtdSel">0 selecionadas</span>
+      <button class="btn btn--sec" id="btnSelTodas" title="1º clique: só as pendentes · 2º clique: todas as filtradas">Selecionar pendentes</button>
+      <button class="btn btn--sec" id="btnLimparSel" title="Limpar seleção">Limpar</button>
+      <span class="lote__sep"></span>
+      <select id="loteMes"></select><button class="btn" id="btnAplMes">Aplicar mês</button>
+      <select id="loteCat"></select><button class="btn" id="btnAplCat">Aplicar categoria</button>
+      <select id="loteOO" title="Etiqueta (Obra / Outros) das linhas selecionadas"></select><button class="btn" id="btnAplOO">Aplicar</button>
+      <span class="lote__sep"></span>
+      <button class="btn btn--laranja" id="btnDividir">Dividir</button>
+      <button class="btn btn--sec" id="btnDesfazer">Remover divisão</button>
+      <span class="lote__sep"></span>
+      <button class="btn btn--prov" id="btnProv" title="Incluir uma linha manual (provisória)">+ Linha provisória</button>
+      <button class="btn btn--sec" id="btnEditProv" hidden>Editar provisória</button>
+      <button class="btn btn--sec" id="btnExcProv" hidden>Excluir provisória</button>
+      <button class="btn btn--auto" id="btnConfAuto" hidden title="Confirma a categoria que veio automática pela Denominação de objeto">✓ Confirmar categoria</button>
+      <button class="btn btn--alt" id="btnConferir" hidden title="Tira a marca ALTERADA das linhas selecionadas">✓ Conferir alteração</button>
+      <span class="lote__sep"></span>
+      <button class="btn btn--sec btn--icone" id="btnUndo" title="Desfazer (Ctrl+Z)" aria-label="Desfazer">↶</button>
+      <button class="btn btn--sec btn--icone" id="btnRedo" title="Refazer (Ctrl+Y)" aria-label="Refazer">↷</button>
+    </div></div>
+
+    <div class="tabela-wrap"><table class="tab">
+      <thead><tr id="cab"></tr></thead>
+      <tbody id="corpo"></tbody>
+    </table></div>
+    <div class="pager">
+      <span id="infoPag"></span>
+      <button class="btn btn--sec" id="pgAnt">◀ Anterior</button>
+      <button class="btn btn--sec" id="pgProx">Próxima ▶</button>
+    </div>
+  </section>
+  <section id="resumo">
+    <div class="res-topo" id="resTopo">
+    <div class="res-topo__tira"><button type="button" class="res-btn res-topo__btn" id="resTopoBtn" aria-expanded="true">▴ Recolher filtros e painel</button><button type="button" class="res-topo__resumo" id="resTopoResumo" title="Clique para mostrar os filtros"></button></div>
+    <div class="res-barra">
+      <div class="res-barra__grupo">
+        <div class="filtro-mes">
+          <button class="res-btn" id="btnMeses">Meses: todos ▾</button>
+          <div class="popover" id="popMeses" hidden></div>
+        </div>
+        <div class="filtro-mes">
+          <button class="res-btn" id="btnCatsRes">Denominações e categorias: todas ▾</button>
+          <div class="popover popover--largo" id="popCats" hidden></div>
+        </div>
+        <div class="res-seg" id="resVisao" title="Como mostrar as colunas de meses">
+          <button data-visao="mes">Mensal</button><button data-visao="tri">Trimestral</button><button data-visao="ano">Anual</button>
+        </div>
+        <div class="res-fonte" id="resFontes" title="Fonte dos lançamentos que entram na apuração"></div>
+        <div class="res-fonte" id="resGrupos" title="Grupo da obra (LOTEAMENTO, CONTRAPARTIDA…): mostra só um grupo ou todos" hidden></div>
+      </div>
+      <div class="res-barra__grupo">
+        <button class="res-tog" id="btnProvRes"></button>
+        <button class="res-tog res-tog--fora" id="btnForaRes"></button>
+        <span class="res-barra__sep"></span>
+        <button class="res-btn" id="btnOrganizar" title="Montar a estrutura do Resumo desta obra: grupos, denominações finais e ordem das categorias finais">☰ Organizar estrutura</button>
+        <div class="res-seg res-seg--painel" id="resPainelModo" title="Painel de indicadores acima da tabela">
+          <span class="res-seg__rot">Painel</span><button data-painel="oculto">Oculto</button><button data-painel="faixa">Resumido</button><button data-painel="ampliado">Completo</button>
+        </div>
+        <button class="res-ico" id="uiDensidadeResumo" type="button" title="Alternar densidade da tabela">▤ Compacto</button>
+        <button class="res-ico" id="uiFocoResumo" type="button" title="Ampliar a tabela do resumo">⛶ Expandir</button>
+        <button class="btn-ajuda" data-ajuda="dlgAjudaRes" title="Manual do Resumo: como usar cada função">?</button>
+      </div>
+    </div>
+    <div id="resPainel" class="res-painel"></div>
+    </div>
+    <div class="tabela-wrap tabela-wrap--resumo"><table class="tab tab--resumo">
+      <thead id="resCab"></thead><tbody id="resCorpo"></tbody><tfoot id="resRod"></tfoot>
+    </table></div>
+    <p class="nota-res" id="resNota"></p>
+  </section>
+</main>
+
+<footer class="rodape"><div class="rodape__inner">
+  <span><b>Ferramenta para apuração das obras</b> · Planejamento e Controle · Urba</span>
+  <span>Funciona no navegador, sem instalação. Os arquivos não saem do seu computador.</span>
+</div></footer>
+</div>
+
+<!-- ===================== JANELAS ===================== -->
+<dialog id="dlgObra">
+  <div class="dlg__cab">Escolha a obra</div>
+  <div class="dlg__corpo">
+    <input type="search" id="buscaObra" class="campo campo--largo" placeholder="Buscar obra…">
+    <div id="listaObras" class="lista-obras"></div>
+    <div id="avisoObras" class="aviso-obras"></div>
+  </div>
+  <div class="dlg__rod">
+    <button class="btn btn--sec" id="btnAddExt" style="margin-right:auto">+ Adicionar extração</button>
+    <button class="btn btn--sec" id="obraCancelar">Cancelar</button>
+    <button class="btn" id="obraConfirmar" disabled>Abrir obra</button>
+  </div>
+</dialog>
+
+<dialog id="dlgNovaCat">
+  <div class="dlg__cab">Nova categoria</div>
+  <div class="dlg__corpo">
+    <p id="ncInfo" style="margin:0 0 10px"></p>
+    <label class="form__bloco">Categoria final<input id="ncNome" class="campo campo--largo" style="width:100%;box-sizing:border-box" placeholder="Nome da categoria (ex.: PAVIMENTAÇÃO - UNIQUE 2)" autocomplete="off"></label>
+    <label class="form__bloco">Denominação final<input id="ncTipo" class="campo campo--largo" style="width:100%;box-sizing:border-box" list="ncLista" placeholder="Escolha ou escreva a denominação" autocomplete="off"></label>
+    <datalist id="ncLista"></datalist>
+    <p class="muted" style="margin:10px 0 0">Ao incluir, a categoria já é gravada no banco (BD_Categorias) e usada nesta linha. Vale para esta obra.</p>
+  </div>
+  <div class="dlg__rod">
+    <button class="btn btn--sec" id="ncCancelar">Cancelar</button>
+    <button class="btn" id="ncOk">Incluir e usar</button>
+  </div>
+</dialog>
+
+<dialog id="dlgTipo">
+  <div class="dlg__cab">Outra denominação final para a linha</div>
+  <div class="dlg__corpo">
+    <p id="tipoInfo" style="margin:0 0 10px"></p>
+    <input id="tipoNome" class="campo campo--largo" style="width:100%;box-sizing:border-box" list="tipoLista" placeholder="Escreva ou escolha uma denominação final…" autocomplete="off">
+    <datalist id="tipoLista"></datalist>
+    <p class="muted" style="margin:10px 0 0">Vale só para esta linha. A denominação passa a aparecer na lista desta categoria final, nesta obra.</p>
+  </div>
+  <div class="dlg__rod">
+    <button class="btn btn--sec" id="tipoCancelar">Cancelar</button>
+    <button class="btn" id="tipoOk">Usar esta denominação</button>
+  </div>
+</dialog>
+
+<dialog id="dlgConf">
+  <div class="dlg__cab dlg__cab--alerta" id="confTitulo">Atenção</div>
+  <div class="dlg__corpo">
+    <div id="confEtapa1">
+      <p id="confTexto" style="margin:0 0 10px"></p>
+      <div class="conf-lista"><table class="tab tab--mini"><thead><tr><th>Linha</th><th>Data doc.</th><th>Nº Doc</th><th>Texto</th><th class="num">Valor</th><th id="confColAtual">Atual</th></tr></thead><tbody id="confCorpo"></tbody></table></div>
+    </div>
+    <div id="confEtapa2" hidden>
+      <p id="confPergunta" style="margin:0;font-size:15px"></p>
+    </div>
+  </div>
+  <div class="dlg__rod" id="confRod1">
+    <button class="btn btn--sec" id="confRevisar" style="margin-right:auto">Voltar e revisar essas linhas</button>
+    <button class="btn btn--sec" id="confSoVazias">Aplicar só nas vazias</button>
+    <button class="btn btn--laranja" id="confConfirmar">Confirmar</button>
+  </div>
+  <div class="dlg__rod" id="confRod2" hidden>
+    <button class="btn btn--sec" id="confNao">Não</button>
+    <button class="btn btn--laranja" id="confSim">Sim, sobrescrever</button>
+  </div>
+</dialog>
+
+<dialog id="dlgOrg" class="dlg--largo dlg-org">
+  <div class="dlg__cab">Organizar estrutura do Resumo</div>
+  <div class="dlg__corpo">
+    <p class="org-intro">Monte a estrutura da forma como o analista apresenta: <b>Grupo</b> (nível 1, opcional, ex.: LOTEAMENTO / CONTRAPARTIDA) → <b>Denominação final</b> → <b>Categoria final</b>.
+      Arraste (⋮⋮) ou use ▲▼ para mudar a ordem. Arrastar uma categoria final para outra denominação final muda a denominação dela. Fica gravado no BD_Categorias, só para esta obra.</p>
+    <div class="org-barra">
+      <button class="btn btn--sec" id="orgPlanilha" title="Lê a aba RESUMO de uma planilha de apuração do analista">Copiar do RESUMO da planilha…</button>
+      <label class="org-check"><input type="checkbox" id="orgUsarTipo"> usar também as denominações (linhas CATEGORIA) da planilha</label>
+      <span style="flex:1"></span>
+      <button class="btn btn--sec" id="orgAbrirTudo">Abrir / fechar categorias finais</button>
+      <button class="btn btn--sec" id="orgGrupoNovo">+ Novo grupo</button>
+      <input type="file" id="orgArq" accept=".xlsx,.xlsm" hidden>
+    </div>
+    <p class="org-msg" id="orgMsg"></p>
+    <div class="org-corpo" id="orgCorpo"></div>
+  </div>
+  <div class="dlg__rod">
+    <span class="muted" id="orgResumo" style="margin-right:auto"></span>
+    <button class="btn btn--sec" id="orgCancelar">Cancelar</button>
+    <button class="btn btn--laranja" id="orgSalvar">Salvar estrutura</button>
+  </div>
+</dialog>
+
+<dialog id="dlgCat" class="dlg--largo">
+  <div class="dlg__cab">Categorias finais e denominações finais</div>
+  <div class="dlg__corpo form">
+    <label class="form__linha">Obra <select id="catObra" class="campo"></select></label>
+    <div class="form__bloco"><div>Denominações finais (<span id="tiposN">0</span>)
+      <span class="muted" style="font-weight:400"> · as denominações agrupam as categorias finais no Resumo</span></div>
+      <div class="tipos-lista" id="tiposLista"></div>
+      <div class="tipos-novo"><input class="campo" id="tipoNovo" placeholder="Nova denominação final (ex.: INFRAESTRUTURA)"><button class="btn btn--sec" id="tipoAdd">+ Adicionar denominação</button></div>
+    </div>
+    <div class="form__bloco"><div>Etiquetas (Obra / Outros)
+      <span class="muted" style="font-weight:400"> · valem para todas as obras · marque as que entram no Gerencial</span></div>
+      <div class="tipos-lista" id="etqLista"></div>
+      <div class="tipos-novo"><input class="campo" id="etqNova" placeholder="Nova etiqueta (ex.: TERRENO)"><label class="etq-nova-g"><input type="checkbox" id="etqNovaG"> entra no Gerencial</label><button class="btn btn--sec" id="etqAdd">+ Adicionar etiqueta</button></div>
+    </div>
+    <div class="form__bloco"><div>Categorias finais cadastradas (<span id="catExistN">0</span>)
+      <span class="muted" style="font-weight:400"> · defina a denominação final, o grupo (LOTEAMENTO / CONTRAPARTIDA) e a etiqueta padrão de cada uma, ou remova as que não servem mais</span></div>
+      <div class="form__linha grlote"><b>Grupo em lote:</b> aplicar <input class="campo" id="grLoteGrupo" list="dlGrupos" placeholder="LOTEAMENTO, CONTRAPARTIDA…" style="width:210px"> a <select class="campo" id="grLoteTipo"></select> <button class="btn btn--sec btn--peq" id="grLoteAplicar" type="button">Aplicar</button> <span class="muted">depois clique em Salvar</span></div><div class="previa previa--cats"><table class="tab tab--mini tab--form"><thead><tr><th>Categoria final</th><th style="width:24%">Denominação final</th><th style="width:20%" title="Grupo da obra: LOTEAMENTO, CONTRAPARTIDA… Vira botão de filtro no Resumo">Grupo</th><th style="width:130px" title="Etiqueta padrão que a linha recebe ao escolher a categoria">Etiqueta</th><th style="width:90px"></th></tr></thead><tbody id="catExist"></tbody></table></div>
+    </div>
+    <div class="form__bloco">Novas categorias finais
+      <div class="cat-caixas" id="catCaixas"></div>
+      <div><button class="btn btn--sec" id="catMais">+ Adicionar categoria</button> <button class="btn btn--sec" id="catObjetos" title="Traz as denominações de objeto desta obra que ainda não são categorias">+ Trazer denominações de objeto</button> <span class="muted" style="font-weight:400">Dica: Enter numa caixa já abre a próxima.</span></div>
+    </div>
+    <div class="form__linha"><button class="btn btn--sec" id="catArquivo">Carregar arquivo…</button>
+      <span class="muted">Excel com a coluna CATEGORIA FINAL (e, se quiser, as colunas TIPO [a denominação final], OBRA e OBRA / OUTROS)</span></div>
+    <div id="catPrevia" class="previa"></div>
+    <p class="aviso-obras" id="catAvisoTipo"></p>
+    <datalist id="dlTipos"></datalist><datalist id="dlGrupos"></datalist>
+  </div>
+  <div class="dlg__rod">
+    <span id="catResumo" class="muted" style="margin-right:auto"></span>
+    <button class="btn btn--sec" id="catCancelar">Cancelar</button>
+    <button class="btn" id="catSalvar" disabled>Salvar</button>
+  </div>
+</dialog>
+
+<dialog id="dlgDP" class="dlg--largo">
+  <div class="dlg__cab">De-Para de obras</div>
+  <div class="dlg__corpo form">
+    <p style="margin:0">Liga o nome do projeto no SAP (<b>Descrição do Projeto</b>, coluna Conexão GCP) à obra (<b>Conexão BI</b>). <span class="muted" id="dpInfo"></span></p>
+    <div class="previa"><table class="tab tab--mini tab--form"><thead><tr><th></th><th>Projeto no SAP (Conexão GCP)</th><th>Obra (Conexão BI)</th><th></th><th></th></tr></thead><tbody id="dpCorpo"></tbody></table></div>
+    <div><button class="btn btn--sec" id="dpMais">+ Adicionar linha</button></div>
+    <details class="dp-cad" id="dpCadBox"><summary>Ligações cadastradas (<span id="dpCadN">0</span>) · ver e remover</summary>
+      <input type="search" class="campo campo--largo" id="dpBusca" placeholder="Buscar projeto ou obra…">
+      <div class="previa"><table class="tab tab--mini tab--form"><thead><tr><th>Projeto no SAP (Conexão GCP)</th><th>Obra (Conexão BI)</th><th style="width:90px"></th></tr></thead><tbody id="dpCad"></tbody></table></div>
+    </details>
+    <datalist id="dlObras"></datalist>
+  </div>
+  <div class="dlg__rod">
+    <span id="dpResumo" class="muted" style="margin-right:auto"></span>
+    <button class="btn btn--sec" id="dpCancelar">Cancelar</button>
+    <button class="btn" id="dpSalvar" disabled>Salvar no De-Para</button>
+  </div>
+</dialog>
+<input type="file" id="arqCat" accept=".xlsx" hidden>
+
+<dialog id="dlgProv">
+  <div class="dlg__cab dlg__cab--prov" id="provTitulo">Linha provisória</div>
+  <div class="dlg__corpo form">
+    <p class="muted" style="margin:0">Valor lançado manualmente para a análise. Entra na lista como <b>PROVISÓRIO</b> e é contado no resumo (é possível retirá-lo com o botão "Com provisórios").</p>
+    <label class="form__bloco">Nome do item <input class="campo campo--largo" id="provItem" placeholder="Ex.: Medição prevista de terraplenagem"></label>
+    <label class="form__bloco">Valor (R$) <input class="campo" id="provValor" placeholder="0,00" style="max-width:200px;text-align:right"></label>
+    <div class="form__duas">
+      <label class="form__bloco">Mês <select class="campo" id="provMes"></select></label>
+      <label class="form__bloco">Categoria <select class="campo" id="provCat"></select></label>
+    </div>
+    <label class="form__bloco">Observação <textarea id="provObs" rows="3" placeholder="Opcional"></textarea></label>
+    <p class="muted" style="margin:0" id="provDica">Mês e categoria são opcionais aqui: é possível escolher ou trocar depois na própria linha, como nas demais.</p>
+  </div>
+  <div class="dlg__rod">
+    <button class="btn btn--sec" id="provCancelar">Cancelar</button>
+    <button class="btn" id="provSalvar">Incluir</button>
+  </div>
+</dialog>
+
+<dialog id="dlgImpAnt" class="dlg--largo">
+  <div class="dlg__cab">⇪ Importar apuração anterior · <span id="impAntObra"></span></div>
+  <div class="dlg__corpo">
+    <p style="margin:0 0 10px;font-size:14px;line-height:1.55">Escolha a planilha de apuração que já está pronta (ex.: aba <b>CJI3 - ACUMULADO</b>, com <b>Nº Doc</b>, <b>Valor</b>, <b>MÊS/ANO APURAÇÃO</b>, <b>OBRA / OUTROS</b> e <b>CATEGORIA FINAL</b>). A ferramenta procura cada <b>Nº Doc</b> nas extrações desta obra e traz o mês, a categoria e OBRA/OUTROS. Só aplica quando o Nº Doc é encontrado e o valor confere com o SAP; os demais aparecem na lista para conferência.</p>
+    <input type="file" id="impAntArq" accept=".xlsx">
+    <input type="checkbox" id="impAntSubst" hidden>
+    <div id="impAntRes"></div>
+  </div>
+  <div class="dlg__rod">
+    <button class="btn btn--sec" id="impAntCancelar" style="margin-right:auto">Cancelar</button>
+    <button class="btn" id="impAntAplicar" disabled>Aplicar</button>
+  </div>
+</dialog>
+
+<dialog id="dlgInfoGer">
+  <div class="dlg__cab">ⓘ Custo não rastreado no Gerencial</div>
+  <div class="dlg__corpo"><p id="infoGerTxt" style="margin:0;font-size:14px;line-height:1.55"></p></div>
+  <div class="dlg__rod"><button class="btn" data-fechar-info>Entendi</button></div>
+</dialog>
+
+<dialog id="dlgAlt" class="dlg--largo">
+  <div class="dlg__cab dlg__cab--alt">⚠ Lançamentos alterados no SAP</div>
+  <div class="dlg__corpo">
+    <p id="altTexto" style="margin:0 0 12px;font-size:14px;line-height:1.55"></p>
+    <div class="previa"><table class="tab tab--mini"><thead><tr><th>Nº Doc / Doc. compras</th><th>Texto</th><th>Mês</th><th>Categoria</th><th class="num">Antes</th><th class="num">Agora</th><th class="num">Diferença</th><th></th></tr></thead><tbody id="altCorpo"></tbody></table></div>
+  </div>
+  <div class="dlg__rod">
+    <span class="muted" id="altTotal" style="margin-right:auto"></span>
+    <button class="btn btn--sec" id="altOk">Entendi</button>
+    <button class="btn btn--alt-forte" id="altVer">Ver alteradas</button>
+  </div>
+</dialog>
+
+<dialog id="dlgAlertaProv" class="dlg--largo">
+  <div class="dlg__cab dlg__cab--prov">⚠ Atenção: existem linhas provisórias</div>
+  <div class="dlg__corpo">
+    <p id="alProvTexto" style="margin:0 0 12px;font-size:14px"></p>
+    <div class="previa"><table class="tab tab--mini"><thead><tr><th>Item</th><th>Aba</th><th>Mês</th><th>Categoria</th><th class="num">Valor</th><th>Observação</th></tr></thead><tbody id="alProvCorpo"></tbody></table></div>
+  </div>
+  <div class="dlg__rod">
+    <span class="muted" id="alProvTotal" style="margin-right:auto"></span>
+    <button class="btn btn--sec" id="alProvOk">Entendi</button>
+    <button class="btn btn--prov-forte" id="alProvVer">Ver provisórias</button>
+  </div>
+</dialog>
+
+<dialog id="dlgAjudaApu" class="dlg--ajuda">
+  <div class="dlg__cab dlg__cab--ajuda"><span>Manual · Apuração</span><button class="ajuda__fechar" data-fechar="dlgAjudaApu" title="Fechar">✕</button></div>
+  <div class="ajuda">
+    <nav class="ajuda__indice">
+      <input type="search" class="ajuda__busca" placeholder="Pesquisar no manual…">
+      <span class="ajuda__res"></span>
+      <a href="#apu-1">Visão geral</a><a href="#apu-2">Topo da página</a><a href="#apu-3">Abas e filtros</a><a href="#apu-4">Classificar linhas</a>
+      <a href="#apu-5">Selecionar e aplicar em lote</a><a href="#apu-6">Trava contra sobrescrever</a><a href="#apu-7">Dividir lançamento</a>
+      <a href="#apu-8">Linha provisória</a><a href="#apu-9">Observação</a><a href="#apu-10">Desfazer e refazer</a><a href="#apu-11">Categorias, tipos e De-Para</a>
+      <a href="#apu-12">Extrações novas e atualização</a><a href="#apu-13">Salvar a apuração</a><a href="#apu-15">Linhas alteradas no SAP</a><a href="#apu-16">Categoria automática (objeto)</a><a href="#apu-17">Central, Compacto e Expandir</a><a href="#apu-18">Importar apuração anterior</a><a href="#apu-19">Etiquetas (OBRA / OUTROS)</a><a href="#apu-20">Tipo no BD e carga inicial</a><a href="#apu-21">Ligação com o Gerencial (ⓘ)</a><a href="#apu-14">Atalhos e detalhes</a>
+    </nav>
+    <div class="ajuda__texto">
+      <section id="apu-1"><h3>1. Visão geral</h3>
+        <p>Nesta página você classifica cada lançamento do SAP com o <b>mês da apuração</b> e a <b>categoria</b> da obra. A obra é montada juntando a <b>última apuração salva</b> com <b>todas as extrações</b> da pasta Extrações, sem repetir lançamentos.</p>
+        <p>Uma linha está <b>apurada</b> quando tem mês <i>e</i> categoria. Linhas sem um dos dois ficam com a borda das listas em vermelho claro e contam como <b>pendentes</b>.</p>
+      </section>
+      <section id="apu-2"><h3>2. Topo da página</h3>
+        <ul>
+          <li><span class="ex ex--seg">Apuração | Resumo</span> alterna entre esta página e o resumo, sem perder nada.</li>
+          <li><b>Obra</b> e o selo com a data da <b>última apuração</b> (ou "Primeira apuração").</li>
+          <li><span class="ex">Trocar obra</span> abre a lista de obras. Se houver alterações não salvas, a ferramenta pergunta antes. A obra nova sempre abre na Apuração.</li>
+          <li><span class="ex">⇩ Exportar Excel</span> baixa a apuração com Painel, tabela dinâmica e dados (veja o item 11 do manual do Resumo).</li>
+          <li><span class="ex ex--laranja">Salvar apuração</span> grava o arquivo da obra na pasta Apurações (veja o item 13).</li>
+          <li><span class="ex">⋯</span> guarda as ações menos usadas: <b>↻ Atualizar</b> (relê bases e extrações), <b>+ Nova extração</b> (coloca um relatório do SAP na pasta Extrações), <b>Trocar pastas</b>, <b>De-Para</b> e, em "Cargas antigas", <b>⇪ Apuração anterior</b> (a Carga inicial da Central já faz isso; veja o item 18).</li>
+        </ul>
+        <p><b>Coluna Denominação final:</b> fica antes da Categoria final e mostra a denominação <b>da linha</b> (onde ela entra no Resumo). Ao escolher a categoria final, a linha recebe a denominação padrão dela (BD_Categorias). Escolhendo primeiro a denominação, a lista de Categoria final mostra só as dela; use <span class="ex">+ Nova categoria…</span> para criar uma imediatamente. A lista de denominação mostra as que aquela categoria já tem nesta obra; trocar ali muda <b>só aquela linha</b> (nada é gravado no BD_Categorias, fica salvo com a apuração).
+          Se a denominação desejada não está na lista, use <span class="ex">+ Outro tipo…</span>: escreva ou escolha uma denominação; ela passa a aparecer na lista dessa categoria. Denominação com <b>borda laranja</b> = diferente do padrão da categoria. Deixar em branco volta ao padrão. Trocar a categoria da linha também volta a denominação ao padrão. Denominação em cinza = não entra na apuração (FORA DA APURAÇÃO, ESTOQUE, LIXO).
+          A denominação padrão da categoria continua sendo definida em <span class="ex">Organizar estrutura</span> (Resumo) ou na janela Categorias.</p>
+        <p><b>Etiqueta ANTIGO:</b> linhas que o analista marcou como ANTIGO na planilha (ex.: Esmeraldas) mostram a etiqueta amarela na coluna Data. Só identifica: não muda valor nem o Resumo.</p>
+        <p><b>Pastas:</b> na tela de conexão (ou ⋯ → Trocar pastas), <b>Procurar as pastas automaticamente</b> pede uma pasta "de cima" (ex.: o seu OneDrive) e encontra nela a pasta com Categorias, Extrações e Apurações. Se essa pasta mudar de lugar dentro da pasta "de cima", a ferramenta a encontra novamente ao clicar em Iniciar. <b>Trocar</b> escolhe uma pasta por vez.</p>
+        <p><b>Velocidade ao abrir uma obra:</b> a tela "Abrindo…" mostra cada passo (apuração salva, dados do SAP, junção). A primeira abertura depois de uma extração nova do SAP lê o arquivo do SAP; nas seguintes, a ferramenta usa a cópia que guardou <b>neste navegador</b> e abre mais rápido. Se o arquivo do SAP mudar, ela relê automaticamente.</p>
+      </section>
+      <section id="apu-3"><h3>3. Abas e filtros</h3>
+        <ul>
+          <li><b>CJI3 · ME2L</b>: separam as linhas pela coluna Fonte. O número ao lado é a quantidade de linhas.</li>
+          <li>Filtros de situação: <span class="ex">Tudo</span> <span class="ex">Apurado</span> <span class="ex">Pendente</span> <span class="ex">Sem mês</span> <span class="ex">Sem categoria</span> <span class="ex">Novas</span> <span class="ex ex--roxo">Provisórias</span>. Cada um mostra quantas linhas tem.</li>
+          <li><b>Combinar filtros:</b> segure <kbd>Ctrl</kbd> e clique em mais de um. A lista mostra as linhas que atendem a <i>qualquer</i> um deles. <span class="ex">Tudo</span> limpa os filtros.</li>
+          <li>Os indicadores <b>Lançamentos</b>, <b>Valor total</b>, <b>Sem mês</b> e <b>Sem categoria</b> ficam em pílulas na barra de filtros, ao lado dos filtros de situação. <b>Sem mês</b> e <b>Sem categoria</b> são clicáveis e filtram; ao passar o mouse sobre eles, aparece a explicação.</li>
+          <li><b>Buscar</b>: procura em documento, fornecedor, texto, material, PEP, classe de custo, data e também nas observações.</li>
+          <li><b>Filtro em cada coluna (como no Excel):</b> clique no <span class="ex">▾</span> ao lado do título da coluna. Abre a lista dos valores daquela coluna com a quantidade de linhas, uma caixa para pesquisar, "Selecionar tudo" e as opções de ordenar. Marque o que quer ver e clique em <span class="ex ex--verde">OK</span> (ou Enter). Coluna filtrada fica com o <span class="ex ex--laranja">▼</span> laranja; <span class="ex">Limpar filtro</span> remove o filtro. Vale para todas as colunas, inclusive Mês, Categoria e Observação, e combina com os outros filtros. O botão <span class="ex">✕ Limpar filtros de coluna</span>, na barra, remove todos de uma vez.</li>
+          <li><b>Novas</b> só aparece quando há linhas que chegaram depois da última apuração (selo laranja <span class="tag-nova">NOVA</span> na data).</li>
+        </ul>
+      <p><b>Filtros num só lugar:</b> os filtros de situação (Pendente, Sem mês, Novas, Alteradas, Etiqueta ≠ OBRA, Importadas, Sem ligação com o Gerencial…) ficam no botão <span class="ex">Filtros ▾</span>, que mostra quantos estão ligados. Os filtros ligados aparecem ao lado do botão; o ✕ de cada um remove só aquele filtro.</p></section>
+      <section id="apu-4"><h3>4. Classificar linhas</h3>
+        <ul>
+          <li>Em cada linha, escolha o <b>Mês</b>, a <b>Denominação final</b> e a <b>Categoria final</b> nas listas. A categoria mostra só as categorias da obra.</li>
+          <li>Clique no título de uma coluna para <b>ordenar</b> (clique novamente inverte). A coluna <b>Linha</b> é a ordem original do arquivo.</li>
+          <li><b>Colunas fixas:</b> a caixinha de seleção, <b>Mês</b>, <b>Denominação final</b>, <b>Categoria final</b> e <b>Observação</b> ficam paradas à esquerda; ao rolar a tabela para os lados, só os dados do SAP se movem.</li>
+          <li><b>Mudar a ordem das colunas:</b> arraste o título de uma coluna e solte onde quiser (a faixa laranja mostra onde ela vai entrar). Ou use <span class="ex">Colunas ▾</span>, na barra, para subir/descer (↑ ↓) e <b>mostrar ou esconder</b> colunas. Em "Fixas", é possível esconder <b>Tipo</b> e <b>Observação</b> (Mês e Categoria ficam sempre). A arrumação fica salva no seu navegador: cada analista tem a sua. <span class="ex">Restaurar padrão</span> volta ao original.</li>
+          <li>Colunas disponíveis: Linha, Data doc., Nº Doc, Doc. compras, Item, Denominação de objeto, Texto partida, Fornecedor, Classe de custo, Descrição do projeto, Descrição do PEP superior, Descrição do PEP, Material, Texto breve material, Qtd. e Valor.</li>
+          <li>A tabela mostra 150 linhas por página: use <span class="ex">◀ Anterior</span> e <span class="ex">Próxima ▶</span> no rodapé.</li>
+        </ul>
+      </section>
+      <section id="apu-5"><h3>5. Selecionar e aplicar em lote</h3>
+        <ul>
+          <li>Marque as caixinhas da esquerda. A caixinha do cabeçalho marca a página inteira.</li>
+          <li><span class="ex">Selecionar pendentes</span>: o <b>1º clique</b> marca só as pendentes do filtro atual. O <b>2º clique</b> (ou duplo clique) marca <b>todas</b> as linhas filtradas.</li>
+          <li>Escolha o mês ou a categoria na barra e clique em <span class="ex ex--verde">Aplicar mês</span> / <span class="ex ex--verde">Aplicar categoria</span>. A opção "(limpar)" apaga o valor.</li>
+          <li>Dica: filtre <b>Sem categoria</b>, busque um fornecedor, selecione todas e aplique a categoria de uma vez.</li>
+        </ul>
+      </section>
+      <section id="apu-6"><h3>6. Trava contra sobrescrever</h3>
+        <p>Se alguma linha selecionada <b>já tem</b> mês (ou categoria), o botão Aplicar fica <b>amarelo</b>. Ao clicar, aparece a lista dessas linhas com o valor atual e três opções:</p>
+        <ul>
+          <li><span class="ex">Voltar e revisar essas linhas</span>: mostra só elas na tabela (para sair, clique em "✕ sair" na barra de filtros).</li>
+          <li><span class="ex">Aplicar só nas sem…</span>: preenche apenas as vazias e não altera as outras.</li>
+          <li><span class="ex ex--laranja">Confirmar</span>: pergunta novamente, mostrando as linhas, se quer mesmo <b>sobrescrever</b>. Só com "Sim" o valor é trocado.</li>
+        </ul>
+      </section>
+      <section id="apu-7"><h3>7. Dividir lançamento</h3>
+        <ul>
+          <li>Selecione <b>uma</b> linha e clique em <span class="ex ex--laranja">Dividir</span>. Ela pode ser dividida em até <b>10 partes</b>, cada uma com seu mês, categoria e valor.</li>
+          <li>O número em cinza dentro da caixa de valor é o <b>saldo que falta</b>. <span class="ex">Usar saldo</span> preenche esse valor na parte.</li>
+          <li>O botão Confirmar só é liberado quando todas as partes têm categoria e valor, e a soma fecha com o valor original.</li>
+          <li>As partes aparecem em bege, com <span class="badge">[1/3]</span> ao lado do valor. A quantidade é dividida na mesma proporção.</li>
+          <li><span class="ex">Remover divisão</span> (com uma parte selecionada) volta ao lançamento original.</li>
+        </ul>
+      </section>
+      <section id="apu-8"><h3>8. Linha provisória</h3>
+        <ul>
+          <li><span class="ex ex--roxo-c">+ Linha provisória</span> inclui um valor manual: <b>nome do item, valor, mês, categoria</b> e <b>observação</b>. Mês e categoria são opcionais e podem ser trocados depois na própria linha.</li>
+          <li>A linha entra na aba aberta, em roxo, com o selo <span class="tag-prov">PROVISÓRIO</span>, e funciona como as demais (filtro, lote, dividir).</li>
+          <li>Com uma provisória selecionada aparecem <span class="ex">Editar provisória</span> e <span class="ex">Excluir provisória</span>.</li>
+          <li><b>Alerta:</b> ao abrir a obra e sempre que chega extração nova, a ferramenta avisa sobre as provisórias. Confira se o valor real já chegou para <b>não contar em dobro</b>. O botão "Ver provisórias" filtra só elas.</li>
+          <li>No arquivo salvo, a coluna <b>Provisório</b> fica "Sim", o que facilita separar no Power BI.</li>
+        </ul>
+      </section>
+      <section id="apu-9"><h3>9. Observação</h3>
+        <p>Toda linha (e cada parte de uma divisão) tem a coluna <b>Observação</b>: clique e escreva. O texto é salvo no arquivo da apuração e aparece novamente ao reabrir. A busca também encontra observações.</p>
+      </section>
+      <section id="apu-10"><h3>10. Desfazer e refazer</h3>
+        <ul>
+          <li><span class="ex">↶ Desfazer</span> / <span class="ex">↷ Refazer</span> ou <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd>. Guarda as <b>50 últimas ações</b>: mês, categoria, observação, lote, divisão e provisórias.</li>
+          <li>Passe o mouse sobre o botão para ver qual ação será desfeita.</li>
+          <li>Dentro de uma caixa de texto (busca, observação) o Ctrl+Z desfaz só o texto digitado.</li>
+          <li>O histórico zera ao trocar de obra.</li>
+        </ul>
+      </section>
+      <section id="apu-11"><h3>11. Categorias finais, denominações finais e De-Para</h3>
+        <p><span class="ex ex--verde-c">Categorias</span> abre a janela <b>Categorias finais e denominações finais</b> da obra escolhida:</p>
+        <ul>
+          <li><b>Denominações finais</b>: no alto da janela ficam todas as denominações cadastradas, com quantas categorias finais usam cada uma.
+            <ul>
+              <li>Digite o nome em "Nova denominação final" e clique em <span class="ex">+ Adicionar denominação</span> (ou <kbd>Enter</kbd>). A nova fica laranja até salvar e já aparece na lista dos campos Denominação final.</li>
+              <li><span class="ex">✕</span> na denominação marca para remover (fica riscada); <span class="ex">↺</span> desfaz. Ao salvar, as categorias daquela denominação ficam sem denominação — a ferramenta mostra quais antes de confirmar.</li>
+              <li>Uma denominação criada sem categoria fica guardada no tipo_categoria numa linha só com o nome dela, até alguma categoria final receber essa denominação.</li>
+            </ul></li>
+          <li><b>Categorias finais cadastradas</b>: cada categoria da obra, com quantas linhas desta apuração a usam.
+            <ul>
+              <li>No campo <b>Denominação final</b>, escolha uma da lista ou digite uma nova (ex.: INFRAESTRUTURA). A denominação agrupa as categorias finais no Resumo.</li>
+              <li><b>Grupo</b>: coluna ao lado da Denominação final. Escreva ou escolha LOTEAMENTO / CONTRAPARTIDA para cada categoria, ou use <b>Grupo em lote</b> (acima da tabela): escolha o grupo e a denominação (ou "todas") e clique em <span class="ex">Aplicar</span>. Salvar grava na coluna GRUPO do BD_Categorias. Com 2 ou mais grupos na obra, aparecem os botões de Grupo no Resumo.</li>
+<li><b>Etiquetas (Obra / Outros)</b>: lista das etiquetas (OBRA, OUTROS e as que você criar) e se cada uma entra no Gerencial. Veja o item 19.</li>
+              <li>No campo <b>Etiqueta</b> de cada categoria, escolha a etiqueta padrão (diferente de OBRA fica cinza). É o que a linha recebe quando você escolhe a categoria. Nas novas categorias, o mesmo campo aparece ao lado da Denominação final.</li>
+              <li><span class="ex">Remover</span> marca a categoria para sair do BD_Categorias (a linha fica riscada); <span class="ex">Manter</span> desfaz antes de salvar. Se a categoria estiver em uso, a ferramenta avisa: as linhas continuam com o nome, mas ela deixa de aparecer nas listas.</li>
+            </ul></li>
+          <li><b>Novas categorias</b>: uma caixa para cada nome, com a denominação final ao lado. <kbd>Enter</kbd> abre a próxima caixa; <span class="ex">✕</span> remove a caixa. A prévia mostra o que é novo e ignora o que já existe.</li>
+          <li><span class="ex">Carregar arquivo…</span> aceita um Excel com a coluna CATEGORIA FINAL e, se quiser, TIPO (a denominação final) e OBRA.</li>
+          <li><span class="ex ex--verde">Salvar</span> grava as categorias no <b>BD_Categorias</b> e as denominações no <b>tipo_categoria</b> (os dois na pasta Categorias). O rodapé resume o que vai mudar (novas, removidas, denominações alteradas).</li>
+        </ul>
+        <p><span class="ex ex--verde-c">De-Para</span> liga o nome do projeto no SAP à obra:</p>
+        <ul>
+          <li>No alto, as linhas para <b>incluir</b>: projetos encontrados nas extrações sem cadastro (marcados "da extração", com a obra sugerida) e linhas novas pelo <span class="ex">+ Adicionar linha</span>.</li>
+          <li><b>Buscar pelo nome do SAP:</b> na linha nova, digite parte do nome do projeto (ex.: <i>MONTE MOR</i>) e escolha na lista. A lista traz todos os projetos da Urba que estão no SAP e ainda não estão no De-Para, com a quantidade de lançamentos e a data do último. Ao escolher, a obra é sugerida.</li>
+          <li><b>Projeto "novo no SAP":</b> empreendimento que apareceu no SAP depois da primeira carga das extrações. Para incluir, confira a obra e salve. <span class="ex">Não incluir</span> remove o projeto da lista e a ferramenta não avisa mais dele (vale para todos os analistas).</li>
+          <li><b>Ligações cadastradas</b> (clique para abrir): lista tudo o que já existe, com busca. <span class="ex">Remover</span> marca para sair; <span class="ex">Manter</span> desfaz. É possível remover uma ligação e cadastrar o mesmo projeto em outra obra no mesmo salvamento.</li>
+          <li>O <b>número vermelho</b> no botão De-Para indica projetos das extrações ainda sem cadastro.</li>
+        </ul>
+        <p>Os arquivos das bases precisam estar <b>fechados no Excel</b> no momento de salvar. Se algo der errado, o histórico de versões do SharePoint guarda a versão anterior.</p>
+      </section>
+      <section id="apu-12"><h3>12. Extrações novas e atualização</h3>
+        <ul>
+          <li>A ferramenta <b>não confere a pasta automaticamente</b> (nada fica rodando em segundo plano). Para saber se chegou algo, clique em <span class="ex">⋯ → 🔎 Verificar novidades</span>. Se chegou extração nova ou as bases mudaram, aparece a <b>faixa laranja</b> com <span class="ex ex--laranja">↻ Atualizar agora</span>; se não, aparece "Nada novo".</li>
+          <li>Ao <b>abrir uma obra</b>, ela já lê as extrações e as bases mais recentes da pasta. <span class="ex">⋯ → ↻ Atualizar</span> relê tudo imediatamente, sem verificar antes.</li>
+          <li>Atualizar <b>não apaga nada</b> do que você fez: as linhas novas entram marcadas como <span class="tag-nova">NOVA</span>.</li>
+          <li>Extração de outra obra fica guardada na pasta e aparece quando você abrir aquela obra.</li>
+          <li>Extração nova: baixe o relatório do SAP e coloque na pasta Extrações, ou use <span class="ex">⋯ → + Nova extração</span>.</li>
+        </ul>
+      </section>
+      <section id="apu-13"><h3>13. Salvar a apuração</h3>
+        <ul>
+          <li><span class="ex ex--laranja">Salvar apuração</span> (CÓPIA DE TESTE, banco leve, 07/12/2026) grava <b>só o que mudou</b> num arquivo pequeno em <b>Apuracoes\_alteracoes\AAAA-MM\</b> (nunca reescreve o arquivo da obra). A tela fica livre imediatamente e a gravação termina automaticamente; se a pasta falhar, a alteração fica guardada no navegador e é enviada novamente. O estado completo fica em <b>Apuracoes\_consolidado\</b>, atualizado de tempos em tempos no computador do Felipe (tela "Banco de dados leve"). O arquivo antigo <b>Apuracao_OBRA.json</b> não é mais regravado por esta cópia.</li>
+          <li>O <b>.json</b> é o arquivo de trabalho da ferramenta: é leve, abre rápido e não é estragado se alguém tentar abrir no Excel. <b>Não edite esse arquivo à mão.</b></li>
+          <li>No primeiro salvamento no formato novo, o <b>Apuracao_OBRA.xlsx</b> antigo é guardado como <b>Backup_Apuracao_OBRA_data.xlsx</b> e sai da lista. Se os dois existirem, vale o mais recente.</li>
+          <li><span class="ex">⇩ Exportar Excel</span> baixa a apuração da obra em Excel (pasta Downloads), para consultar, filtrar ou mandar para alguém. É uma <b>cópia</b>: alterá-la não muda a ferramenta.</li>
+          <li>Se houver linhas pendentes, a ferramenta pergunta antes de salvar. Se não conseguir gravar na pasta, ela avisa e baixa o arquivo em Downloads.</li>
+          <li>Ao fechar a aba com alterações não salvas, o navegador pergunta se quer sair.</li>
+        </ul>
+      </section>
+      <section id="apu-15"><h3>15. Linhas alteradas no SAP</h3>
+        <p>Às vezes um lançamento já tratado volta na extração seguinte com <b>outro valor</b> (ex.: era 63.900 e foi editado para 50.000 no SAP). A ferramenta reconhece que é <b>a mesma linha</b> e não a conta duas vezes.</p>
+        <ul>
+          <li><b>Como reconhece:</b> pelo <b>Nº Doc</b> (CJI3) ou por <b>Doc. compras + Item</b> (ME2L), que são únicos por linha.</li>
+          <li><b>O que acontece:</b> o <b>mês, a categoria e a observação são mantidos</b>; o valor (e os demais dados do SAP) é atualizado para o novo; a linha ganha o selo azul <span class="tag-alt">ALTERADA</span> e, na coluna Valor, aparece riscado o valor de antes ("antes 63.900,00"). Passe o mouse no selo para ver o detalhe (de quanto para quanto e em qual extração).</li>
+          <li><b>Linha dividida:</b> as partes continuam com o mesmo mês e categoria e têm o valor <b>ajustado na mesma proporção</b>. Ex.: 63.900 dividido em 40.000 + 23.900 vira 31.298,90 + 18.701,10 quando o total passa a 50.000 (a última parte fecha o centavo). Se preferir outra divisão, use <span class="ex">Remover divisão</span> e divida novamente.</li>
+          <li><b>Aviso:</b> ao abrir a obra e quando chega extração nova, uma janela azul lista as linhas alteradas com <b>antes, agora e diferença</b>. "Ver alteradas" filtra só elas.</li>
+          <li><b>Conferir:</b> depois de revisar, selecione as linhas e clique em <span class="ex">✓ Conferir alteração</span>. O selo e o valor anterior somem (Ctrl+Z desfaz). Enquanto não conferir, a marca continua — inclusive depois de salvar e reabrir.</li>
+          <li>Filtro <span class="ex">Alteradas</span> e o cartão do menu mostram quantas faltam conferir.</li>
+          <li>No arquivo salvo, as colunas <b>Valor Anterior SAP</b> e <b>Alteração SAP</b> registram a mudança.</li>
+          <li>Se a mesma linha está em mais de uma extração da pasta, vale a <b>mais recente</b> (pela data do arquivo). Se o valor voltar ao que foi tratado, a marca sai automaticamente.</li>
+          <li>Linhas sem Nº Doc e sem Doc. compras não têm como ser reconhecidas: se mudarem de valor, entram como NOVA.</li>
+        </ul>
+      </section>
+      <section id="apu-16"><h3>16. Categoria automática pela Denominação de objeto</h3>
+        <p>A coluna <b>Denominação de objeto</b> do SAP é a base das categorias da obra.</p>
+        <ul>
+          <li><b>Incluir as denominações como categorias:</b> quando a obra tem denominações de objeto que ainda não são categorias, aparece uma faixa amarela no alto com <span class="ex ex--verde">Incluir nas categorias</span>. Ela abre a janela Categorias com essas denominações já nas caixas de "Novas categorias", em <b>MAIÚSCULAS</b>. Defina o tipo, se quiser, e salve. Na janela Categorias também há o botão <span class="ex">+ Trazer denominações de objeto</span>. Cada obra tem as suas: só entram as denominações das linhas daquela obra.</li>
+          <li><b>Pré-seleção:</b> toda linha <b>sem categoria</b> cuja Denominação de objeto já é uma categoria da obra recebe essa categoria automaticamente. A lista da categoria fica com <b>borda amarela tracejada</b> e o selo <span class="tag-auto" style="position:static">AUTO</span>, para você conferir.</li>
+          <li><b>Confirmar:</b> selecione as linhas (o filtro <span class="ex">Categoria AUTO</span> mostra só elas) e clique em <span class="ex">✓ Confirmar categoria</span>. Se trocar a categoria na linha ou aplicar outra em lote, a marca AUTO também sai. Aplicar categoria em lote sobre uma AUTO não pede confirmação de sobrescrita.</li>
+          <li>Se você apagar uma categoria AUTO, a ferramenta não preenche novamente nesta sessão.</li>
+          <li>Linhas que já tinham categoria, linhas divididas e provisórias não são alteradas.</li>
+          <li>No arquivo salvo, a coluna <b>Categoria Automática</b> fica "Sim" enquanto não for confirmada.</li>
+          <li>Categorias novas são gravadas sempre em MAIÚSCULAS.</li>
+        </ul>
+      </section>
+      <section id="apu-17"><h3>17. Central de processos, Compacto, Expandir e janelas</h3>
+        <ul>
+          <li><b>Central de processos:</b> a ferramenta agora faz parte da Central (arquivo <b>index.html</b> da pasta principal). Abra a Central e clique em <span class="ex">Apuração de Custos</span>. Entrando pela Central, a capa e o menu da obra são pulados: se as pastas já estiverem liberadas, abre direto a escolha da obra e, depois, a tabela. O Resumo fica no botão <span class="ex">Resumo</span> do topo.</li>
+          <li><b>Visual:</b> segue o padrão do site da Urba: topo branco com o logo colorido e a linha laranja, botões arredondados, "Salvar apuração" em laranja e cabeçalho da tabela em verde-escuro.</li>
+          <li><span class="ex">← Central</span>, no canto superior esquerdo, volta para a Central. Salve a apuração antes de sair.</li>
+          <li><span class="ex">▤ Compacto</span> / <span class="ex">▤ Normal</span>: alterna linhas mais baixas (cabem mais linhas na tela) ou mais altas (mais fáceis de ler). A escolha fica salva no seu navegador. Existe na Apuração e no Resumo.</li>
+          <li><b>Tamanho da tabela:</b> a tabela ocupa toda a altura que sobra na tela e se ajusta quando você muda o tamanho da janela ou quando aparece/some um aviso. No modo <span class="ex">▤ Compacto</span> as linhas são mais baixas (cabem cerca de 19 linhas numa tela de notebook).</li>
+          <li><span class="ex">⛶ Expandir</span>: diminui o topo, deixando ainda mais área para a tabela. <span class="ex">⤡ Restaurar</span> volta ao normal.</li>
+          <li><span class="ex">⤢</span> no título de qualquer janela (Categorias, De-Para, Dividir, este manual…): abre a janela em tela cheia. <span class="ex">⤡</span> volta ao tamanho normal; ao fechar, ela volta ao normal.</li>
+        </ul>
+      </section>
+      <section id="apu-18"><h3>18. Importar apuração anterior (planilha já categorizada)</h3>
+        <p>Use quando a obra já foi apurada na planilha antiga e você quer trazer esse trabalho para a ferramenta, sem refazer linha a linha.</p>
+        <ol>
+          <li>Abra a obra (as extrações do SAP precisam estar na pasta Extrações).</li>
+          <li>Clique em <span class="ex">⇪ Apuração anterior</span> e escolha a planilha (ex.: aba <b>CJI3 - ACUMULADO</b>).</li>
+          <li>A ferramenta usa só as linhas desta obra (pelo <b>De-Para</b>, coluna Descrição do Projeto) e procura cada <b>Nº Doc</b> nos lançamentos CJI3.</li>
+          <li>Confira o resumo e clique em <span class="ex">Aplicar</span>. As linhas preenchidas ficam no filtro <b>Importadas</b>. Depois, <span class="ex">Salvar apuração</span>.</li>
+        </ol>
+        <p><b>Regras (para não errar valor):</b></p>
+        <ul>
+          <li>Só aplica quando o Nº Doc é encontrado e a soma do valor na planilha é igual ao valor do SAP (diferença até 1 centavo).</li>
+          <li>Se o mesmo Nº Doc aparece em várias linhas da planilha (o analista repartiu o lançamento), a linha vira uma <b>divisão</b> com as mesmas partes da planilha.</li>
+          <li>Se o Nº Doc aparece repetido na extração, casa cada linha pelo valor exato; se não coincidir, não aplica.</li>
+          <li>Linha que já tem mês/categoria na ferramenta e está diferente da planilha <b>não é trocada</b>, a menos que você marque "Substituir também…".</li>
+          <li>Não aplicadas (Nº Doc não encontrado, valor diferente, sem Nº Doc, mês ilegível) aparecem em listas para conferência.</li>
+          <li>Categorias que não estão no BD_Categorias vêm com o nome da planilha (o mesmo usado no Gerencial) e são avisadas.</li>
+          <li><span class="ex">Ctrl+Z</span> desfaz a importação inteira.</li>
+        </ul>
+      </section>
+      <section id="apu-19"><h3>19. Etiquetas (OBRA / OUTROS)</h3>
+        <p>Cada linha tem uma <b>etiqueta</b>: <b>OBRA</b> (padrão), <b>OUTROS</b> (custo que não é da obra, será reclassificado no SAP) ou outra que você criar. Linhas com etiqueta diferente de OBRA mostram a etiqueta cinza na categoria e aparecem no filtro <b>Etiqueta ≠ OBRA</b>.</p>
+        <p><b>Onde editar a lista:</b> <span class="ex ex--verde-c">Categorias</span> → bloco <b>Etiquetas (Obra / Outros)</b>.</p>
+        <ul>
+          <li>Digite o nome em "Nova etiqueta", marque <b>entra no Gerencial</b> se for o caso e clique em <span class="ex">+ Adicionar etiqueta</span> (ou <kbd>Enter</kbd>).</li>
+          <li>Em cada etiqueta, a caixa <b>entra no Gerencial</b> diz se o valor dessas linhas vai para o Gerencial. OBRA sempre entra; OUTROS vem desmarcada.</li>
+          <li><span class="ex">✕</span> marca para remover (↺ desfaz). Se estiver em uso, a ferramenta avisa: as linhas ficam com o nome "não cadastrada" e não entram no Gerencial.</li>
+          <li>As etiquetas valem para todas as obras e ficam no arquivo <b>Etiquetas.xlsx</b> da pasta Categorias (colunas ETIQUETA e ENTRA NO GERENCIAL), criado na primeira gravação. Sem esse arquivo valem OBRA e OUTROS.</li>
+        </ul>
+        <p><b>Etiqueta padrão da categoria:</b> na mesma janela, cada categoria tem a coluna <b>Etiqueta</b>. Ao escolher a categoria numa linha (na tabela, em lote, na divisão ou na linha provisória), a linha recebe essa etiqueta. Fica no BD_Categorias, coluna <b>OBRA / OUTROS</b>. Mudar o padrão vale para as próximas escolhas; linhas já classificadas não mudam.</p>
+        <p><b>Exceção na linha:</b> a mesma categoria pode ter linhas com etiquetas diferentes. Selecione as linhas e use <span class="ex">Etiqueta… → Aplicar</span>.</p>
+        <p>A importação da apuração anterior traz a etiqueta da coluna OBRA / OUTROS da planilha (se a planilha não tiver essa coluna, usa o padrão da categoria). No arquivo salvo, fica na coluna <b>Obra / Outros</b>.</p>
+      </section>
+      <section id="apu-20"><h3>20. Denominação final no BD_Categorias e carga inicial (provisório)</h3>
+        <p>A denominação final de cada categoria fica na coluna <b>TIPO</b> do <b>BD_Categorias</b> (o nome do arquivo não mudou), junto da categoria, da obra e da etiqueta (OBRA / OUTROS). Quando o BD tem essa coluna, é ela que vale (o tipo_categoria.xlsx fica só para a lista de denominações ainda sem categoria). Editar a denominação em <span class="ex ex--verde-c">Categorias</span> grava na coluna TIPO.</p>
+        <p>A <b>carga inicial</b> (todas as obras de uma vez, a partir das planilhas dos analistas) é feita pelo botão <span class="ex">Carga inicial do BD</span> da <b>Central</b>, marcado como PROVISÓRIO. Ela também monta o histórico já apurado de cada obra (arquivo Apuracao_OBRA.json). Depois de carregar tudo, esse botão será retirado.</p>
+      </section>
+      <section id="apu-21"><h3>21. Ligação com o Gerencial e o aviso ⓘ</h3>
+        <p>Quando a obra já tem Gerencial na ferramenta (página Gerencial, arquivo Gerencial_OBRA.json), a Apuração lê esse arquivo:</p>
+        <ul>
+          <li>As <b>linhas do Gerencial</b> entram na lista de categorias. Quando o mesmo nome aparece em mais de um bloco, vem com o bloco junto (ex.: "MEIO FIO · LOTEAMENTO" e "MEIO FIO · CONTRAPARTIDA").</li>
+          <li>Se a linha do SAP é de um projeto de contrapartida e você escolhe uma categoria do loteamento (ou o contrário), aparece um aviso para conferir. Quem decide é o analista.</li>
+          <li>Linha com categoria que <b>não é linha do Gerencial</b> e que <b>não foi ligada</b> na página Gerencial (1 linha, linha do mês, distribuir ou não entra) mostra o botão <span class="tag-info tag-info--manual">i</span>: o custo não foi rastreado no Gerencial, mas recebeu classificação na apuração. A classificação é mantida.</li>
+          <li>O aviso some quando você clica nele ou trata a linha (muda mês, categoria, etiqueta…). Para encontrar essas linhas novamente, use <span class="ex">Filtros ▾ → Sem ligação com o Gerencial</span> (este filtro não depende do aviso).</li>
+          <li>Categorias de boletim de medição distribuídas (ex.: MENOTIS - BM 05) já ligadas no Gerencial não têm aviso.</li>
+        </ul>
+        <p>Se o Gerencial da obra não puder ser lido (pasta Gerenciais não conectada ou sem permissão), não há aviso; clique em <span class="ex">↻ Atualizar</span> para liberar.</p>
+      </section>
+      <section id="apu-14"><h3>14. Atalhos e detalhes</h3>
+        <table class="tab tab--mini"><tbody>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Desfazer / refazer</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+clique nos filtros</td><td>Combina filtros</td></tr>
+          <tr><td>Duplo clique em "Selecionar pendentes"</td><td>Seleciona todas as linhas filtradas</td></tr>
+          <tr><td>Clique no título da coluna</td><td>Ordena (clique novamente inverte)</td></tr>
+          <tr><td>▾ ao lado do título</td><td>Filtro da coluna (lista de valores, como no Excel)</td></tr>
+          <tr><td>Arrastar o título da coluna</td><td>Muda a coluna de lugar (fica salvo no seu navegador)</td></tr>
+          <tr><td>Enter / Esc no filtro da coluna</td><td>Aplica / fecha</td></tr>
+          <tr><td>Clique num aviso no topo</td><td>Fecha o aviso</td></tr>
+          <tr><td>Passar o mouse sobre um texto cortado</td><td>Mostra o texto inteiro</td></tr>
+          <tr><td>Caixa "Pesquisar no manual…"</td><td>Mostra só os tópicos com a palavra e destaca onde ela aparece (acentos não importam)</td></tr>
+        </tbody></table>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlgAjudaRes" class="dlg--ajuda">
+  <div class="dlg__cab dlg__cab--ajuda"><span>Manual · Resumo</span><button class="ajuda__fechar" data-fechar="dlgAjudaRes" title="Fechar">✕</button></div>
+  <div class="ajuda">
+    <nav class="ajuda__indice">
+      <input type="search" class="ajuda__busca" placeholder="Pesquisar no manual…">
+      <span class="ajuda__res"></span>
+      <a href="#res-1">Visão geral</a><a href="#res-6">O que entra no Total</a><a href="#res-2">Filtros: meses, tipos, fonte</a><a href="#res-3">Com ou sem provisórios</a><a href="#res-9">Mostrar o que não entra</a>
+      <a href="#res-5">Tabela em níveis</a><a href="#res-10">Colunas: Mensal, Trimestral, Anual</a><a href="#res-11">Organizar estrutura</a><a href="#res-4">Painel de indicadores</a><a href="#res-8">Ir para a Apuração e copiar valor</a><a href="#res-12">Exportar Excel</a><a href="#res-7">Detalhes</a>
+    </nav>
+    <div class="ajuda__texto">
+      <section id="res-1"><h3>1. Visão geral</h3>
+        <p>O Resumo mostra <b>quanto cada denominação final e categoria final somou em cada mês</b>, já no formato da <b>apuração final</b> (o mesmo número do SUBTOTAL do RESUMO da planilha do analista). Ele é calculado imediatamente, a partir do que está na página Apuração, <b>inclusive o que ainda não foi salvo</b>.</p>
+        <p>Use <span class="ex ex--seg">Apuração | Resumo</span> no topo para ir e voltar. Ao trocar de obra, a ferramenta sempre volta para a Apuração.</p>
+      </section>
+      <section id="res-6"><h3>2. O que entra no Total</h3>
+        <ul>
+          <li>Abre sempre na fonte <b>CJI3</b>.</li>
+          <li><b>Nunca somam no Total:</b> categorias com denominação <b>FORA DA APURAÇÃO</b>, <b>ESTOQUE</b>, <b>LIXO</b> e toda a fonte <b>ME2L</b> (regra da apuração final). Elas ficam escondidas; veja o item 5 para mostrar.</li>
+          <li>Lançamentos <b>divididos</b> entram por parte: cada parte no seu mês e na sua categoria.</li>
+          <li>Lançamentos <b>alterados no SAP</b> entram com o <b>valor novo</b> (o anterior aparece na Apuração, marcado ALTERADA, até ser conferido). Por isso o Resumo pode diferir da planilha do analista quando o SAP mudou depois.</li>
+          <li>Lançamentos <b>sem mês não entram</b>: abaixo da tabela aparece quantos são e o valor.</li>
+          <li>Linhas com valor zero em todos os meses não aparecem.</li>
+        </ul>
+      </section>
+      <section id="res-2"><h3>3. Filtros: meses, denominações e categorias, fonte, grupo</h3>
+        <ul>
+          <li><span class="ex">Meses: todos ▾</span> abre a lista de meses. <b>Selecionar tudo</b> marca ou desmarca todos; marque só os meses que quiser.</li>
+          <li><span class="ex">Denominações e categorias: todas ▾</span> mostra cada denominação final com suas categorias finais. Marcar uma denominação marca todas as categorias dela.</li>
+          <li><b>Fonte</b>: quando a obra tem mais de uma fonte além do ME2L, aparecem botões para escolher. O ME2L não é opção aqui porque nunca entra na apuração.</li>
+          <li><b>Grupo</b> (LOTEAMENTO, CONTRAPARTIDA…): quando a obra tem mais de um grupo, aparecem botões <span class="ex">Todos</span> e um por grupo, ao lado da Fonte. Escolher um grupo mostra só ele na tabela, no Total e no painel.</li>
+          <li>Botão com filtro ligado fica com a borda laranja.</li>
+        </ul>
+      </section>
+      <section id="res-3"><h3>4. Com ou sem provisórios</h3>
+        <ul>
+          <li>A chave <span class="ex ex--roxo">Com provisórios</span> (ligada) soma as linhas provisórias. Em cada célula com provisório aparece, em roxo, quanto dele é provisório ("prov. 10.000,50").</li>
+          <li>Desligada (<b>Sem provisórios</b>): a tabela mostra só o realizado.</li>
+        </ul>
+      </section>
+      <section id="res-9"><h3>5. Mostrar o que não entra</h3>
+        <ul>
+          <li>A chave <span class="ex">Mostrar o que não entra</span> mostra, <b>abaixo da tabela</b>, o bloco cinza <b>Não entra na apuração</b>: FORA DA APURAÇÃO, ESTOQUE, LIXO e ME2L, com o valor de cada mês.</li>
+          <li>É apenas informativo: <b>nunca soma no Total</b>. Clique no nome de um grupo do bloco para abrir as categorias dele.</li>
+          <li>O cartão <b>Não entra na apuração</b> do painel faz o mesmo (clique nele).</li>
+        </ul>
+      </section>
+      <section id="res-5"><h3>6. Tabela em níveis</h3>
+        <ul>
+          <li>2 níveis: <b>Denominação final</b> → <b>Categoria final</b>. O <b>Grupo</b> (LOTEAMENTO / CONTRAPARTIDA) não é mais um nível: virou o botão de filtro da barra (item 3).</li>
+          <li>Os botões <span class="ex">1 2</span>, no título da primeira coluna, mostram até aquele nível (1 = só as denominações; 2 = tudo aberto). Clicar numa linha com seta abre ou fecha só ela.</li>
+          <li>A coluna dos nomes fica fixa à esquerda e a coluna <b>Total</b> fica fixa à direita; a linha <b>Total da apuração</b> fica fixa embaixo.</li>
+          <li><b>(sem tipo)</b> reúne linhas sem denominação final: defina na coluna <b>Denominação final</b> da Apuração. O Resumo usa a denominação <b>de cada linha</b>: a mesma categoria pode aparecer em duas denominações. <b>(sem categoria)</b> reúne lançamentos com mês mas sem categoria.</li>
+        </ul>
+      </section>
+      <section id="res-10"><h3>7. Colunas: Mensal, Trimestral, Anual</h3>
+        <ul>
+          <li><span class="ex ex--seg">Mensal | Trimestral | Anual</span> muda como os meses aparecem. A escolha fica guardada neste navegador.</li>
+          <li>No Mensal, os meses ficam agrupados por <b>ano</b>. Clique no ano (seta) para juntar os meses dele numa coluna só ("Total do ano") ou abrir novamente.</li>
+          <li>Com mais de 12 meses, os anos anteriores já abrem juntos, para caber na tela.</li>
+        </ul>
+      </section>
+      <section id="res-11"><h3>8. Organizar estrutura</h3>
+        <ul>
+          <li><span class="ex">☰ Organizar estrutura</span> monta o Resumo desta obra da forma usada pelo analista: grupos, denominações finais e a ordem das categorias finais.</li>
+          <li>Arraste pelo <b>⋮⋮</b> ou use <b>▲▼</b>. Arrastar uma categoria para outra denominação <b>muda a denominação</b> dela. <b>+ Novo grupo</b> e <b>+ Denominação</b> criam itens novos; o nome do grupo e da denominação pode ser editado na caixa.</li>
+          <li><b>Copiar do RESUMO da planilha…</b> lê a aba RESUMO de uma planilha do analista e copia a ordem e os grupos (a coluna entre a marca CATEGORIA e o nome). Marque "usar também as denominações" para trazê-las das linhas CATEGORIA.</li>
+          <li><b>Salvar estrutura</b> grava nas colunas <b>GRUPO</b> e <b>ORDEM</b> (e TIPO = denominação final, se mudou) do <b>BD_Categorias</b>, só desta obra.</li>
+        </ul>
+      </section>
+      <section id="res-4"><h3>9. Painel de indicadores</h3>
+        <ul>
+          <li><span class="ex ex--seg">Painel: Oculto | Resumido | Completo</span>. A escolha fica guardada neste navegador.</li>
+          <li><b>Resumido</b>: Apurado no período · Mês de referência (com a variação contra o último mês anterior com valor) · Não entra na apuração · Pendências.</li>
+          <li><b>Completo</b> acrescenta 4 cartões: <b>O que mudou</b> (as 5 denominações que mais subiram e caíram contra o mês anterior), <b>Pontos de atenção</b> (maiores lançamentos, estornos, alterados no SAP, novos), <b>Qualidade da apuração</b> (sem mês, sem categoria, AUTO a conferir, provisórios, sem denominação final) e <b>Notas do mês</b>. Evolução mensal, Composição e Orçado × realizado ficam guardados e desligados por enquanto (o Orçado × realizado depende do Gerencial).</li>
+          <li><b>Recolher o topo:</b> o botão <span class="ex">▴ Recolher filtros e painel</span>, acima da barra, esconde a barra de filtros e o painel para ampliar a área da tabela. No modo automático (padrão), eles recolhem automaticamente quando você rola a tabela para baixo e voltam quando você volta ao topo; ao clicar no botão, fica como você escolheu e guardado neste navegador. Recolhido, uma linha mostra os filtros em uso.</li>
+          <li>Troque o <b>mês de referência</b> na caixinha do cartão. Quase tudo é clicável e abre as linhas na Apuração.</li>
+          <li><b>Notas do mês</b>: escreva o que explica o mês. Ficam guardadas com a apuração (botão <b>Salvar apuração</b>) e saem no Exportar Excel.</li>
+        </ul>
+      </section>
+      <section id="res-8"><h3>10. Ir para a Apuração e copiar valor</h3>
+        <ul>
+          <li><b>Clique em qualquer valor</b> para ver na Apuração exatamente os lançamentos que formam aquele valor. A pílula laranja <span class="ex">↩ Voltar ao Resumo</span> volta ao mesmo ponto e a célula pisca. O <span class="pil-x">✕</span> da pílula remove o filtro.</li>
+          <li><b>Botão direito</b> num valor (aqui, no painel ou na tabela da Apuração) → <b>Copiar valor</b> copia só o número (ex.: 12345,67), pronto para colar no Excel. <b>Copiar como texto</b> copia com "R$" e pontos.</li>
+        </ul>
+      </section>
+      <section id="res-12"><h3>11. Exportar Excel</h3>
+        <ul>
+          <li>O botão <span class="ex">⇩ Exportar Excel</span> (no topo) baixa um arquivo com 3 abas, no visual Urba:</li>
+          <li><b>Painel</b>: indicadores, o resumo por tipo e mês (use os botões 1 2 à esquerda do Excel para abrir/fechar as categorias), o que não entra, as notas do mês e o quadro Orçado × realizado (em desenvolvimento).</li>
+          <li><b>Dinâmica</b>: tabela dinâmica pronta, com os filtros <b>Entra na Apuração = Sim</b> e <b>Fonte = CJI3</b> (a apuração final). Lançamentos sem mês ficam escondidos (filtro de Competência → (vazio)).</li>
+          <li><b>Dados</b>: todas as linhas como Tabela do Excel, com as colunas de sempre mais Competência, Grupo, Tipo, Entra na Apuração e Motivo.</li>
+        </ul>
+      </section>
+      <section id="res-7"><h3>12. Detalhes</h3>
+        <ul>
+          <li>Filtros, níveis abertos, anos juntos e o botão de provisórios voltam ao padrão quando você troca de obra.</li>
+          <li><span class="ex">▤ Compacto</span> deixa as linhas mais baixas; <span class="ex">⛶ Expandir</span> dá mais área para a tabela.</li>
+          <li>A denominação final de cada categoria vem da coluna <b>TIPO</b> do <b>BD_Categorias</b>; o grupo e a ordem, das colunas <b>GRUPO</b> e <b>ORDEM</b>. Se alguém mudar o arquivo, clique em ⋯ → ↻ Atualizar.</li>
+          <li>Use a caixa <b>Pesquisar no manual…</b> para encontrar um assunto.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlgDiv">
+  <div class="dlg__cab">Dividir lançamento</div>
+  <div class="dlg__corpo">
+    <div id="infoDiv" class="muted" style="margin-bottom:10px"></div>
+    <div class="lote" style="margin-bottom:10px">Dividir em <select id="qtdPartes" class="campo"></select> partes
+      <span style="margin-left:auto">Saldo restante: <span id="saldoDiv"></span></span></div>
+    <table class="partes"><tbody id="corpoPartes"></tbody></table>
+  </div>
+  <div class="dlg__rod">
+    <button class="btn btn--sec" id="divCancelar">Cancelar</button>
+    <button class="btn" id="divConfirmar" disabled>Confirmar divisão</button>
+  </div>
+</dialog>
+
+<input type="file" id="arquivos" accept=".xlsx,.json" multiple hidden>
+<input type="file" id="arqExt" accept=".xlsx" hidden>
+<div id="msgs"></div>
+<div id="carregando">Lendo arquivos…</div>
+
+<script src="../../js/pre-carregar.js"></script>
+<script src="../../js/acesso-pastas.js"></script><script src="../../../Planejamento%20e%20Controle/js/acesso-login.js"></script>
+<script src="../../js/comum.js"></script>
+<script src="../../js/banco-leve.js"></script>
+<script src="js/apuracao-banco.js"></script>
+<script src="js/apuracao-teste.js"></script>
+<script src="js/resumo.js"></script>
+<script src="js/excel.js"></script>
+<script src="js/clean-ui.js"></script>
+</body>
+</html>

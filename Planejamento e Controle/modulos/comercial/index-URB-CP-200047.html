@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Relacionamento com Cliente | PRODUÇÃO CONECTADA</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon-urba.svg">
+<link rel="stylesheet" href="../../css/faixa-urba.css">
+<link rel="stylesheet" href="css/comercial.css">
+</head>
+<body>
+<!--
+  RELACIONAMENTO COM CLIENTE (Planejamento e Controle) — criado em 16/11/2026, pedido do Felipe. Até 23/11/2026 o nome na tela era "Comercial";
+  a pasta modulos\comercial\ e o código "planejamento_controle.comercial" continuam com o nome antigo de propósito (atalhos e permissões).
+  O que o Planejamento e Controle informa ao Comercial. Primeiro item: Fotos para o App do Cliente (até 18/11/2026 se chamava "Relatório Fotográfico";
+  o nome mudou porque o Relatório Fotográfico de verdade será outro módulo, da Produção). As pastas e os relfoto_* continuam com o nome antigo.
+  Esta página só lê e grava os relfoto_*.json em Banco de dados\Produção\Relatório Fotográfico\ e a lista comum de feriados
+  (Banco de dados\_Comum\comum_feriado.json). Os fluxos do Power Automate leem esses arquivos todo dia; os e-mails saem no
+  "horario_envio" (08:01) e só em dia útil. Não mudar nomes de arquivo nem de pasta.
+-->
+<div class="faixa-urba"><a class="faixa-urba__logo" href="https://www.urba.com.br" target="_blank" rel="noopener" title="Site da Urba"><img src="../../assets/urba-logo-branco.svg" alt="Urba"></a><span class="faixa-urba__sep"></span><span class="faixa-urba__trilha"><a href="../../../Urba%20Conectada.html">PRODUÇÃO CONECTADA</a> › <a href="../../index.html">Planejamento e Controle</a> › <span class="faixa-urba__nome">Relacionamento com Cliente</span></span><span class="faixa-urba__esp"></span><a class="faixa-urba__voltar" href="../../index.html" title="Voltar à Central">← Central</a></div>
+
+<header class="cab">
+  <div class="cab__txt">
+    <div class="cab__sobre">RELACIONAMENTO COM CLIENTE ›<b>Fotos para o App do Cliente</b></div>
+    <h1>Fotos para o App do Cliente</h1>
+    <p>Os engenheiros mandam fotos das obras, por disciplina, pelo Forms, para o app do cliente. O Relacionamento com Cliente (Augusto) acompanha no painel quem respondeu.
+       <b>Aqui você muda pessoas, obras, regras e o modo teste</b>, sem mexer em código.</p>
+  </div>
+  <div class="cab__acoes">
+    <a class="bt bt--claro" id="lkPainel" target="_blank" rel="noopener">Abrir o painel ↗</a>
+    <a class="bt bt--claro" id="lkForms" target="_blank" rel="noopener">Abrir o Forms ↗</a>
+    <button class="bt-ajuda" type="button" id="btAjuda" title="Como funciona">?</button>
+  </div>
+</header>
+
+<nav class="abas" id="abas" aria-label="Partes de Fotos para o App do Cliente">
+  <button type="button" data-aba="situacao" class="ativa">Situação e modo</button>
+  <button type="button" data-aba="painel">Painel</button>
+  <button type="button" data-aba="emails">E-mails</button>
+  <button type="button" data-aba="pessoas">Pessoas</button>
+  <button type="button" data-aba="obras">Obras</button>
+  <button type="button" data-aba="regras">Regras da rodada</button>
+  <button type="button" data-aba="disciplinas">Disciplinas</button>
+  <button type="button" data-aba="feriados">Feriados</button>
+  <button type="button" data-aba="como">Como funciona</button>
+</nav>
+
+<main class="pagina" id="conteudo"><div class="vazio">Lendo os dados…</div></main>
+
+<div class="barra-salvar" id="barraSalvar" hidden>
+  <span id="bsTexto"></span><span class="esp"></span>
+  <button type="button" class="bt bt--sec" id="btDesfazer">Desfazer tudo</button>
+  <button type="button" class="bt bt--forte" id="btRever">Conferir e salvar</button>
+</div>
+
+<dialog id="dlgSalvar" class="dlg">
+  <div class="dlg__cab">Conferir e salvar<button type="button" class="dlg__x" data-fechar>✕</button></div>
+  <div class="dlg__corpo" id="dsCorpo"></div>
+  <div class="dlg__rod">
+    <label class="quem">Quem está alterando: <input id="quem" placeholder="seu nome" autocomplete="name"></label>
+    <span class="esp"></span>
+    <button type="button" class="bt bt--sec" data-fechar>Voltar</button>
+    <button type="button" class="bt bt--forte" id="btSalvar">Salvar</button>
+  </div>
+</dialog>
+
+<dialog id="dlgModo" class="dlg">
+  <div class="dlg__cab">Passar para VALENDO?<button type="button" class="dlg__x" data-fechar>✕</button></div>
+  <div class="dlg__corpo">
+    <p><b>A partir da próxima rodada, os e-mails passam a ir para os engenheiros de verdade</b>, e a cópia de atraso vai para quem estiver em “Cópia do aviso de atraso”.</p>
+    <div class="form" style="margin:12px 0">
+      <label class="campo"><span>Dia da 1ª rodada de verdade</span>
+        <input type="date" id="dataValendo">
+        <small id="dataValendoAjuda">As próximas rodadas abrem no mesmo dia do mês. Use um dia até 24.</small></label>
+    </div>
+    <div class="alerta">Antes de valer, confira:
+      <ul>
+        <li>As <b>linhas de teste</b> foram apagadas do painel? Enquanto houver linhas de um mês, a rodada daquele mês <b>não abre de novo</b>.</li>
+        <li>O Augusto já tem <b>acesso ao painel</b> e à pasta Fotos?</li>
+        <li>Os e-mails das pessoas estão certos (aba Pessoas)?</li>
+      </ul>
+    </div>
+    <p class="muted">Nada é gravado ainda: a troca (modo e dia da 1ª rodada) entra nas alterações e só vale depois de “Conferir e salvar”.</p>
+  </div>
+  <div class="dlg__rod"><span class="esp"></span><button type="button" class="bt bt--sec" data-fechar>Continuar em teste</button><button type="button" class="bt bt--perigo" id="btValendo">Sim, passar para valendo</button></div>
+</dialog>
+
+<div class="aviso-flutua" id="avisoFlutua" hidden></div>
+
+<script src="../../js/pre-carregar.js"></script>
+<script src="../../js/acesso-pastas.js"></script><script src="../../js/acesso-login.js"></script>
+<script src="js/comercial.js"></script>
+</body>
+</html>

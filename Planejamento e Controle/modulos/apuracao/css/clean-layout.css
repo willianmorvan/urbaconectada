@@ -1,0 +1,308 @@
+/*
+ * APURAÇÃO DE OBRAS — UI CLEAN / WORKSPACE V15
+ * Somente apresentação; regras de negócio continuam em js/apuracao.js.
+ * Ordem das folhas: apuracao.css e, em seguida, clean-layout.css.
+ */
+:root {
+  --verde: #164B39;
+  --verde-claro: #28785B;
+  --verde-mint: #46AB79;
+  --verde-fundo: #EAF4EE;
+  --laranja: #E7A348;
+  --laranja-claro: #F5BC6C;
+  --texto: #52625B;
+  --texto-forte: #23352D;
+  --muted: #708077;
+  --ground: #F5F7F6;
+  --painel: #EFF3F1;
+  --superficie: #FFFFFF;
+  --linha: #DAE5DE;
+  --bege: #FFF5E9;
+  --raio: 9px;
+  --max: none;
+  --sombra: 0 1px 2px rgba(20, 55, 37, .045);
+  --fonte: 'Segoe UI Variable', 'Segoe UI', Inter, Arial, sans-serif;
+  --linha-dados: 31px;
+  --celula-y: 5px;
+  --celula-x: 8px;
+  --tabela-fonte: 11.6px;
+}
+html, body {min-width:0}
+body {background:var(--ground);font-size:12.5px;line-height:1.35;}
+button, input, select {font-family:var(--fonte)}
+button {touch-action:manipulation}
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible,
+summary:focus-visible {outline:2px solid #2E886A;outline-offset:2px}
+
+/* Cabeçalho: alinhamento em faixa horizontal, sem faixa diagonal que desperdiça altura */
+.masthead {clip-path:none;padding:0;background:var(--verde);border-bottom:3px solid #DDA65A;}
+.masthead__inner {max-width:none;min-height:76px;padding:9px 16px;display:grid;grid-template-columns:auto 125px minmax(150px,1fr) minmax(0,auto);gap:14px;align-items:center;}
+.masthead__logo {width:105px;max-height:50px;object-fit:contain;justify-self:start}
+.masthead__centro {align-items:flex-start;gap:7px;min-width:0}
+.masthead__titulo--peq {font-size:10px;letter-spacing:.075em;font-weight:700;opacity:.85;white-space:nowrap;}
+.seg {border:1px solid rgba(255,255,255,.23);padding:2px;border-radius:8px;gap:2px;background:rgba(255,255,255,.07)}
+.seg button {padding:5px 13px;border-radius:6px;font-size:12px;font-weight:650;text-transform:none;letter-spacing:0;min-height:27px}
+.seg button.ativo {box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.masthead__dir {gap:12px;min-width:0}
+.selo {text-align:right;padding-left:0;padding-right:14px;border-left:0;border-right:1px solid rgba(255,255,255,.18);min-width:0;max-width:230px}
+.selo__rot {font-size:9px;letter-spacing:.12em}
+.selo__obra {font-size:15px;margin-top:2px;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.selo__tag {font-size:9px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.16);color:#F4FCF6;padding:2px 7px;margin-top:3px;}
+.acoes {flex-direction:row;align-items:center;gap:7px}
+.acoes__linha {gap:6px;flex-wrap:wrap}
+.btn-topo {border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.08);border-radius:7px;padding:6px 10px;min-height:32px;letter-spacing:0;text-transform:none;font-size:11px;font-weight:650}
+.btn-topo--forte {color:#1E3329;background:#F1B565;border-color:#F1B565;font-weight:750;box-shadow:none}
+.btn-topo--forte:hover {color:#183D30;background:#FFD095;border-color:#FFD095}
+.btn-topo:disabled {opacity:.5}
+
+/* Navegação: maximiza espaço do conteúdo e preserva botões */
+.nav {background:#FFFFFF;backdrop-filter:none;box-shadow:0 1px 2px rgba(0,0,0,.025);}
+.nav__inner {max-width:none;padding:0 14px;min-height:43px;column-gap:10px;row-gap:0;}
+.nav__abas {gap:0}
+.nav button.aba {padding:10px 11px 9px;border-bottom-width:2px;font-size:11.5px;letter-spacing:0;text-transform:none;font-weight:700;min-height:40px;white-space:nowrap}
+.nav button.aba.ativo {border-bottom-color:#E6AC61}
+.situacao {margin:0 3px 0 3px;padding:0 0 0 9px;gap:4px;border-left:1px solid var(--linha)}
+.chip-sit {padding:5px 9px;font-size:10.6px;gap:4px;border-radius:6px;white-space:nowrap}
+.chip-sit__n {font-size:10px;padding:0 5px}
+.filtro {flex:1 1 auto;justify-content:flex-end;gap:6px;padding:5px 0;min-width:0;margin-left:auto;}
+.filtro__rot {display:none}
+.filtro input[type=search] {min-width:185px;max-width:295px;width:clamp(185px,18vw,295px);height:29px;padding:5px 10px;border-radius:7px;background:#F9FBFA;border-color:#D7E1DB;font-size:11.5px}
+.pilula {padding:5px 9px;font-size:10.6px;line-height:1.25;min-height:28px;border-radius:7px;white-space:nowrap;}
+.pilula--base {border-color:#CDE0D5}
+.btn-ajuda {width:28px;height:28px;border:1px solid #BED7C8;font-size:13px;border-radius:8px}
+.nav__sep {height:18px;margin:0 2px}
+.nav .btn-ui {border:1px solid #D2DED6;min-height:28px;background:#F5F8F6;color:#2D5743;border-radius:7px;white-space:nowrap;padding:4px 9px;font-size:10.8px;font-weight:700;cursor:pointer;}
+.nav .btn-ui:hover {background:#EAF5ED;border-color:#7AAF91}
+.nav .btn-ui[aria-pressed=true] {background:#E7F1EA;border-color:#83BA9B;color:#155236}
+
+/* Área de trabalho: quase tela inteira; uma barra de ferramentas fina */
+#telaEdicao > main {margin:0;width:100%;max-width:none;min-width:0;padding:12px 14px 10px;gap:9px;flex:1}
+#app {gap:9px!important;min-height:0}
+#resumo {gap:9px;min-height:0}
+.bloco {padding:11px 12px;gap:8px;border:1px solid #E6ECE8;box-shadow:none;border-radius:9px}
+.kpis {gap:9px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi {padding:9px 13px;min-height:67px;border:1px solid #E5EDE7;border-top:2px solid #D0E2D5;box-shadow:none;border-radius:8px;}
+.kpi h3 {font-size:10.5px;letter-spacing:0;text-transform:none;color:#66796C;}
+.kpi__valor {font-size:21px;margin-top:2px;line-height:1.16;letter-spacing:-.02em}
+.kpi__sub {font-size:10px;margin-top:3px}
+.kpi--positivo {border-top-color:#45B382}
+.kpi--urgente {border-top-color:#D9766B}
+.kpi.ativo {outline:2px solid #DFA356;outline-offset:-2px}
+#lote {padding:8px 10px;min-height:44px}
+.lote {gap:5px;flex-wrap:wrap}
+.lote__qtd {min-width:auto;margin-right:5px;font-size:10.7px;letter-spacing:0;white-space:nowrap;}
+.lote__sep {height:19px;margin:0 3px}
+.btn {border-width:1px;border-radius:7px;padding:5px 9px;min-height:29px;font-size:10.8px;font-weight:700;letter-spacing:0;text-transform:none;}
+.lote select,.campo {border-radius:7px;padding:5px 8px;max-width:240px;font-size:11px;min-height:29px}
+.btn--icone {min-width:unset}
+
+/* Tabelas de alta densidade: linhas mais baixas e bordas finas */
+.tabela-wrap {max-height:calc(100dvh - 327px);min-height:min(230px,30vh);border:1px solid #DDE7E0;border-radius:8px;box-shadow:none;background:#FFFFFF;scrollbar-color:#C5D3C9 #F6F9F7;scrollbar-width:thin;}
+.tab {width:max-content;min-width:100%;font-size:var(--tabela-fonte);line-height:1.25;white-space:nowrap;border-collapse:separate;border-spacing:0;table-layout:auto;}
+.tab th,.tab td {height:var(--linha-dados);padding:var(--celula-y) var(--celula-x);border-bottom:1px solid #E9EEEB;vertical-align:middle;}
+.tab thead th {height:32px;background:#EDF3EF;color:#365344;font-size:10.5px;font-weight:750;letter-spacing:0;border-bottom:1px solid #C9DAD0;white-space:nowrap;}
+.tab thead th:hover {background:#E5EFE8}
+.tab thead th.nosort:hover {background:#EDF3EF}
+.tab thead th.fx {background:#EDF3EF;}
+.tab tbody tr {background:#FFFFFF}
+.tab tbody tr:nth-child(odd) {background:#F9FBFA}
+.tab tbody tr:hover {background:#EAF4EE}
+.tab tbody tr.parte {background:#FFF3E5}
+.tab tbody tr.marcada {background:#E3F3E8}
+.tab tbody tr.prov {background:#F8F4FB}
+.tab th + th,.tab td + td {border-left:1px solid #F0F3F0}
+.tab td.txt {max-width:215px;overflow:hidden;text-overflow:ellipsis;}
+.tab td select {font-size:10.9px;padding:3px 5px;min-height:23px;max-width:190px;border-radius:5px;}
+.tab td.obs input {font-size:10.9px;width:145px;padding:3px 5px;min-height:22px;border-radius:5px}
+.tab input[type=checkbox] {width:13px;height:13px;margin:0}
+.tab td.auto {padding-top:9px}
+.tab .fx1 {left:0;width:32px;min-width:32px;max-width:32px}
+.tab .fx2 {left:32px;width:92px;min-width:92px;max-width:92px}
+.tab .fx3 {left:124px;width:215px;min-width:215px;max-width:215px}
+.tab .fx4 {left:339px;width:168px;min-width:168px;max-width:168px;box-shadow:5px 0 6px -7px #829887}
+.tab td.fx select,.tab td.fx input[data-k] {max-width:100%;width:100%;min-width:0}
+.tab td.fx {background:#FFFFFF}
+.tab tbody tr:nth-child(odd) td.fx {background:#F9FBFA}
+.tab tbody tr:hover td.fx {background:#EAF4EE}
+.tab tbody tr.parte td.fx {background:#FFF3E5}
+.tab tbody tr.marcada td.fx {background:#E3F3E8}
+.tab tbody tr.prov td.fx {background:#F8F4FB}
+.tab tbody tr.conflito td.fx {background:#FFF6E2}
+.th-filtro {color:#4F745D;background:#DAE9DE;}
+.th-filtro:hover {background:#CBDFC9}
+.pager {min-height:29px;gap:6px;font-size:11px;justify-content:flex-end;}
+.pager .btn {min-height:25px;padding:4px 9px}
+.tabela-wrap--resumo {max-height:calc(100dvh - 252px)}
+.tab--resumo {width:max-content;min-width:100%}
+.tab--resumo th,.tab--resumo td {padding:5px 9px}
+.tab--resumo thead th.tot {background:#D9EAE0;color:#23563B}
+.tab--resumo tr.grupo th,.tab--resumo tr.grupo td {background:#EAF4EF}
+.tab--resumo tfoot td,.tab--resumo tfoot th {border-top:2px solid #D5E8DA}
+.resumo__barra {padding:8px 10px;gap:6px}
+.seg-fonte {gap:3px;border-radius:8px;padding:2px}
+.seg-fonte button {border-radius:6px;padding:5px 8px;font-size:10.6px}
+
+/* Janelas maiores, roláveis e com ação sempre visível */
+dialog {border:1px solid #D6E3DA;border-radius:11px;background:white;box-shadow:0 26px 72px rgba(24,50,35,.24);width:min(850px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);padding:0;}
+dialog[open] {display:flex;flex-direction:column;min-height:0;}
+dialog::backdrop {background:rgba(17,38,27,.36);backdrop-filter:blur(2px)}
+dialog.dlg--largo {width:min(1200px,calc(100vw - 28px));max-width:calc(100vw - 28px)}
+dialog.dlg--ajuda {width:min(1280px,calc(100vw - 28px));max-width:calc(100vw - 28px)}
+.dlg__cab {position:relative;background:#164B39;color:#fff;padding:11px 48px 11px 16px;min-height:42px;font-size:13px;letter-spacing:0;text-transform:none;flex-shrink:0;}
+dialog .dlg__cab.dlg__cab--prov {background:#695597}
+dialog .dlg__cab.dlg__cab--alt {background:#21658F}
+.dlg__corpo {overflow:auto;overscroll-behavior:contain;padding:14px 16px;min-height:0;flex:1 1 auto;scrollbar-width:thin}
+.dlg__rod {position:relative;flex-shrink:0;padding:9px 14px;background:#F8FAF8;border-top:1px solid #E3EBE5;gap:6px;align-items:center;}
+dialog .form {gap:10px}
+dialog .form__bloco {gap:4px}
+dialog .form__linha {gap:6px}
+dialog .previa {max-height:42vh;overflow:auto;scrollbar-width:thin}
+dialog .previa--cats {max-height:35vh}
+dialog .conf-lista {max-height:52vh}
+dialog .cat-caixas {max-height:36vh}
+dialog .lista-obras {max-height:55vh}
+dialog .ajuda {height:min(78vh,850px);min-height:0;flex:1;}
+dialog .ajuda__indice {padding:10px 8px}
+dialog .ajuda__texto {padding:16px 20px 24px}
+dialog .tab--mini {font-size:11px}
+dialog .tab--mini th,dialog .tab--mini td {height:27px;padding:4px 7px}
+dialog .partes input {padding:5px 8px;border-radius:7px}
+dialog .partes select {padding:5px 8px;border-radius:7px}
+.btn-dialog-expand {position:absolute;right:12px;top:7px;width:28px;height:28px;border:1px solid rgba(255,255,255,.35);border-radius:6px;color:white;background:rgba(255,255,255,.1);font-size:16px;cursor:pointer;line-height:1;display:grid;place-items:center;}
+.btn-dialog-expand:hover {background:rgba(255,255,255,.25)}
+dialog.dlg--ajuda .btn-dialog-expand {right:44px}
+dialog.dlg--max {width:calc(100vw - 18px)!important;max-width:calc(100vw - 18px)!important;height:calc(100dvh - 18px);max-height:calc(100dvh - 18px);}
+dialog.dlg--max .dlg__corpo {flex:1;}
+dialog.dlg--max .previa {max-height:56vh}
+dialog.dlg--max .ajuda {height:auto;min-height:0;}
+
+/* Detalhes do shell e telas de apoio */
+.rodape {background:#F6F9F7;color:#7D8C83;border-top:1px solid #E5EDE7}
+.rodape b {color:#3C6550}
+.rodape__inner {max-width:none;padding:6px 14px;font-size:10px;gap:10px}
+.popcol {border:1px solid #D9E5DC;border-radius:9px;box-shadow:0 12px 30px rgba(18,42,25,.12)}
+.popover {border-radius:9px;box-shadow:0 14px 32px rgba(18,42,25,.12)}
+.faixa {padding:6px 14px}
+#telaAbertura .btn-iniciar {border-radius:10px;box-shadow:0 8px 18px rgba(0,0,0,.13);padding:13px 39px;font-size:15px;}
+.abertura::before {height:44%;opacity:.5}
+.menu-card {border-radius:12px;padding:22px 20px;box-shadow:0 7px 24px rgba(0,0,0,.11)}
+.conexao__card {border-radius:13px;padding:23px 26px}
+.pasta {border-radius:9px}
+.obra-item {border-radius:8px}
+
+/* Alternâncias do próprio usuário */
+body.ui-normal {--linha-dados:38px;--celula-y:8px;--celula-x:10px;--tabela-fonte:12px}
+body.ui-normal .tab td select {font-size:11.5px;min-height:27px;padding:4px 6px;}
+body.ui-normal .tab td.obs input {font-size:11.5px;min-height:26px}
+/* Modo Mínimo (25/11/2026): o máximo de linhas na tela */
+html body.ui-ultra {--linha-dados:22px;--celula-y:0px;--celula-x:6px;--tabela-fonte:10.8px}
+html body.ui-ultra .tab td select {font-size:10.4px;min-height:18px;height:18px;padding:0 3px}
+html body.ui-ultra .tab td.obs input {font-size:10.4px;min-height:18px;height:18px;padding:0 4px}
+html body.ui-ultra .tab td.auto {padding-top:2px}
+html body.ui-ultra .tab thead th {height:26px}
+body.ui-foco #telaEdicao .masthead__inner {min-height:47px;padding:5px 14px}
+body.ui-foco #telaEdicao .masthead__logo {width:70px;max-height:33px}
+body.ui-foco #telaEdicao .masthead__titulo--peq {display:none}
+body.ui-foco #telaEdicao .selo__tag {display:none}
+body.ui-foco #telaEdicao .selo__rot {display:none}
+body.ui-foco #telaEdicao .selo__obra {font-size:12.5px}
+body.ui-foco #telaEdicao .seg button {padding:4px 10px;font-size:11px}
+body.ui-foco #telaEdicao .btn-topo {min-height:27px;padding:4px 8px;font-size:10px}
+body.ui-foco #telaEdicao .kpis {display:none}
+body.ui-foco #telaEdicao > main {padding:7px 10px 5px;gap:5px}
+body.ui-foco #app,body.ui-foco #resumo {gap:5px!important}
+body.ui-foco #lote {padding:5px 8px}
+body.ui-foco .tabela-wrap {max-height:calc(100dvh - 175px)}
+body.ui-foco .tabela-wrap--resumo {max-height:calc(100dvh - 164px)}
+body.ui-foco .rodape {display:none}
+
+/* Desktop menor / notebook: preservar acesso às funções, sem cortar botões */
+@media (max-width:1440px) {
+  .masthead__inner {grid-template-columns:auto 100px minmax(110px,1fr) minmax(0,auto);padding:8px 12px;gap:10px}
+  .masthead__logo {width:90px}
+  .masthead__dir {gap:8px}
+  .selo__obra {font-size:13px;max-width:160px}
+  .btn-topo {padding:5px 8px;font-size:10.5px}
+  .nav__inner {padding:0 10px}
+  .filtro input[type=search] {width:190px;min-width:160px}
+}
+@media (max-width:1100px) {
+  .masthead__inner {grid-template-columns:auto 80px minmax(95px,1fr) minmax(0,auto)}
+  .masthead__logo {width:77px}
+  .masthead__dir {flex-wrap:wrap;justify-content:flex-end}
+  .acoes {flex-wrap:wrap;justify-content:flex-end}
+  .nav__inner {row-gap:0}
+  .filtro {justify-content:flex-start;margin-left:0;width:100%;flex-wrap:wrap}
+  .situacao {flex-wrap:wrap}
+  #telaEdicao > main {padding:9px 10px}
+  .tabela-wrap {max-height:calc(100dvh - 330px)}
+}
+@media (max-width:700px) {
+  .masthead__inner {grid-template-columns:1fr auto;min-height:auto}
+  .masthead__centro {align-items:flex-end;grid-column:2;grid-row:1}
+  .masthead__logo {grid-row:1;grid-column:2}
+  .masthead__dir {grid-column:1/-1;justify-content:space-between;gap:8px}
+  .acoes {gap:5px}
+  .selo {text-align:left;border-right:0;padding-right:0}
+  .selo__obra {max-width:130px}
+  .nav__inner {display:flex;flex-wrap:wrap;padding:0 8px;gap:0 8px}
+  .situacao {border-left:0;padding-left:0}
+  .nav button.aba {padding:8px 7px}
+  .filtro {flex-wrap:wrap;padding:6px 0}
+  .filtro input[type=search] {flex:1;min-width:160px;max-width:none}
+  .kpis,.kpis--3 {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi__valor {font-size:18px}
+  .btn,.pilula {font-size:10px}
+  .tabela-wrap {max-height:calc(100dvh - 390px)}
+  dialog.dlg--ajuda .ajuda {grid-template-columns:1fr}
+  dialog .ajuda__indice {display:none}
+}
+
+/* Entrada pela Central: a escolha da obra substitui a antiga tela de abertura. */
+body.tela-selecao {min-height:100vh;background:#f5f8f6;}
+body.tela-selecao #telaAbertura,
+body.tela-selecao #telaMenu,
+body.tela-selecao #telaConexao,
+body.tela-selecao #telaEdicao {display:none!important;}
+body.tela-selecao dialog[open] {max-height:90dvh;}
+
+@media (max-width: 820px) {
+  .ecossistema-back {grid-column:1;grid-row:1;justify-self:start}
+  .masthead__centro {grid-column:1 / -1;grid-row:2}
+  .masthead__dir {grid-column:1 / -1;grid-row:3;justify-self:stretch;width:100%}
+}
+
+/* V5 — páginas de abertura/conexão ocupam exatamente uma viewport.
+ * O link de volta fica DENTRO de cada seção, sem criar uma linha extra no body.
+ */
+.ecossistema-back--tela {
+  position:absolute;
+  left:clamp(12px,2vw,24px);
+  top:clamp(12px,2vh,20px);
+  z-index:10;
+  background:rgba(8,49,37,.40);
+  border-color:rgba(255,255,255,.26);
+}
+.ecossistema-back--tela:hover {background:rgba(8,49,37,.75)}
+body.tela-conexao {height:100dvh;min-height:100dvh;overflow:hidden;}
+#telaConexao {
+  height:100dvh;
+  min-height:0;
+  overflow:hidden;
+  padding:clamp(12px,2vh,22px) 20px;
+}
+#telaConexao .conexao {
+  width:100%;
+  max-height:100%;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  padding:6px 2px;
+}
+@media (max-height:680px) {
+  #telaConexao .conexao {gap:12px}
+  #telaConexao .conexao__logo {width:135px}
+  #telaConexao .conexao__card {padding:16px 20px;gap:10px}
+  #telaConexao .pasta {padding:8px 12px}
+}

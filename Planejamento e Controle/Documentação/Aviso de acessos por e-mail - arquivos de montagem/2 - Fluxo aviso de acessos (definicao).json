@@ -1,0 +1,503 @@
+{
+  "name": "b7c41e2a-5d0f-4c8e-9a61-3f2d7e9c4a10",
+  "id": "/providers/Microsoft.Flow/flows/b7c41e2a-5d0f-4c8e-9a61-3f2d7e9c4a10",
+  "type": "Microsoft.Flow/flows",
+  "properties": {
+    "apiId": "/providers/Microsoft.PowerApps/apis/shared_logicflows",
+    "displayName": "Produção Conectada - Aviso de acessos por e-mail",
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "A_cada_10_minutos": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Minute",
+            "interval": 10
+          },
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1
+            }
+          }
+        }
+      },
+      "actions": {
+        "Ler_parametros": {
+          "runAfter": {},
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sharepointonline",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "operationId": "GetFileContentByPath"
+            },
+            "parameters": {
+              "dataset": "https://mrvengenhariasa.sharepoint.com/sites/PlanejamentoeControle-Urba",
+              "path": "/Documentos Compartilhados/General/Planejamento e controle/00 - Projeto Urba Conectada/Banco de dados/_Comum/comum_acesso_parametro.json",
+              "inferContentType": false
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "PAR": {
+          "runAfter": {
+            "Ler_parametros": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@json(if(contains(string(body('Ler_parametros')), '$content'), base64ToString(body('Ler_parametros')?['$content']), string(body('Ler_parametros'))))"
+        },
+        "Sel_PAR": {
+          "runAfter": {
+            "PAR": [
+              "Succeeded"
+            ]
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('PAR')",
+            "select": "@concat('\"', item()?['chave'], '\":', string(createArray(item()?['valor'])))"
+          }
+        },
+        "P": {
+          "runAfter": {
+            "Sel_PAR": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@json(concat('{', join(body('Sel_PAR'), ','), '}'))"
+        },
+        "Modo": {
+          "runAfter": {
+            "P": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@toLower(trim(string(coalesce(outputs('P')?['email_aviso_modo']?[0], 'teste'))))"
+        },
+        "Se_ligado": {
+          "runAfter": {
+            "Modo": [
+              "Succeeded"
+            ]
+          },
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Modo')",
+                    "desligado"
+                  ]
+                }
+              }
+            ]
+          },
+          "actions": {
+            "Ler_ultimo": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sharepointonline",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "GetFileContentByPath"
+                },
+                "parameters": {
+                  "dataset": "https://mrvengenhariasa.sharepoint.com/sites/PlanejamentoeControle-Urba",
+                  "path": "/Documentos Compartilhados/General/Planejamento e controle/00 - Projeto Urba Conectada/Banco de dados/_Comum/Avisos por e-mail/ultimo_enviado.json",
+                  "inferContentType": false
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "ULT": {
+              "runAfter": {
+                "Ler_ultimo": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@json(if(contains(string(body('Ler_ultimo')), '$content'), base64ToString(body('Ler_ultimo')?['$content']), string(body('Ler_ultimo'))))"
+            },
+            "Ler_historico": {
+              "runAfter": {
+                "ULT": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sharepointonline",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "operationId": "GetFileContentByPath"
+                },
+                "parameters": {
+                  "dataset": "https://mrvengenhariasa.sharepoint.com/sites/PlanejamentoeControle-Urba",
+                  "path": "/Documentos Compartilhados/General/Planejamento e controle/00 - Projeto Urba Conectada/Banco de dados/_Comum/comum_acesso_historico.json",
+                  "inferContentType": false
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "HIS": {
+              "runAfter": {
+                "Ler_historico": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@json(if(contains(string(body('Ler_historico')), '$content'), base64ToString(body('Ler_historico')?['$content']), string(body('Ler_historico'))))"
+            },
+            "Novos": {
+              "runAfter": {
+                "HIS": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('HIS')",
+                "where": "@greater(int(item()?['id']), int(coalesce(outputs('ULT')?['ultimo_id'], 0)))"
+              }
+            },
+            "Se_tem_novos": {
+              "runAfter": {
+                "Novos": [
+                  "Succeeded"
+                ]
+              },
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "greater": [
+                      "@length(body('Novos'))",
+                      0
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "EhTeste": {
+                  "runAfter": {},
+                  "type": "Compose",
+                  "inputs": "@not(equals(outputs('Modo'), 'valendo'))"
+                },
+                "EmailTeste": {
+                  "runAfter": {
+                    "EhTeste": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@replace(replace(trim(string(coalesce(outputs('P')?['email_aviso_teste']?[0], ''))), ',', ';'), ' ', '')"
+                },
+                "ParaPedidos": {
+                  "runAfter": {
+                    "EmailTeste": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@replace(replace(trim(string(coalesce(outputs('P')?['email_aviso_pedidos_para']?[0], ''))), ',', ';'), ' ', '')"
+                },
+                "Copia": {
+                  "runAfter": {
+                    "ParaPedidos": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@replace(replace(trim(string(coalesce(outputs('P')?['email_aviso_copia']?[0], ''))), ',', ';'), ' ', '')"
+                },
+                "Ler_logo": {
+                  "runAfter": {
+                    "Copia": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_sharepointonline",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "operationId": "GetFileContentByPath"
+                    },
+                    "parameters": {
+                      "dataset": "https://mrvengenhariasa.sharepoint.com/sites/PlanejamentoeControle-Urba",
+                      "path": "/Documentos Compartilhados/General/Planejamento e controle/00 - Projeto Urba Conectada/Planejamento e Controle/assets/urba-logo.png",
+                      "inferContentType": false
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Logo": {
+                  "runAfter": {
+                    "Ler_logo": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@concat('data:image/png;base64,', body('Ler_logo')?['$content'])"
+                },
+                "Pedidos": {
+                  "runAfter": {
+                    "Logo": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@body('Novos')",
+                    "where": "@contains(createArray('Cadastrou-se e pediu acesso', 'Pediu acesso', 'Pediu troca de senha'), item()?['acao'])"
+                  }
+                },
+                "Se_tem_pedidos": {
+                  "runAfter": {
+                    "Pedidos": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "If",
+                  "expression": {
+                    "and": [
+                      {
+                        "greater": [
+                          "@length(body('Pedidos'))",
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  "actions": {
+                    "Linhas_pedidos": {
+                      "runAfter": {},
+                      "type": "Select",
+                      "inputs": {
+                        "from": "@body('Pedidos')",
+                        "select": "@concat('<tr><td style=\"padding:10px 12px;border-bottom:1px solid #E6E1DA;vertical-align:top\"><b style=\"color:#195042\">', replace(replace(replace(string(coalesce(item()?['quem'], item()?['alvo'])), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), '</b><br><span style=\"color:#6B7A74;font-size:12.5px\">', replace(replace(replace(string(item()?['alvo']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), '</span></td><td style=\"padding:10px 12px;border-bottom:1px solid #E6E1DA;vertical-align:top\">', if(equals(item()?['acao'], 'Pediu troca de senha'), '<b>Troca de senha</b>', concat(if(equals(item()?['acao'], 'Cadastrou-se e pediu acesso'), '<span style=\"background:#F39530;color:#fff;border-radius:10px;padding:1px 8px;font-size:11px;white-space:nowrap\">PESSOA NOVA</span><br>', ''), replace(replace(replace(string(replace(replace(replace(replace(replace(replace(replace(string(item()?['detalhe']), ' — só ver', ' · acesso para consulta'), ' — trabalhar', ' · acesso para consultar e editar'), ', parte só ver', ', parte para consulta'), ' (só ver)', ' (acesso para consulta)'), ', só ver', ' (acesso para consulta)'), 'administra, todos', 'administração do módulo'), 'liberado, ', '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'))), '</td><td style=\"padding:10px 12px;border-bottom:1px solid #E6E1DA;vertical-align:top;white-space:nowrap;color:#6B7A74;font-size:12.5px\">', convertFromUtc(item()?['quando'], 'E. South America Standard Time', 'dd/MM HH:mm'), '</td></tr>')"
+                      }
+                    },
+                    "Enviar_pedidos": {
+                      "runAfter": {
+                        "Linhas_pedidos": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_office365",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                          "operationId": "SendEmailV2"
+                        },
+                        "parameters": {
+                          "emailMessage/To": "@{if(outputs('EhTeste'), outputs('EmailTeste'), outputs('ParaPedidos'))}",
+                          "emailMessage/Subject": "@{concat(if(outputs('EhTeste'), '[TESTE] ', ''), 'Produção Conectada — ', if(equals(length(body('Pedidos')), 1), concat('pedido de acesso de ', string(coalesce(first(body('Pedidos'))?['quem'], first(body('Pedidos'))?['alvo']))), concat(length(body('Pedidos')), ' pedidos novos de acesso')), if(outputs('EhTeste'), concat(' (iria para ', outputs('ParaPedidos'), ')'), ''))}",
+                          "emailMessage/Body": "<div style=\"background:#EEF2EF;padding:20px 8px;font-family:'Segoe UI',Arial,sans-serif\">\n<table role=\"presentation\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:620px;width:100%;border-collapse:collapse;background:#FFFFFF\">\n<tr><td style=\"background:#195042;padding:18px 24px;border-bottom:4px solid #F39530\">\n<img src=\"@{outputs('Logo')}\" alt=\"urba\" width=\"128\" height=\"28\" style=\"display:block;border:0;height:28px;width:128px;color:#FFFFFF;font-size:22px;font-weight:bold\">\n<div style=\"color:#CFE0D3;font-size:11px;letter-spacing:1.6px;margin-top:10px\">PRODUÇÃO CONECTADA · ACESSOS</div>\n</td></tr>\n@{if(outputs('EhTeste'), concat('<tr><td style=\"background:#FFF3CD;border-bottom:1px solid #F39530;padding:10px 24px;font-size:13px;color:#5A4500\"><b>E-MAIL DE TESTE</b> — de verdade, esta mensagem iria para ', outputs('ParaPedidos'), '.</td></tr>'), '')}\n<tr><td style=\"background:#FAF7F3;padding:24px;color:#1E2B27;font-size:14px;line-height:1.55\"><h2 style=\"margin:0 0 6px;font-size:19px;color:#195042\">@{if(equals(length(body('Pedidos')), 1), 'Pedido novo de acesso', concat(length(body('Pedidos')), ' pedidos novos de acesso'))}</h2>\n<p style=\"margin:0 0 16px\">Chegou pedido na Produção Conectada esperando a sua aprovação:</p>\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-collapse:collapse;background:#FFFFFF;border:1px solid #E6E1DA;font-size:13.5px\">\n<tr style=\"background:#195042;color:#FFFFFF\"><td style=\"padding:8px 12px;font-size:12px\">Quem</td><td style=\"padding:8px 12px;font-size:12px\">O que pediu</td><td style=\"padding:8px 12px;font-size:12px\">Quando</td></tr>\n@{join(body('Linhas_pedidos'), '')}\n</table>\n<p style=\"margin:18px 0 0\">Para aprovar ou recusar: abra a Produção Conectada › <b>Governança de acesso</b> › aba <b>Pedidos</b>.</p></td></tr>\n<tr><td style=\"padding:14px 24px;font-size:12px;color:#6B7A74;border-top:1px solid #E6E1DA\">Mensagem automática da Produção Conectada · Urba. Não precisa responder.</td></tr>\n</table></div>",
+                          "emailMessage/Importance": "Normal"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {}
+                  }
+                },
+                "Decisoes": {
+                  "runAfter": {
+                    "Se_tem_pedidos": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@body('Novos')",
+                    "where": "@and(contains(createArray('Aprovou pedido', 'Recusou pedido', 'Mudou acessos', 'Mudou o perfil', 'Liberou troca de senha', 'Cadastrou pessoa', 'Reativou acesso'), item()?['acao']), contains(string(item()?['alvo']), '@'), not(equals(toLower(string(item()?['alvo'])), toLower(string(item()?['quem_email'])))))"
+                  }
+                },
+                "Emails_pessoas": {
+                  "runAfter": {
+                    "Decisoes": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@body('Decisoes')",
+                    "select": "@toLower(string(item()?['alvo']))"
+                  }
+                },
+                "Pessoa": {
+                  "runAfter": {
+                    "Emails_pessoas": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Foreach",
+                  "foreach": "@union(body('Emails_pessoas'), body('Emails_pessoas'))",
+                  "actions": {
+                    "Da_pessoa": {
+                      "runAfter": {},
+                      "type": "Query",
+                      "inputs": {
+                        "from": "@body('Decisoes')",
+                        "where": "@equals(toLower(string(item()?['alvo'])), items('Pessoa'))"
+                      }
+                    },
+                    "Recusas": {
+                      "runAfter": {
+                        "Da_pessoa": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Query",
+                      "inputs": {
+                        "from": "@body('Da_pessoa')",
+                        "where": "@equals(item()?['acao'], 'Recusou pedido')"
+                      }
+                    },
+                    "Linhas_pessoa": {
+                      "runAfter": {
+                        "Recusas": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Select",
+                      "inputs": {
+                        "from": "@body('Da_pessoa')",
+                        "select": "@concat('<tr><td style=\"padding:10px 14px;border-bottom:1px solid #E6E1DA\">', if(equals(item()?['acao'], 'Aprovou pedido'), concat('<b style=\"color:#195042\">Liberado:</b> ', replace(replace(replace(string(replace(replace(replace(replace(replace(replace(replace(string(item()?['detalhe']), ' — só ver', ' · acesso para consulta'), ' — trabalhar', ' · acesso para consultar e editar'), ', parte só ver', ', parte para consulta'), ' (só ver)', ' (acesso para consulta)'), ', só ver', ' (acesso para consulta)'), 'administra, todos', 'administração do módulo'), 'liberado, ', '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), if(equals(item()?['acao'], 'Recusou pedido'), concat('<b style=\"color:#B3261E\">Pedido recusado:</b> ', replace(replace(replace(string(replace(replace(replace(replace(replace(replace(replace(string(item()?['detalhe']), ' — só ver', ' · acesso para consulta'), ' — trabalhar', ' · acesso para consultar e editar'), ', parte só ver', ', parte para consulta'), ' (só ver)', ' (acesso para consulta)'), ', só ver', ' (acesso para consulta)'), 'administra, todos', 'administração do módulo'), 'liberado, ', '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), if(equals(item()?['acao'], 'Mudou acessos'), concat('<b style=\"color:#195042\">Seus acessos agora:</b> ', replace(replace(replace(string(replace(replace(replace(replace(replace(replace(replace(string(last(split(string(item()?['detalhe']), 'Depois: '))), ' — só ver', ' · acesso para consulta'), ' — trabalhar', ' · acesso para consultar e editar'), ', parte só ver', ', parte para consulta'), ' (só ver)', ' (acesso para consulta)'), ', só ver', ' (acesso para consulta)'), 'administra, todos', 'administração do módulo'), 'liberado, ', '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), if(equals(item()?['acao'], 'Mudou o perfil'), concat('<b style=\"color:#195042\">Seu perfil:</b> ', replace(replace(replace(string(last(split(string(item()?['detalhe']), ' → '))), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), if(equals(item()?['acao'], 'Liberou troca de senha'), '<b style=\"color:#195042\">Troca de senha liberada:</b> no próximo acesso, crie a sua senha nova.', if(equals(item()?['acao'], 'Cadastrou pessoa'), '<b style=\"color:#195042\">Cadastro feito</b> na Produção Conectada.', if(equals(item()?['acao'], 'Reativou acesso'), '<b style=\"color:#195042\">Acesso reativado.</b>', replace(replace(replace(string(item()?['acao']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')))))))), '</td></tr>')"
+                      }
+                    },
+                    "Enviar_pessoa": {
+                      "runAfter": {
+                        "Linhas_pessoa": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_office365",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                          "operationId": "SendEmailV2"
+                        },
+                        "parameters": {
+                          "emailMessage/To": "@{if(outputs('EhTeste'), outputs('EmailTeste'), items('Pessoa'))}",
+                          "emailMessage/Subject": "@{concat(if(outputs('EhTeste'), '[TESTE] ', ''), 'Produção Conectada — seu acesso foi atualizado', if(outputs('EhTeste'), concat(' (iria para ', items('Pessoa'), ')'), ''))}",
+                          "emailMessage/Body": "<div style=\"background:#EEF2EF;padding:20px 8px;font-family:'Segoe UI',Arial,sans-serif\">\n<table role=\"presentation\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:620px;width:100%;border-collapse:collapse;background:#FFFFFF\">\n<tr><td style=\"background:#195042;padding:18px 24px;border-bottom:4px solid #F39530\">\n<img src=\"@{outputs('Logo')}\" alt=\"urba\" width=\"128\" height=\"28\" style=\"display:block;border:0;height:28px;width:128px;color:#FFFFFF;font-size:22px;font-weight:bold\">\n<div style=\"color:#CFE0D3;font-size:11px;letter-spacing:1.6px;margin-top:10px\">PRODUÇÃO CONECTADA · ACESSOS</div>\n</td></tr>\n@{if(outputs('EhTeste'), concat('<tr><td style=\"background:#FFF3CD;border-bottom:1px solid #F39530;padding:10px 24px;font-size:13px;color:#5A4500\"><b>E-MAIL DE TESTE</b> — de verdade, esta mensagem iria para ', items('Pessoa'), '.</td></tr>'), '')}\n<tr><td style=\"background:#FAF7F3;padding:24px;color:#1E2B27;font-size:14px;line-height:1.55\"><h2 style=\"margin:0 0 6px;font-size:19px;color:#195042\">@{if(equals(length(body('Recusas')), length(body('Da_pessoa'))), 'Seu pedido de acesso foi analisado', 'Seu acesso foi atualizado')}</h2>\n<p style=\"margin:0 0 16px\">Olá! Houve mudança no seu acesso à Produção Conectada:</p>\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-collapse:collapse;background:#FFFFFF;border:1px solid #E6E1DA;border-left:4px solid #F39530;font-size:13.5px\">\n@{join(body('Linhas_pessoa'), '')}\n</table>\n<p style=\"margin:18px 0 0\">@{replace(replace(replace(string(coalesce(outputs('P')?['email_aviso_como_entrar']?[0], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')}</p>\n<p style=\"margin:10px 0 0;color:#6B7A74;font-size:12.5px\">Dúvidas: fale com o time de Planejamento e Controle.</p></td></tr>\n<tr><td style=\"padding:14px 24px;font-size:12px;color:#6B7A74;border-top:1px solid #E6E1DA\">Mensagem automática da Produção Conectada · Urba. Não precisa responder.</td></tr>\n</table></div>",
+                          "emailMessage/Importance": "Normal",
+                          "emailMessage/Cc": "@{if(outputs('EhTeste'), '', outputs('Copia'))}"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "runtimeConfiguration": {
+                    "concurrency": {
+                      "repetitions": 1
+                    }
+                  }
+                },
+                "Ids_novos": {
+                  "runAfter": {
+                    "Pessoa": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@body('Novos')",
+                    "select": "@int(item()?['id'])"
+                  }
+                },
+                "Meta_ultimo": {
+                  "runAfter": {
+                    "Ids_novos": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_sharepointonline",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "operationId": "GetFileMetadataByPath"
+                    },
+                    "parameters": {
+                      "dataset": "https://mrvengenhariasa.sharepoint.com/sites/PlanejamentoeControle-Urba",
+                      "path": "/Documentos Compartilhados/General/Planejamento e controle/00 - Projeto Urba Conectada/Banco de dados/_Comum/Avisos por e-mail/ultimo_enviado.json"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Gravar_ultimo": {
+                  "runAfter": {
+                    "Meta_ultimo": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_sharepointonline",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "operationId": "UpdateFile"
+                    },
+                    "parameters": {
+                      "dataset": "https://mrvengenhariasa.sharepoint.com/sites/PlanejamentoeControle-Urba",
+                      "id": "@body('Meta_ultimo')?['Id']",
+                      "body": "@{concat('{\"ultimo_id\":', string(max(body('Ids_novos'))), ',\"atualizado_em\":\"', utcNow(), '\",\"obs\":\"Gravado só pelo fluxo Produção Conectada - Aviso de acessos por e-mail. Último id do comum_acesso_historico.json que já foi avisado. Não mexer.\"}')}"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "connectionName": "shared-sharepointonl-rf01",
+        "source": "Embedded",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+        "tier": "NotSpecified"
+      },
+      "shared_office365": {
+        "connectionName": "shared-office365-rf01",
+        "source": "Embedded",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_office365",
+        "tier": "NotSpecified"
+      }
+    },
+    "flowFailureAlertSubscribed": true,
+    "isManaged": false
+  }
+}

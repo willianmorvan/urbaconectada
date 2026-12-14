@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rateio Backoffice | Planejamento e Controle</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon-urba.svg">
+<link rel="stylesheet" href="../planejamento/css/planejamento.css">
+<link rel="stylesheet" href="css/rateio.css">
+<link rel="stylesheet" href="../../css/faixa-urba.css">
+</head>
+<body class="tela-entrada">
+<div id="msgs"></div>
+
+<!-- ===================== ENTRADA (só quando o navegador pede acesso) ===================== -->
+<section id="telaEntrada" class="cheia">
+  <a href="../../index.html" class="voltar voltar--tela">← Central</a>
+  <div class="conexao">
+    <img class="conexao__logo" src="../planejamento/assets/urba-logo.png" alt="Urba">
+    <div class="cartao"><h1>Rateio Backoffice</h1><p id="entradaTexto"></p>
+      <div class="rodape-cartao"><span class="muted">A ferramenta usa só a pasta Banco de dados.</span><button class="bt bt--forte" id="btnEntrar">Entrar</button></div></div>
+  </div>
+</section>
+
+<!-- ===================== CARGA INICIAL ===================== -->
+<section id="telaCarga" class="cheia">
+  <a href="../../index.html" class="voltar voltar--tela">← Central</a>
+  <div class="conexao conexao--larga">
+    <img class="conexao__logo" src="../planejamento/assets/urba-logo.png" alt="Urba">
+    <div class="cartao" id="cargaCorpo"></div>
+  </div>
+</section>
+
+<!-- ===================== PÁGINA ===================== -->
+<div id="telaPagina" class="tem-faixa">
+<div class="faixa-urba"><a class="faixa-urba__logo" href="https://www.urba.com.br" target="_blank" rel="noopener" title="Site da Urba"><img src="../../assets/urba-logo-branco.svg" alt="Urba"></a><span class="faixa-urba__sep"></span><span class="faixa-urba__trilha"><a href="../../index.html">Planejamento e Controle</a> › <button type="button" class="faixa-urba__nome" onclick="document.getElementById('btnInicio').click()" title="Voltar à página inicial do Rateio Backoffice">Rateio Backoffice</button></span><span class="faixa-urba__tag faixa-urba__tag--teste">EM TESTE</span><span class="faixa-urba__esp"></span><a class="faixa-urba__voltar" href="../../index.html" title="Voltar à Central">← Central</a></div>
+<header class="topo">
+  <a href="../../index.html" class="voltar">← Central</a>
+  <img class="topo__logo" src="../planejamento/assets/urba-logo-cor.svg" alt="Urba">
+  <button class="topo__tit topo__tit--bt" id="btnInicio" title="Voltar à página inicial do Rateio Backoffice">PLANEJAMENTO E CONTROLE<b>Rateio Backoffice</b></button>
+  <nav class="secoes">
+    <button data-secao="calc"><b>Calculadora backoffice</b><span>cálculo do mês, diagramas e resquícios</span></button>
+    <button data-secao="op"><b>Operação</b><span>notas de débito</span></button>
+    <button data-secao="res"><b>Resultado</b><span>o que subiu ou desceu</span></button>
+  </nav>
+  <span class="esp"></span>
+  <button class="bt" id="btnExportarExt" title="Escolha o mês: sai a extração que o mês usa (igual à tela)">⇩ Exportar extração do SAP</button>
+  <button class="bt" id="btnImportar">⇪ Importar extração do SAP</button>
+  <button class="bt-ajuda" data-ajuda="dlgAjuda" title="Como usar">?</button>
+</header>
+<nav class="barra" id="barraMes">
+  <span class="mesnav"><button id="mesAnt" aria-label="Mês anterior">‹</button><span id="mesNome"></span><button id="mesProx" aria-label="Próximo mês">›</button></span>
+  <span class="status" id="mesSituacao"></span>
+  <button class="bt" id="btnFechar" hidden></button>
+  <span class="esp"></span><span class="muted" id="mesFonte"></span>
+</nav>
+<div class="abas" id="abas"></div>
+<main class="pagina"><div class="folha" id="conteudo"></div></main>
+<footer class="rodape-site"><span>Ferramentas internas · Planejamento e Controle · Urba Desenvolvimento Urbano</span><span>Uso interno</span></footer>
+</div>
+
+<input type="file" id="arqSap" accept=".xlsx" hidden>
+<input type="file" id="arqModeloNd" accept=".xlsx" hidden>
+<input type="file" id="arqDiagramas" accept=".xlsx,.xlsm" hidden>
+<datalist id="listaDiagramas"></datalist>
+<datalist id="listaCentrosSap"></datalist>
+<input type="file" id="arqPlano" accept=".xlsx,.xlsm" hidden>
+<input type="file" id="arqPontuais" accept=".xlsx,.xlsm" hidden>
+
+<!-- ===================== CADASTRO (diagrama / item pontual) ===================== -->
+<dialog id="dlgCad">
+  <div class="dlg__cab"><span id="cadTitulo"></span><button class="dlg__x" data-fechar="dlgCad">✕</button></div>
+  <div class="form-cad" id="cadCorpo"></div>
+  <div class="dlg__rod" id="cadRod"></div>
+</dialog>
+
+<!-- ===================== ITENS PONTUAIS (pop-up) ===================== -->
+<dialog id="dlgPont">
+  <div class="dlg__cab">Itens pontuais<button class="dlg__x" data-fechar="dlgPont">✕</button></div>
+  <div class="pont-corpo" id="pontCorpo"></div>
+  <div class="dlg__rod"><span class="muted" id="pontRodTxt" style="margin-right:auto">Clique no item para editar.</span><button class="bt" id="btnImportarPont" title="Cole a tabela do Excel (Descrição | Valor e, se houver: Diagrama | Operação | Empresa | Divisão) ou escolha o arquivo">⇪ Importar tabela</button><button class="bt" id="btnDividirPont">÷ Dividir um valor</button><button class="bt" id="btnNovoPontual">+ Novo item pontual</button><button class="bt bt--forte" id="btnSalvarPont">Salvar</button></div>
+</dialog>
+
+<!-- ===================== MANUAL ===================== -->
+<dialog id="dlgAjuda">
+  <div class="dlg__cab">Rateio Backoffice<button class="dlg__x" data-fechar="dlgAjuda">✕</button></div>
+  <div style="padding:14px 18px;line-height:1.6;overflow:auto">
+    <p><b>Calculadora backoffice</b>: o cálculo do rateio de cada mês — extração do SAP, visão do mês, obras do Operacional, Projetos, AT, SSMA, itens pontuais e análise de resquícios.</p>
+    <p><b>Operação</b>: montagem da nota de débito (conferência por centro e exportação no modelo da Planilha ND) e <b>Conferência no SAP</b>: depois que a controladoria lança a nota, importe uma extração nova e veja, centro a centro, se o valor que entrou no SAP é o da nota.</p>
+    <p><b>Resultado</b>: o que mudou nos centros de custo em relação ao mês anterior (subiu ou desceu) e de onde veio: salário, fornecedor com nota fiscal, rateio da corporação e lançamentos pesados.</p>
+    <p><b>Diagramas</b> (Calculadora → Diagramas): para onde o custo vai na nota. É possível incluir e editar.</p>
+    <p><b>Itens pontuais</b> (Calculadora → Pontuais → Editar pontuais): o item é cadastrado com diagrama, operação, empresa e divisão.</p>
+    <p><b>Resquício</b>: custo lançado nos centros depois da extração usada no fechamento do mês (fora a própria nota de débito).</p>
+    <p><b>Carga inicial</b>: feita uma vez. Lê as Calculadoras e as Reclassificações de 2026 e grava no Banco de dados.</p>
+    <p>Nada roda automaticamente: a ferramenta só lê e grava quando a página é aberta ou o botão é clicado.</p>
+  </div>
+</dialog>
+
+<div id="carregando" hidden>Lendo…</div>
+<script src="../../js/pre-carregar.js"></script>
+<script src="../../js/acesso-pastas.js"></script><script src="../../js/acesso-login.js"></script>
+<script src="../../js/comum.js"></script>
+<script src="../gerencial/js/xlsx.js"></script>
+<script src="js/leitura.js"></script>
+<script src="js/banco.js"></script>
+<script src="js/sap.js"></script>
+<script src="js/origem-nd.js"></script>
+<script src="js/nd.js"></script>
+<script src="js/resultado.js"></script>
+<script src="js/exportar.js"></script>
+<script src="js/cadastro.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/painel-bi.js"></script>
+<script src="js/rateio.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* CENTRAL DE PROCESSOS - ecossistema modular / interface de entrada */
+:root{
+  --bg:#f6f8f7;
+  --paper:#ffffff;
+  --ink:#233b34;
+  --soft:#698078;
+  --line:#e3ebe6;
+  --green:#0d4130;
+  --green-2:#1d674d;
+  --amber:#f0a202;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.cabecalho{height:78px;padding:0 clamp(24px,4.4vw,72px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fff}
+.marca{display:flex;align-items:center;gap:15px;min-width:0}
+.marca__logo{width:112px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:var(--green);padding:0 12px;flex:none}
+.marca__logo img{width:100%;height:100%;object-fit:contain}
+.marca__texto{display:flex;flex-direction:column;gap:2px}
+.marca__texto strong{font-size:13.5px;font-weight:700;letter-spacing:.01em}
+.marca__texto small{font-size:11.5px;color:var(--soft)}
+.cabecalho__detalhe{height:7px;width:7px;border-radius:50%;background:var(--amber)}
+.principal{max-width:1038px;margin:0 auto;padding:clamp(54px,8vh,96px) 26px 80px}
+.principal__intro{text-align:center;margin-bottom:38px}
+h1{font-size:clamp(24px,2.4vw,31px);font-weight:730;letter-spacing:-.035em;margin:0 0 7px}
+.principal__intro p{color:var(--soft);font-size:13.5px;margin:0}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.modulo{min-width:0;min-height:186px;display:flex;flex-direction:column;align-items:flex-start;padding:23px 25px 19px;border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:0 3px 12px rgba(21,50,36,.025);transition:border-color .18s,box-shadow .18s,transform .18s}
+.modulo__icone{display:flex;align-items:center;justify-content:center;height:37px;width:37px;margin-bottom:20px;border-radius:11px;background:#f3f6f4;color:#5b796a}
+.modulo__icone svg{width:22px;height:22px}
+.modulo__titulo{display:block;font-size:15px;font-weight:680;letter-spacing:-.015em;line-height:1.28}
+.modulo__sub{display:block;color:#85938c;font-size:11.7px;line-height:1.4;margin-top:4px}
+.modulo__rod{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:auto;padding-top:18px;min-height:36px;font-size:11px;letter-spacing:.008em}
+.modulo--ativo{border-color:#cbded2;cursor:pointer}
+.modulo--ativo .modulo__icone{background:#eaf3ed;color:var(--green)}
+.modulo--ativo:hover,.modulo--ativo:focus-visible{border-color:#8fbd9f;box-shadow:0 12px 26px rgba(13,65,48,.085);transform:translateY(-2px);outline:0}
+.modulo--ativo:focus-visible{box-shadow:0 0 0 3px rgba(240,162,2,.22),0 12px 26px rgba(13,65,48,.085)}
+.disponivel{display:inline-flex;align-items:center;gap:7px;color:#347253;font-weight:650}
+.ponto{width:6px;height:6px;border-radius:50%;background:#39a66a}
+.seta{font-size:21px;line-height:1;color:var(--green);font-weight:600;transition:transform .18s}
+.modulo--ativo:hover .seta{transform:translate(2px,-2px)}
+.modulo--futuro .modulo__titulo{color:#567168}
+.modulo--futuro .modulo__sub{color:#96a59d}
+.embreve{color:#a0aca5;font-weight:550}
+/* módulo em teste (funciona, ainda em validação) */
+.modulo--teste{position:relative}
+.tag-teste{position:absolute;top:16px;right:14px;border:1px solid var(--amber);color:var(--amber);background:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;border-radius:100px;padding:2px 9px}
+.emteste{display:inline-flex;align-items:center;gap:7px;color:#c56a12;font-weight:650}
+.emteste .ponto{background:var(--amber)}
+/* volta para a tela inicial da Produção Conectada */
+.voltar-urba{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:100px;padding:6px 14px;font-size:12.5px;color:var(--green);font-weight:600;background:#fff;transition:border-color .18s}
+.voltar-urba:hover,.voltar-urba:focus-visible{border-color:var(--green-2);outline:0}
+@media(max-width:950px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.principal{max-width:740px}}
+@media(max-width:560px){.cabecalho{height:74px;padding:0 18px}.marca__logo{width:88px;height:38px;padding:0 9px}.marca__texto strong{font-size:12px}.marca__texto small{font-size:10.5px}.principal{padding:52px 18px 40px}.principal__intro{margin-bottom:27px}.grade{grid-template-columns:1fr;gap:12px}.modulo{min-height:152px;padding:19px 20px 15px}.modulo__icone{margin-bottom:12px}.modulo__rod{padding-top:12px}}
+@media(prefers-reduced-motion:reduce){.modulo,.seta{transition:none}}

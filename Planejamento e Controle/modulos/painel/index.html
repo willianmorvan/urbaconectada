@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<!-- MRV-CLASSIFICACAO: USO-INTERNO -->
+<head>
+<meta name="mrv-classificacao" content="uso-interno">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Base do Dashboard | Planejamento e Controle</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon-urba.svg">
+<link rel="stylesheet" href="css/painel.css">
+<link rel="stylesheet" href="../../css/faixa-urba.css">
+<link rel="stylesheet" href="css/gestao-obras.css">
+<link rel="stylesheet" href="css/cadastro-obras.css">
+</head>
+<body class="tela-conexao">
+<div id="msgs"></div>
+
+<!-- ===================== CONEXÃO DAS PASTAS ===================== -->
+<section id="telaConexao" class="cheia">
+  <a href="../../index.html" class="voltar voltar--tela">← Central</a>
+  <div class="conexao">
+    <img class="conexao__logo" src="../../assets/urba-logo-branco.svg" alt="Urba">
+    <div class="cartao">
+      <h1>Base do Dashboard · conectar pastas</h1>
+      <p>Só na primeira vez em cada computador. O navegador não enxerga os arquivos automaticamente: cada pasta é escolhida uma vez e, nas próximas, ele só pede para <b>liberar o acesso</b>. Nada fica rodando com a página fechada.</p>
+      <div id="listaPastas"></div>
+      <div class="rodape-cartao"><span class="muted">Gerenciais, Curva das Obras e base de conhecimento são só lidos. O Cadastro de Obras é lido e só é gravado pela aba “Cadastro de Obras”, quando você clica em Gravar no cadastro. A página grava a BaseDashboard_v2.xlsx na pasta “Onde salvar a base” e guarda a situação e as cópias no Banco de dados.</span><button class="bt bt--forte" id="btnContinuar" disabled>Continuar</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PÁGINA ===================== -->
+<div id="telaPagina" class="tem-faixa">
+<div class="faixa-urba so-tela"><a class="faixa-urba__logo" href="https://www.urba.com.br" target="_blank" rel="noopener" title="Site da Urba"><img src="../../assets/urba-logo-branco.svg" alt="Urba"></a><span class="faixa-urba__sep"></span><span class="faixa-urba__trilha"><a href="../../index.html">Planejamento e Controle</a> › <span class="faixa-urba__nome">Base do Dashboard</span></span><span title="Mesma situação do cartão na Central de Planejamento e Controle" style="margin-left:10px;border:1px solid #F39A2E;color:#C76A12;background:#FFF6EC;border-radius:100px;padding:1px 9px;font-size:10.5px;font-weight:700;letter-spacing:.3px">EM TESTE</span><span class="faixa-urba__esp"></span><a class="faixa-urba__voltar" href="../../index.html" title="Voltar à Central">← Central</a></div>
+<header class="topo so-tela">
+  <nav class="abas" id="abas"><button class="aba on" data-aba="geral">Visão geral</button><button class="aba" data-aba="obras">Gestão de Obras</button><button class="aba" data-aba="cadastro">Cadastro de Obras</button></nav>
+  <span class="esp"></span>
+  <button class="bt" id="btnPastas" title="Trocar ou liberar as pastas conectadas">Pastas</button>
+  <button class="bt-ajuda" data-ajuda="dlgAjuda" title="Manual da página">?</button>
+</header>
+
+<main class="pagina" id="pgGeral">
+  <!-- situação + cartões -->
+  <section class="topo-cards" id="topoCards">
+    <div class="situ" id="cardSit">
+      <div class="sit__linha"><span class="ponto" id="sitPonto"></span><b id="sitTxt">Carregando…</b></div>
+      <a id="verResultado" class="link" hidden>ver resultado</a>
+      <div class="sit__acoes"><button class="bt bt--forte bt--grande" id="btnAtualizar">↻ Atualizar base</button><button class="bt bt--quad" id="btnDetalhes" title="Mostrar ou esconder os detalhes">▾</button></div>
+      <div class="barra-prog" id="barraProg" hidden><i id="barraProgI"></i></div>
+      <div class="prog-txt" id="progTxt"></div>
+    </div>
+    <div class="kpi" id="kpiGer"><b>—</b><span>gerenciais</span><em class="selo"></em></div>
+    <div class="kpi" id="kpiTempo"><b>—</b><span>tempo da última atualização</span><em class="selo">antes: ~40 min no Power Query</em></div>
+    <div class="kpi" id="kpiSemCad"><b>—</b><span>obras nos gerenciais sem cadastro</span><em class="selo"></em></div>
+  </section>
+
+  <section class="detalhes" id="detalhes" hidden>
+    <div class="det__bloco"><h4>Andamento</h4><ul class="etapas" id="etapas"></ul><div class="muted" id="detUltima"></div><button class="bt" id="btnRelerTudo" style="margin-top:6px" title="Ignora a memória do navegador: lê de novo todos os gerenciais e a Curva e escreve todas as abas da base. Demora alguns minutos.">Reler tudo (mais lento)</button></div>
+    <div class="det__bloco"><h4>Onde a base é salva (pasta que o Power BI lê)</h4><div id="detDestino"></div><div class="muted" id="detLe"></div></div>
+  </section>
+
+  <!-- portfólio -->
+  <section class="bloco port" id="blocoPort">
+    <div class="port__cab">
+      <h2>Portfólio Urba · resumo de desempenho</h2>
+      <label class="f">Data do gerencial<select id="fMes"></select></label>
+      <label class="f">Empreendimento<select id="fEmp"><option value="">Todos</option></select></label>
+      <label class="f">Tipo<select id="fTipo"><option value="">Todos</option></select></label>
+      <span class="esp"></span>
+      <button class="bt" id="btnSoTabela" title="Esconde os cartões de cima para a tabela caber inteira">⛶ Só a tabela</button>
+      <button class="bt" id="btnComparar">Comparar com mês anterior</button>
+    </div>
+    <div class="tabport" id="tabPort"><div class="vazio-tab">Lendo a base…</div></div>
+    <div class="port__rod"><span id="rodEsq"></span><span class="esp"></span><span id="rodDir" class="muted"></span></div>
+  </section>
+</main>
+
+<!-- página Gestão de Obras do Power BI (js/gestao-obras.js) -->
+<main class="pagina go" id="pgObras" hidden>
+  <div class="go-cab">
+    <h2>Gestão de Obras</h2>
+    <label class="f">Data do gerencial<select id="goMes"></select></label>
+    <span class="esp"></span>
+    <span class="muted" id="goFonte"></span>
+    <button class="bt bt--forte" id="goPBI">Abrir no Power BI ↗</button>
+  </div>
+  <div id="goCorpo"><div class="vazio-tab">Lendo…</div></div>
+</main>
+
+<!-- ===================== CADASTRO DE OBRAS (10/12/2026; js/cadastro-obras.js) ===================== -->
+<main class="pagina cd" id="pgCadastro" hidden>
+  <div class="cd-cab"><h2>Cadastro de Obras</h2><span class="muted" id="cdOnde"></span></div>
+  <div class="cd-corpo">
+    <aside class="cd-esq">
+      <label class="cd-zona" id="cdZona"><input type="file" id="cdArq" accept=".xlsx" hidden><b>Solte aqui o gerencial da obra</b><span>ou clique para escolher o arquivo. O sistema lê a aba OPR e preenche os dados.</span></label>
+      <div class="cd-novas-cab"><button class="bt" id="cdNovasBtn" type="button">Procurar obras novas na pasta de gerenciais</button><span class="muted" id="cdNovasTxt"></span></div>
+      <div id="cdNovas" class="cd-novas" hidden></div>
+      <div class="cd-busca"><input type="search" id="cdBusca" placeholder="Buscar obra já cadastrada"><button class="bt" id="cdNovaBtn" type="button">+ Obra nova</button></div>
+      <div class="muted cd-total" id="cdTotal"></div>
+      <div class="cd-lista" id="cdLista"></div>
+    </aside>
+    <section class="cd-dir">
+      <div class="cd-tit"><h3 id="cdTitulo">Cadastro de Obras</h3><span class="muted" id="cdSub"></span></div>
+      <div class="cd-ger" id="cdGerInfo" hidden></div>
+      <div class="cd-vazio" id="cdVazio"><p><b>Como funciona</b></p><ol><li>Solte o gerencial de uma obra nova (ou clique em <i>Procurar obras novas</i>): o sistema lê cidade, estado, lotes, área e data do contrato.</li><li>Confira, complete o que faltar (o mapa sugere o endereço e as coordenadas, e você confirma) e clique em <b>Gravar no cadastro</b>.</li><li>Para <b>alterar uma obra que já existe</b>, escolha-a na lista. Se soltar um gerencial dela, o sistema mostra o que está diferente.</li></ol><p class="muted">O que for gravado aqui entra no Cadastro de Obras e na Governança ao mesmo tempo, e a próxima atualização da base já usa.</p></div>
+      <div id="cdForm" hidden></div>
+      <div class="cd-rod" id="cdRodape" hidden><button class="bt" id="cdCancelar" type="button">Fechar</button><span class="esp"></span><button class="bt bt--forte bt--grande" id="cdSalvar" type="button">Gravar no cadastro</button></div>
+    </section>
+  </div>
+</main>
+</div>
+
+<!-- ===================== JANELA GENÉRICA ===================== -->
+<dialog id="dlg"><div class="dlg__cab" id="dlgTit"></div><div class="dlg__corpo" id="dlgCorpo"></div><div class="dlg__rod" id="dlgRod"></div></dialog>
+
+<!-- ===================== MANUAL ===================== -->
+<dialog id="dlgAjuda" class="dlg--ajuda">
+  <div class="dlg__cab">Manual · Base do Dashboard<button class="dlg__x" data-fechar="dlgAjuda">✕</button></div>
+  <div class="ajuda">
+    <nav class="ajuda__indice"><a href="#a-1">O que é esta página</a><a href="#a-2">Pastas conectadas</a><a href="#a-3">Atualizar a base</a><a href="#a-4">Resultado e conferência</a><a href="#a-5">Portfólio</a></nav>
+    <div class="ajuda__texto">
+      <section id="a-1"><h3>1. O que é esta página</h3><p>Gera a base do painel de Power BI <b>Gestão de Obras</b> a partir dos gerenciais e da Curva das Obras, com as mesmas regras do antigo Power Query. A <b>BaseDashboard_v2.xlsx</b> é gravada na pasta que o Power BI lê; antes, a anterior vai para as cópias de segurança.</p></section>
+      <section id="a-2"><h3>2. Pastas conectadas</h3><ul><li><b>Pasta da equipe (Gerenciais e Curva das Obras)</b>: em geral aparece no topo, sem número, como o bloco comum da pasta da equipe da Produção Conectada (Permitir / Conectar). Quando aparece como passo, escolha <b>OneDrive - MRV › Planejamento e controle - Planejamento e Controle - Urba</b> (a pasta de cima). Dentro dela, a página encontra automaticamente o <b>Dashboard Gestão de Obras</b> (Gerenciais, Curva das Obras e Cadastro de Obras) e o <b>Banco de dados › Planejamento e Controle › Base do Dashboard</b> (modelo da base, situação da última atualização e cópias da base).</li><li><b>Base de conhecimento</b> (pode pular): <b>OneDrive - MRV › Shortcuts › BASE DE CONHECIMENTO DE OBRA - Geral</b>. Sem ela, a base usa a última versão lida.</li><li><b>Onde salvar a base</b>: <b>OneDrive - MRV › Pública › Planejamento e Controle</b>, onde está a BaseDashboard_v2.xlsx que o Power BI lê. Também é possível trocar em Detalhes › <span class="ex">Trocar onde salvar</span>.</li></ul><p>Na tela, os passos que aparecem são numerados a partir de 1. Se escolher a pasta errada, a página avisa e diz qual escolher; clique em <span class="ex">Trocar</span>. <span class="ex">Pastas</span> volta para a tela de conexão.</p></section>
+      <section id="a-3"><h3>3. Atualizar a base</h3><p>Clique em <span class="ex">↻ Atualizar base</span>. Só os arquivos novos ou alterados são lidos novamente; os outros vêm da memória do navegador. Na gravação, só as abas da base cujos dados mudaram são escritas de novo; as outras são reaproveitadas da última gravação. A primeira vez em cada computador lê e escreve tudo (alguns minutos); depois, menos de 1 minuto. Não feche a página até aparecer o resultado.</p><p>Em <b>Detalhes</b>, <span class="ex">Reler tudo (mais lento)</span> ignora essa memória e refaz tudo do zero, como antes. Use se desconfiar de algum número.</p><div class="alerta">Se a BaseDashboard_v2.xlsx estiver aberta no Excel, feche-a e atualize novamente.</div><p>Ao abrir a página, ela confere se chegaram gerenciais ou Curvas novos desde a última atualização (não fica vigiando a pasta).</p></section>
+      <section id="a-4"><h3>4. Resultado e conferência</h3><p>No fim, a página confere a base: tabela vazia, tabela que diminuiu mais de 10%, arquivo que não abriu, obra dos gerenciais sem cadastro. Sem problemas, aparece <b>Tudo certo</b>, com quantos gerenciais e arquivos da Curva novos ou alterados foram lidos. Se nada chegou desde a última atualização, aparece <b>Nada novo desde a última atualização</b>: a base é regravada com os mesmos dados (o Cadastro de Obras e a base de conhecimento são sempre lidos novamente).</p></section>
+      <section id="a-5"><h3>5. Portfólio</h3><p>Mesmas regras da tabela "Portfólio" da página Gestão de Obras do Power BI: AMP, Viabilidade, Tendência, <b>Variação da tendência no mês</b> (quanto a tendência subiu ou desceu em relação ao gerencial do mês anterior; é a coluna DESVIO do gerencial e a medida "Desvio (Mês)" do Power BI; zero = a tendência não mudou no mês), Entrega (maior data entre Habite-se e TVO), Farol (meses entre a entrega e o contrato com o cliente + 180 dias) e R$/m². <span class="ex">Comparar com mês anterior</span> acrescenta as colunas do mês anterior.</p></section>
+    </div>
+  </div>
+</dialog>
+
+<div id="carregando" hidden>Lendo…</div>
+<script src="../../js/pre-carregar.js"></script>
+<script src="../../js/acesso-pastas.js"></script><script src="../../../Planejamento%20e%20Controle/js/acesso-login.js"></script>
+<script src="../../js/comum.js"></script>
+<script src="../gerencial/js/xlsx.js"></script>
+<script src="js/valores.js"></script>
+<script src="js/tabelas.js"></script>
+<script src="js/regras.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/gravar.js"></script>
+<script src="js/incremental.js"></script>
+<script src="js/fontes.js"></script>
+<script src="js/painel.js"></script>
+<script src="js/gestao-obras.js"></script>
+<script src="js/cadastro-obras.js"></script>
+</body>
+</html>

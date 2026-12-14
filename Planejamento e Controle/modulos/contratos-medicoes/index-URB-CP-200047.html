@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contratos e Medições | Planejamento e Controle</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon-urba.svg">
+<link rel="stylesheet" href="../../css/faixa-urba.css">
+<link rel="stylesheet" href="css/medicoes.css">
+</head>
+<body>
+<!-- Contratos e Medições (19/11/2026). Só LÊ a base de boletins em Banco de dados\Planejamento e Controle\Contratos e Medições\
+     (montada pelo Claude a partir da pasta Medições, 2023 a 2026). Nada é gravado por esta página. -->
+<div class="faixa-urba"><a class="faixa-urba__logo" href="https://www.urba.com.br" target="_blank" rel="noopener" title="Site da Urba"><img src="../../assets/urba-logo-branco.svg" alt="Urba"></a><span class="faixa-urba__sep"></span><span class="faixa-urba__trilha"><a href="../../index.html">Planejamento e Controle</a> › <button type="button" class="faixa-urba__nome" id="btnInicio" title="Voltar ao resumo">Contratos e Medições</button></span><span class="faixa-urba__tag faixa-urba__tag--teste">EM TESTE</span><span class="faixa-urba__esp"></span><a class="faixa-urba__voltar" href="../../index.html" title="Voltar à Central">← Central</a></div>
+
+<header class="cab">
+  <nav class="abas" id="abas">
+    <button data-aba="resumo" class="on">Resumo</button>
+    <button data-aba="contratos">Contratos</button>
+    <button data-aba="sap">Conferência com o SAP</button>
+    <button data-aba="atencao">Pontos de atenção</button>
+    <button data-aba="arquivos">Arquivos lidos</button>
+  </nav>
+  <span class="esp"></span>
+  <label class="filtro">Ano <select id="fAno"></select></label>
+  <label class="filtro">Obra <select id="fObra"></select></label>
+  <button class="bt" id="btnExportar" title="Baixa os boletins do filtro atual (abre no Excel)">⇩ Exportar</button>
+  <button class="bt" id="btnEmail" title="Abre um e-mail com o resumo do filtro atual">✉ E-mail</button>
+  <button class="bt-ajuda" id="btnAjuda" title="Como ler esta página">?</button>
+</header>
+
+<main id="conteudo" class="pagina"><div class="carregando">Lendo a base de boletins…</div></main>
+<footer class="rodape-site"><span>Ferramentas internas · Planejamento e Controle · Urba Desenvolvimento Urbano</span><span id="rodFonte">Uso interno</span></footer>
+
+<div class="gaveta" id="gaveta" hidden><div class="gaveta__fundo" data-fechar></div><aside class="gaveta__corpo"><button class="gaveta__x" data-fechar title="Fechar">✕</button><div id="gavetaConteudo"></div></aside></div>
+
+<dialog id="dlgAjuda">
+  <div class="dlg__cab">Como ler o Contratos e Medições<button class="dlg__x" onclick="this.closest('dialog').close()">✕</button></div>
+  <div class="dlg__corpo">
+    <p><b>De onde vêm os números:</b> de cada boletim de medição (PDF ou Excel) guardado na pasta <b>Medições</b>, de 2023 a 2026. O Claude leu os arquivos e montou a base. Esta página só lê; ela não muda nada nos boletins.</p>
+    <p><b>Bruto, FD e líquido:</b> bruto é o total medido. FD (faturamento direto) é o material comprado direto pela Urba. Líquido é o que a empresa contratada recebe (bruto − FD).</p>
+    <p><b>Boletim repetido:</b> o mesmo boletim salvo em PDF e em Excel, ou em duas pastas, conta uma vez só.</p>
+    <p><b>Conferência com o SAP:</b> para cada boletim, procuramos no SAP (apurações CJI3) um lançamento do mesmo fornecedor com o mesmo valor, perto do mês do boletim. Em geral o boletim entra no SAP no mês seguinte.</p>
+    <p><b>Arquivos não lidos:</b> PDF escaneado (só imagem) ou modelo diferente. Eles aparecem na aba “Arquivos lidos”, para ninguém achar que não existem.</p>
+    <p>Esta página está <b>EM TESTE</b>: os números servem para conferir, ainda não para decidir sozinhos.</p>
+  </div>
+</dialog>
+
+<script src="../../js/pre-carregar.js"></script>
+<script src="../../js/acesso-pastas.js"></script><script src="../../../Planejamento%20e%20Controle/js/acesso-login.js"></script>
+<script src="js/medicoes.js"></script>
+</body>
+</html>

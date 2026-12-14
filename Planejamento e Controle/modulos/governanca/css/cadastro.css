@@ -1,0 +1,35 @@
+/* GOVERNANÇA › abas Cadastro e Campos (30/11/2026). Complementa governanca.css. */
+.cad-obras{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;max-height:240px;overflow:auto;padding:2px}
+.cad-ob{font:inherit;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--linha);background:#FFFCF9;border-radius:100px;padding:5px 10px;cursor:pointer;color:var(--texto)}
+.cad-ob:hover{border-color:var(--verde3)}
+.cad-ob.ativa{background:var(--verde);border-color:var(--verde);color:#fff}
+.cad-ob .b{font-style:normal;font-size:11px;background:var(--bege2);color:var(--suave);border-radius:100px;padding:0 7px}
+.cad-ob .b--conf{background:var(--laranja);color:#fff}
+.cad-ob .b--ok{background:#DDEFE3;color:#1E6B46}
+.cad-ob.ativa .b{background:rgba(255,255,255,.2);color:#fff}
+
+.ficha{border:1px solid var(--linha);border-radius:14px;padding:16px 18px;background:#fff}
+.ficha__cab{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.ficha__cab h3{margin:0 0 2px;font-size:18px;color:var(--verde)}
+.ficha__grupo{margin:18px 0 8px;font-size:13.5px;color:var(--verde);border-bottom:1px solid var(--linha);padding-bottom:5px}
+.ficha__grupo .muted{font-weight:400;font-size:12px}
+.ficha__grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 16px}
+.fc{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fc--largo{grid-column:1/-1}
+.fc__rot{font-size:12.5px;font-weight:600;color:var(--texto)}.fc__rot small{font-weight:400;color:var(--suave)}
+.fc input,.fc textarea{font:inherit;font-size:13px;border:1px solid var(--bege3);border-radius:8px;padding:7px 9px;background:#fff;color:var(--texto);width:100%;min-width:0}
+.fc textarea{resize:vertical;line-height:1.45}
+.fc input:focus,.fc textarea:focus{outline:none;border-color:var(--verde3);box-shadow:0 0 0 3px var(--verde5)}
+.fc input.erro,.fc textarea.erro{border-color:var(--vermelho);background:#FDF1EF}
+.fc input:disabled,.fc textarea:disabled{background:#FAF7F3}
+.fc__fonte{font-size:11px;color:var(--suave);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc--vazio input,.fc--vazio textarea{background:#FFFBF2;border-style:dashed}
+.fc--mudou .fc__rot::after{content:" • alterado";color:#C76A12;font-size:11px}
+.fc--conf input{border-color:var(--laranja)}
+.fc__conf{font-size:12px;background:var(--laranja2);border:1px solid #F3D3A8;border-radius:8px;padding:6px 8px;line-height:1.5}
+.fc__conf button{font:inherit;font-size:12px;font-weight:600;border:1px solid var(--laranja);background:#fff;color:#A35A0E;border-radius:100px;padding:2px 10px;margin:3px 4px 0 0;cursor:pointer}
+.fc__conf button:hover{background:var(--laranja);color:#fff}
+.fc__conf button small{font-weight:400;opacity:.8}
+.fc--conta{background:var(--verde5);border-radius:10px;padding:8px 12px}
+.fc--conta b{font-size:16px;color:var(--verde)}
+pre.pedir{white-space:pre-wrap;font:inherit;font-size:12.5px;background:#fff;border:1px solid var(--verde4);border-radius:8px;padding:10px;margin:8px 0 0;max-height:260px;overflow:auto}

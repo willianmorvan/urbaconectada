@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conferência set/26 | Gerencial</title>
+<!-- SUBMÓDULO TEMPORÁRIO do Gerencial (decisão do Felipe, 11/11/2026): conferência do set/26 montado pela ferramenta × Excel do analista.
+     Será removido quando a conferência fechar. Não usa nada de gerencial.js. Dados em dados.js (gerado por
+     Esboços\Apuração - Gerencial teste\montar_conferencia_submodulo.py). Não pede pasta: abre direto. -->
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon-urba.svg">
+<link rel="stylesheet" href="../../../css/faixa-urba.css">
+<link rel="stylesheet" href="conferencia.css">
+</head>
+<body>
+<div class="faixa-urba"><a class="faixa-urba__logo" href="https://www.urba.com.br" target="_blank" rel="noopener" title="Site da Urba"><img src="../../../assets/urba-logo-branco.svg" alt="Urba"></a><span class="faixa-urba__sep"></span><span class="faixa-urba__trilha"><a href="../../../index.html">Planejamento e Controle</a> › <a href="../index.html">Gerencial</a> › <span class="faixa-urba__nome">Conferência set/26</span></span><span class="faixa-urba__tag faixa-urba__tag--teste">TEMPORÁRIO</span><span class="faixa-urba__esp"></span><a class="faixa-urba__voltar" href="../index.html" title="Voltar ao Gerencial">← Gerencial</a></div>
+
+<nav class="abas" id="abas">
+  <button data-aba="como" class="ativa">1 · Como funciona</button>
+  <button data-aba="carteira">2 · As obras</button>
+  <button data-aba="obra">3 · Uma obra no detalhe</button>
+  <button data-aba="perguntas">4 · Perguntas aos analistas</button>
+  <button data-aba="corrigir">5 · O que corrigir na ferramenta</button>
+  <span class="esp"></span>
+  <span class="muted" id="geradoEm"></span>
+</nav>
+
+<main>
+  <!-- 1. COMO FUNCIONA -->
+  <section id="aba-como" class="aba ativa">
+    <div class="cartao destaque">
+      <h1>Gerencial de set/26: o que a ferramenta montou × o que o analista fez</h1>
+      <p>Esta tela é <b>temporária</b>. Serve para conferir, linha por linha, o Gerencial de set/26 montado pela ferramenta contra o Excel feito à mão pelo analista,
+      e para explicar <b>cada diferença</b>: o que é, por que aconteceu e como corrigir. O Excel do analista continua sendo o oficial.</p>
+      <p class="muted">Nada aqui muda o Gerencial nem a apuração. Quando a conferência fechar, esta tela será removida.</p>
+    </div>
+
+    <h2>Do SAP até o Gerencial, em 6 passos</h2>
+    <div class="passos" id="passos"></div>
+
+    <h2>Por que o montado e o Excel do analista ficam diferentes</h2>
+    <p class="muted">Cada diferença recebe uma etiqueta. As etiquetas dizem o tipo de problema e quem resolve.</p>
+    <div class="tipos" id="tipos"></div>
+
+    <h2>A descoberta principal</h2>
+    <div class="cartao" id="descoberta"></div>
+  </section>
+
+  <!-- 2. CARTEIRA -->
+  <section id="aba-carteira" class="aba">
+    <div class="cartao">
+      <h1>As obras de set/26</h1>
+      <p class="muted">Clique em uma obra para ver todas as diferenças dela. “Diferença” = montado pela ferramenta − Excel do analista.</p>
+      <div class="tabela-rolagem"><table class="tab" id="tabCarteira"></table></div>
+    </div>
+    <div class="cartao" id="foraConferencia"></div>
+  </section>
+
+  <!-- 3. OBRA -->
+  <section id="aba-obra" class="aba">
+    <div class="barra-obra">
+      <label>Obra: <select id="selObra"></select></label>
+      <label>Etiqueta: <select id="selTipo"><option value="">todas</option></select></label>
+      <label>Certeza: <select id="selCerteza"><option value="">todas</option><option>comprovado</option><option>provável</option><option>não achei</option></select></label>
+      <input type="search" id="busca" placeholder="procurar linha, categoria, fornecedor…">
+    </div>
+    <div id="obraDetalhe"></div>
+  </section>
+
+  <!-- 4. PERGUNTAS -->
+  <section id="aba-perguntas" class="aba">
+    <div class="cartao">
+      <h1>Perguntas prontas para os analistas</h1>
+      <p class="muted">Cada pergunta já leva o valor e o motivo. Use os botões para levar a lista.</p>
+      <div class="acoes"><button class="bt" id="btnCopiar">Copiar perguntas</button><button class="bt" id="btnExportar">⇩ Exportar (.csv)</button><button class="bt" id="btnEmail">✉ E-mail</button></div>
+    </div>
+    <div id="listaPerguntas"></div>
+  </section>
+
+  <!-- 5. CORRIGIR -->
+  <section id="aba-corrigir" class="aba">
+    <div class="cartao">
+      <h1>O que corrigir na ferramenta</h1>
+      <p class="muted">As correções que valem para todas as obras, agrupadas por tipo. Cada uma diz quanto dinheiro explica em set/26.</p>
+    </div>
+    <div id="listaCorrecoes"></div>
+  </section>
+</main>
+
+<script src="dados.js"></script>
+<script src="conferencia.js"></script>
+<script src="../../../js/icones.js"></script><!-- ícones próprios da Produção Conectada -->
+</body>
+</html>

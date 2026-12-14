@@ -1,0 +1,161 @@
+/* =====================================================================
+   GOVERNANÇA › OBRAS — VISUAL DELICADO (09/12/2026)
+   Pedido do Felipe: "muito grotesca. Botões gigantes. Sem identidade. Precisa ter a nossa identidade e ser delicada."
+   Carrega DEPOIS de obras.css e só ajusta o visual (nada de dado muda).
+   Identidade: a mesma da Central (urba-conectada.css) — faixa verde #195042 com a casinha laranja no canto,
+   cartão branco que "sobe" sobre a faixa, bege #FAF7F3, laranja #F39530, traço fino, letras 12–15 px.
+   ===================================================================== */
+:root{--verde:#195042;--verde2:#2F6E5A;--verde3:#7FA58F;--verde4:#CFE0D3;--verde5:#EEF5F0;--bege2:#F3ECE4;--bege3:#DBD0C3;--linha:#EFE7DE;--laranja:#F39530;--texto:#24352F;--suave:#6B7A73;
+  --casa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath d='M19.6 3.2Q23 .6 26.4 3.2L42.6 17Q44.5 18.6 44.5 21.1L44.5 39.5Q44.5 44.5 39.5 44.5L6.5 44.5Q1.5 44.5 1.5 39.5L1.5 21.1Q1.5 18.6 3.4 17Z'/%3E%3C/svg%3E")}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:#FAF7F3;font-family:'Averta Std','Averta','Segoe UI',Arial,sans-serif;color:var(--texto);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;letter-spacing:.005em}
+::selection{background:#FCE2C4}
+
+/* ---------- faixa verde (título da tela) ---------- */
+.hero-o{position:relative;background:var(--verde);color:#fff;padding:26px clamp(20px,4vw,40px) 62px;overflow:hidden}
+.hero-o .canto{position:absolute;right:30px;top:-50px;width:200px;height:200px;fill:none;stroke:var(--laranja);stroke-width:1.4;opacity:.55;pointer-events:none}
+.hero-o__in{position:relative;max-width:1040px;margin:0 auto}
+.hero-o h1{font-size:26px;font-weight:700;margin:4px 0 6px;color:#fff;letter-spacing:-.005em}
+.hero-o .intro{font-size:14px;color:#CFE0D3;margin:0;max-width:760px;line-height:1.55}
+.hero-o .intro b{color:#fff;font-weight:600}
+.hero-o .passo{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;background:rgba(255,255,255,.08);border:0;border-radius:100px;padding:5px 14px 5px 10px;font-size:12.5px;color:#F8C27E}
+.hero-o .passo::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--laranja)}
+.hero-o .passo b{font-weight:500;color:#F8E2C4}
+.hero-o .tambem{background:none;border:0;padding:0;margin:0 0 6px;font-size:13px;color:#9FC2B2}
+.hero-o .tambem .link{color:#F8C27E;font-size:13px}
+.hero-o a.voltar{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;padding:3px 12px 3px 9px;font-size:12px;font-weight:500;color:#CFE0D3;background:none;border:1px solid rgba(255,255,255,.25);border-radius:100px;transition:background .15s,color .15s}
+.hero-o a.voltar:hover{background:rgba(255,255,255,.1);color:#fff}
+
+/* ---------- cartão branco que sobe sobre a faixa ---------- */
+main{max-width:1040px;margin:0 auto;padding:22px 20px 80px}
+body.com-hero main{position:relative;margin:-36px auto 60px;padding:22px clamp(16px,2.6vw,30px) 28px;background:#fff;border:1px solid var(--linha);border-radius:14px;box-shadow:0 2px 12px rgba(25,80,66,.09)}
+@media (max-width:1080px){body.com-hero main{margin-left:16px;margin-right:16px}}
+h1{font-size:22px;color:var(--verde);font-weight:700}
+.intro{font-size:14px}
+.msg{font-size:14px;padding:22px;background:#FCFAF7;border:1px dashed var(--bege3);border-radius:12px;color:var(--suave);text-align:center}
+.soler{background:var(--verde5);border-radius:10px;padding:8px 14px;font-size:12.5px;color:var(--verde2);margin:0 0 14px}
+.dica,.bloco .dica{font-size:12.5px;color:var(--suave)}
+
+/* ---------- botões finos ---------- */
+.bt{font:inherit;font-size:13px;font-weight:600;min-height:34px;padding:7px 16px;border-radius:100px;border:1px solid #195042;background:linear-gradient(180deg,#22604F 0%,#195042 100%);color:#fff;box-shadow:0 1px 2px rgba(25,80,66,.2),0 4px 12px -6px rgba(25,80,66,.45);display:inline-flex;align-items:center;gap:6px;letter-spacing:.01em;transition:background .15s,transform .15s}
+.bt:hover{background:linear-gradient(180deg,#266B58 0%,#1C5848 100%)}
+.bt--sec{background:#fff;color:var(--verde);border:1px solid var(--bege3);box-shadow:0 1px 2px rgba(25,80,66,.06)}
+.bt--sec:hover{background:#FAF7F3;border-color:var(--verde3)}
+.bt--mini{min-height:28px;font-size:12px;padding:4px 12px}
+.bt:disabled{opacity:.4;box-shadow:none}
+#btNova{background:linear-gradient(180deg,#F7A245 0%,#F08A1F 100%);border:0;box-shadow:0 1px 2px rgba(176,96,14,.25),0 8px 18px -10px rgba(243,149,48,.8);white-space:nowrap}
+#btNova:hover{background:linear-gradient(180deg,#F8AA55 0%,#F2922B 100%);transform:translateY(-1px)}
+.corr{font:inherit;font-size:12px;font-weight:500;padding:3px 12px;border:1px solid var(--bege3);border-radius:100px;color:var(--verde2);background:#fff;transition:border-color .15s,background .15s}
+.corr:hover{border-color:var(--verde3);background:var(--verde5)}
+.corr--tirar{color:#B5402F}.corr--tirar:hover{border-color:#EDC4BF;background:#FDF3F1}
+.link{font-size:13px;color:var(--verde2)}
+.bt:focus-visible,.corr:focus-visible,.chip:focus-visible,.limpar:focus-visible,a.obra:focus-visible,.cartao:focus-visible,.link:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(243,149,48,.3)}
+
+/* ---------- aviso de nomes sem obra ---------- */
+.alerta{gap:14px;background:#FFF8F0;border:1px solid #F6D3AA;border-left:3px solid var(--laranja);border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:13px;color:#5B4A36}
+.alerta b{color:#8A4A00;font-weight:600}
+.alerta .bt{background:#fff;color:#B4610E;border:1px solid rgba(243,149,48,.6);box-shadow:none}
+.alerta .bt:hover{background:#FFF1E2}
+
+/* ---------- busca e filtros ---------- */
+.barra{gap:10px;margin:0 0 12px}
+.busca,.barra .busca{font:inherit;font-size:14px;min-height:40px;padding:8px 14px 8px 38px;border:1px solid #E6DDD3;border-radius:100px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239DAAA3' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4 4'/%3E%3C/svg%3E") no-repeat 13px center/17px;color:var(--texto);transition:border-color .15s,box-shadow .15s}
+.busca:focus{outline:0;border-color:var(--laranja);box-shadow:0 0 0 3px rgba(243,149,48,.16)}
+.busca::placeholder{color:#A99C8E}
+.limpar{font:inherit;font-size:12px;font-weight:500;padding:5px 12px;border:1px solid var(--bege3);border-radius:100px;background:#fff;color:var(--suave)}
+.limpar:hover{border-color:var(--verde3);color:var(--verde)}
+.chips{gap:6px;margin:0 0 6px}
+.chip{font:inherit;font-size:12px;font-weight:500;padding:3px 12px;border:1px solid var(--linha);border-radius:100px;background:#FCFAF7;color:var(--suave);transition:border-color .15s}
+.chip:hover{border-color:var(--bege3)}
+.chip b{font-weight:600;color:var(--verde2);margin-left:3px}
+.chip.ativo{background:var(--verde);border-color:var(--verde);color:#fff}
+.chip.ativo b{color:#F8C27E}
+.conta{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#8A9690;margin:10px 0 4px}
+
+/* ---------- lista de obras: linhas leves com a casinha e a sigla ---------- */
+.lista{gap:0;border-top:1px solid var(--linha)}
+a.obra{display:flex;align-items:center;gap:14px;padding:11px 10px;border:0;border-bottom:1px solid var(--linha);border-radius:0;background:none;box-shadow:none;transition:background .12s}
+a.obra:hover,a.obra:focus{background:#FCFAF7;box-shadow:none;border-color:var(--linha)}
+.obra__ic{flex:none;width:38px;height:36px;display:flex;align-items:center;justify-content:center;padding-top:6px;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--verde2);-webkit-mask:var(--casa) center/contain no-repeat;mask:var(--casa) center/contain no-repeat;transition:background .12s}
+a.obra:hover .obra__ic{background:var(--laranja)}
+.obra__tx{flex:1;min-width:0}
+.obra b{display:block;font-size:14.5px;font-weight:600;color:var(--verde);line-height:1.35}
+.obra small{display:block;font-size:12.5px;color:#8A9690;margin-top:1px}
+.sigla{display:none}
+.obra .seta{margin-left:auto;font-size:14px;color:var(--bege3);transition:color .12s,transform .12s}
+a.obra:hover .seta{color:var(--laranja);transform:translateX(2px)}
+.etq{font-size:10.5px;font-weight:600;letter-spacing:.03em;padding:1px 9px;margin-left:6px;border-radius:100px}
+.etq--sit{background:var(--verde5);color:var(--verde2)}
+.etq--fim{background:#F1EFEA;color:#7A7468}
+.etq--falta{background:#FFF1E2;color:#9A5B05}
+.etq--conf{background:#F6F1EA;color:#7A6B58}
+
+/* ---------- cuidar da lista ---------- */
+.cuidar{margin:30px 0 0;border-top:1px solid var(--linha);padding-top:18px}
+.cuidar h2{font-size:15px;font-weight:650;color:var(--verde);margin:0 0 2px}
+.cuidar .dica{margin:0 0 12px}
+.cuidar__grade{gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.cartao{border:1px solid var(--linha);border-radius:12px;padding:12px 14px;background:#FCFAF7;transition:transform .18s,box-shadow .18s,border-color .18s}
+.cartao:hover,.cartao:focus{border-color:var(--bege3);transform:translateY(-2px);box-shadow:0 10px 24px rgba(25,80,66,.12)}
+.cartao b{font-size:13.5px;font-weight:650;color:var(--verde)}
+.cartao span{font-size:12px;color:var(--suave);line-height:1.45}
+.n{font-size:10.5px;font-weight:700;padding:0 7px;background:var(--laranja)}
+
+/* ---------- página de uma obra ---------- */
+.resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 16px}
+.resumo div{background:#FCFAF7;color:var(--texto);border:1px solid var(--linha);border-radius:12px;padding:10px 14px;min-width:0}
+.resumo span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8A9690}
+.resumo b{display:block;font-size:17px;font-weight:650;color:var(--verde);margin-top:2px}
+.resumo .corr,.resumo .corr{display:inline-block;margin-top:6px;background:#fff;color:var(--verde2);border-color:var(--bege3);font-weight:500}
+.ir{gap:6px;font-size:12px;margin:0 0 18px}
+.ir span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8A9690;margin-right:4px}
+.ir button{font-size:12px;padding:3px 11px;border:1px solid var(--linha);background:#FCFAF7;color:var(--verde2)}
+.ir button:hover{border-color:var(--bege3);background:#fff}
+.bloco{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:4px 18px 10px;margin:0 0 14px;box-shadow:none}
+.bloco h2{font-size:15px;font-weight:650;color:var(--verde);margin:12px 0 4px}
+.bloco > p:not(.dica){font-size:12.5px;color:var(--suave)}
+.linha{gap:12px;padding:9px 0;border-top:1px solid #F4EEE6}
+.rot{flex:0 0 230px;font-size:13px;color:var(--suave)}
+.rot small{font-size:11.5px;color:#9AA49F}
+.val{font-size:13.5px;font-weight:600;color:var(--texto)}
+.val--vazio{font-weight:400;color:#B0A79B}
+.duvida{background:#FFF8F0;border:1px solid #F6D3AA;border-left:3px solid var(--laranja);border-radius:10px;padding:10px 14px;font-size:13px}
+.tn{padding:8px 0;border-top:1px solid #F4EEE6;font-size:13px}
+.tn--cab,.ti--cab{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8A9690}
+.tn__nome small{font-size:11.5px}
+.pedir{font-size:12.5px;background:#FCFAF7;border-color:var(--linha)}
+
+/* ---------- nomes sem obra / informações / como funciona ---------- */
+.sem{border:1px solid var(--linha);border-radius:12px;padding:12px 14px;background:#FCFAF7;gap:12px}
+.sem + .sem{margin-top:8px}
+.sem__txt b{font-size:14.5px;font-weight:600}
+.sem__txt small{font-size:12px}
+.sem__bts select,dialog select{font:inherit;font-size:13px;min-height:34px;padding:5px 32px 5px 12px;border:1px solid #E6DDD3;border-radius:10px;-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F6E5A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center/15px}
+.sugere{font-size:12px}
+.ignorados{font-size:13px}
+.tab-info{border:1px solid var(--linha);border-radius:12px;padding:4px 16px}
+.ti{font-size:13px;padding:8px 0;border-top:1px solid #F4EEE6}
+.como h2{font-size:15px;font-weight:650}
+.como li,.como p{font-size:13.5px}
+.bloco.como{padding-top:10px}
+
+/* ---------- janelas ---------- */
+dialog{border:1px solid var(--linha);border-radius:16px;padding:22px 24px;max-width:520px;box-shadow:0 24px 60px -18px rgba(25,80,66,.45)}
+dialog::backdrop{background:rgba(25,40,35,.35);backdrop-filter:blur(2px)}
+dialog h2{font-size:17px;font-weight:650;margin:0 0 12px;color:var(--verde)}
+dialog label{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7C8C84;margin:12px 0 6px}
+dialog .opc{font-size:13.5px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--texto);padding:8px 12px;border:1px solid var(--linha);border-radius:10px}
+dialog .opc:has(input:checked){border-color:var(--verde3);background:var(--verde5)}
+dialog input:not([type=radio]):not([type=checkbox]),dialog textarea{font:inherit;font-size:14px;min-height:40px;padding:8px 12px;border:1px solid #E6DDD3;border-radius:10px;transition:border-color .15s,box-shadow .15s}
+dialog input:focus,dialog textarea:focus,dialog select:focus,.sem__bts select:focus{outline:0;border-color:var(--laranja);box-shadow:0 0 0 3px rgba(243,149,48,.16)}
+dialog .ajuda,.atual,.det{font-size:12.5px;color:var(--suave)}
+.dlg-bts{gap:8px;margin-top:18px}
+.aviso{font-size:13px;padding:9px 20px;background:var(--verde);box-shadow:0 10px 30px -10px rgba(25,80,66,.6)}
+
+@media (max-width:640px){
+  .hero-o{padding-bottom:54px}.hero-o h1{font-size:22px}
+  .rot{flex-basis:100%}
+  .barra{flex-direction:column;align-items:stretch}#btNova{justify-content:center}
+  .busca{font-size:16px}
+}

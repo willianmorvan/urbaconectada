@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planejamento | Planejamento e Controle</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon-urba.svg">
+<link rel="stylesheet" href="css/planejamento.css">
+<link rel="stylesheet" href="../../css/faixa-urba.css">
+</head>
+<body class="tela-conexao">
+<div id="msgs"></div>
+
+<!-- ===================== CONEXÃO DA PASTA ===================== -->
+<section id="telaConexao" class="cheia">
+  <a href="../../index.html" class="voltar voltar--tela">← Central</a>
+  <div class="conexao">
+    <img class="conexao__logo" src="assets/urba-logo.png" alt="Urba">
+    <div class="cartao">
+      <h1>Planejamento · conectar pasta</h1>
+      <p>Só na primeira vez. É a pasta <b>Banco de dados\Cronograma</b> (em 00 - Projeto Urba Conectada, na pasta da equipe), onde a macro do MS Project publica o cronograma de cada obra toda vez que o analista salva.</p>
+      <div class="pasta" id="ptPL"><div><b>Cronograma</b><span>Uma subpasta por obra, com um arquivo por data de status (aaaa-mm-dd.json)</span><em id="stPL">não conectada</em></div><button class="bt" id="btnPL">Conectar</button><button class="bt" id="btnLibPL" hidden>Liberar acesso</button></div>
+      <div class="rodape-cartao"><span class="muted">A página só lê os arquivos. Ela não altera os cronogramas.</span><button class="bt bt--forte" id="btnContinuar" disabled>Continuar</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PÁGINA ===================== -->
+<div id="telaPagina" class="tem-faixa">
+<div class="faixa-urba so-tela"><a class="faixa-urba__logo" href="https://www.urba.com.br" target="_blank" rel="noopener" title="Site da Urba"><img src="../../assets/urba-logo-branco.svg" alt="Urba"></a><span class="faixa-urba__sep"></span><span class="faixa-urba__trilha"><a href="../../index.html">Planejamento e Controle</a> › <span class="faixa-urba__nome">Planejamento</span></span><span class="faixa-urba__tag">EM DESENVOLVIMENTO</span><span class="faixa-urba__esp"></span><a class="faixa-urba__voltar" href="../../index.html" title="Voltar à Central">← Central</a></div>
+<header class="topo so-tela">
+  <a href="../../index.html" class="voltar">← Central</a>
+  <img class="topo__logo" src="assets/urba-logo-cor.svg" alt="Urba">
+  <div class="topo__tit">PLANEJAMENTO E CONTROLE<b>Planejamento</b></div>
+  <span class="esp"></span>
+  <button class="bt" id="btnGeral">▦ Todas as obras</button>
+  <button class="bt" id="btnAtualizar" title="Lê de novo a pasta (para ver publicações feitas agora)">↻ Atualizar</button>
+  <button class="bt" id="btnPastas">Pasta</button>
+  <button class="bt bt--forte" id="btnPdf" title="Abre o imprimir do Edge: escolha &quot;Salvar como PDF&quot;">⎙ Gerar PDF</button>
+  <button class="bt-ajuda" data-ajuda="dlgAjuda" title="Manual da página Planejamento">?</button>
+</header>
+<nav class="barra so-tela" id="barraObra">
+  <label class="mes">Obra: <select id="selObra"></select></label>
+  <label class="mes">Data de status: <select id="selData"></select></label>
+  <label class="mes">Próximos: <select id="selJanela"><option value="15">15 dias</option><option value="30">30 dias</option><option value="60">60 dias</option></select></label>
+  <span class="esp"></span>
+  <label class="chk"><input type="checkbox" id="chkCompleto"> Incluir o cronograma completo no PDF</label>
+</nav>
+<main class="pagina" id="conteudo"></main>
+</div>
+
+<!-- ===================== MANUAL ===================== -->
+<dialog id="dlgAjuda" class="dlg--ajuda">
+  <div class="dlg__cab">Manual · Planejamento<button class="dlg__x" data-fechar="dlgAjuda">✕</button></div>
+  <div class="ajuda">
+    <nav class="ajuda__indice">
+      <a href="#p-1">O que é esta página</a><a href="#p-2">De onde vêm os dados</a><a href="#p-3">Data de status e meses</a><a href="#p-4">Blocos da visão da obra</a><a href="#p-5">Marcos e farol</a><a href="#p-6">Comentário do planejador</a><a href="#p-7">Gerar PDF</a><a href="#p-8">Instalar a macro no Project</a>
+    </nav>
+    <div class="ajuda__texto">
+      <section id="p-1"><h3>1. O que é esta página</h3><p>Mostra, para quem consome o planejamento, a situação do cronograma de cada obra: data de status, próximas atividades, caminho crítico, marcos documentais (TVO, Habite-se, concessionárias), datas de entrega e o comentário do planejador. <span class="ex">▦ Todas as obras</span> mostra o resumo de todas lado a lado.</p></section>
+      <section id="p-2"><h3>2. De onde vêm os dados</h3><p>Do próprio MS Project. Uma macro instalada na máquina de cada analista publica o cronograma <b>toda vez que ele aperta Salvar</b>. O arquivo vai para <b>Banco de dados\Cronograma\&lt;Obra&gt;\&lt;data de status&gt;.json</b>. A página só lê; nada é alterado no cronograma.</p><p>A tabela completa traz <b>as colunas que estavam na tela do analista</b> no momento do salvamento, com os mesmos títulos. Os blocos da visão usam campos fixos do Project (Início, Término, Linha de base, % concluída, Crítica), que vêm sempre, mesmo que não estejam na tela.</p></section>
+      <section id="p-3"><h3>3. Data de status e meses</h3><p>Cada publicação é guardada pela <b>data de status</b> do cronograma (Projeto → Informações do Projeto → Data de status). Salvar novamente com a mesma data de status substitui a publicação; com outra data, cria outra. Assim o analista pode estar no cronograma de setembro e ainda corrigir o de agosto, e cada um fica no seu lugar.</p><div class="alerta">Cronograma sem data de status <b>não é publicado</b>: o analista recebe um aviso uma vez e o cronograma é salvo normalmente.</div><p>Escolha a data em <span class="ex">Data de status</span>; a mais recente vem primeiro.</p></section>
+      <section id="p-4"><h3>4. Blocos da visão da obra</h3><p><b>Estrutura (24/11/2026):</b> <b>Página 1 · Resumo</b> — a resposta para “vamos entregar dentro do prazo do contrato do cliente?”, os cartões (término de obra, previsão de entrega, data de contrato, folga, % concluído), o <b>Painel de entrega</b> (linha do tempo do término de obra até a entrega, com o contrato, o limite com tolerância e o <b>gargalo</b>: o maior intervalo e a tarefa que o puxa), a leitura do planejador, <b>como a previsão de entrega mudou</b> nas publicações e <b>o que mudou</b> desde o status anterior. <b>Página 2</b> — Aprovações · TVO e Habite-se, documentos da entrega em ordem de data e marcos pendentes. <b>Página 3</b> — caminho crítico e maiores atrasos (10 linhas cada no PDF). <b>Anexo</b> — próximas atividades, atualização pendente, marcos concluídos e glossário.</p><p><b>Data de contrato:</b> vem do <b>Cadastro de Obras.xlsx</b> (pasta Dashboard Gestão de Obras, aba dCRI, coluna “Tvo Contrato Cliente”) — a mesma do Painel. A tolerância (180 dias) e os nomes que a página não liga automaticamente ficam em <b>Banco de dados\Cronograma\_padrao_planejamento.json</b>. A entrega prevista é o Habite-se; sem ele, o TVO.</p><p><b>AMP e avanço físico:</b> a AMP realizada e o previsto (BP) vêm da <b>Curva das Obras</b> mais recente (pasta Dashboard Gestão de Obras › Curva das Obras, aba “1. AMP (BI)”), a mesma do Painel. O gráfico mostra a AMP até o mês da Curva, o BP, a <b>projeção pelo cronograma vigente</b> (o que falta, distribuído no tempo pelas atividades de obra até o término de obra, cada uma pesando pela duração) e a linha <b>no ritmo real</b> (média dos últimos 3 meses de AMP). Se o ritmo real chega a 100% depois do término de obra do cronograma, o cronograma pede mais ritmo do que a obra está entregando.</p><ul><li><b>Datas finais</b>: Término de obra e Entrega ao cliente (TVO e Habite-se), com a linha de base e o farol.</li><li><b>Aprovações · TVO e Habite-se</b>: um item por órgão ou concessionária (sempre aparece; veja o item 5).</li><li><b>Próximas atividades</b>: atividades não concluídas que acontecem entre a data de status e os próximos 15/30/60 dias (inclui as em andamento).</li><li><b>Vencidas e não concluídas</b>: término antes da data de status e % menor que 100. Normalmente é atualização pendente no cronograma.</li><li><b>Caminho crítico</b>: atividades críticas ainda abertas, na ordem de início.</li><li><b>Cronograma completo</b>: as colunas da tela do analista.</li></ul><p>Atividades inativas no Project não entram.</p></section>
+      <section id="p-5"><h3>5. Marcos e farol</h3><p>Os marcos vêm do grupo <b>Marcos</b> do cronograma (padrão do PCP-MAN-002). Se a obra não tiver esse grupo, entram os marcos (duração 0) com nomes de documentos e aprovações (TVO, Habite-se, AVCB, Aceite, Termo, Licença, Energização, concessionárias…). Eles são separados em <b>Documentais e aprovações</b> e <b>Obra</b>.</p><p><b>Farol = quantos dias corridos o término previsto está atrasado ou adiantado em relação à linha de base</b> (a mesma conta da aba (BI) CRONOGRAMA do gerencial), escrito por extenso. <span class="fa fa--ok">26 dias adiantado</span> ou <span class="fa fa--ok">no prazo</span> · <span class="fa fa--w">1 a 30 dias de atraso</span> atenção · <span class="fa fa--r">121 dias de atraso</span> acima de 30.</p><p><b>Aprovações · TVO e Habite-se</b>: aparece sempre. Vem do grupo com esse nome no cronograma (um subgrupo por órgão ou concessionária). Nomes parecidos (“TVO”, “TVO e Habite-se”…) também são aceitos; a lista fica em <b>Banco de dados\Cronograma\_padrao_planejamento.json</b>. Sem o grupo, o bloco mostra “Não estruturado no cronograma”.</p><div class="alerta">Farol positivo só atrasa a entrega se a atividade estiver no <b>caminho crítico</b>. Em atividade com folga, ele consome folga, mas não necessariamente o prazo final.</div></section>
+      <section id="p-6"><h3>6. Leitura do planejador</h3><p>É o texto das <b>Anotações da tarefa de resumo do projeto</b>. No Project: Formato → marcar <b>Tarefa de resumo do projeto</b> → duplo clique na linha 0 → aba <b>Anotações</b>. Se estiver vazio, a página usa o campo <b>Comentários</b> de Arquivo → Informações → Propriedades avançadas.</p></section>
+      <section id="p-7"><h3>7. Gerar PDF</h3><p><span class="ex">⎙ Gerar PDF</span> abre o imprimir do Edge já em A4 paisagem. Em <b>Destino</b>, escolha <b>Salvar como PDF</b>. O nome do arquivo já vem como "Prazo da Obra - Obra - status data". O topo do PDF diz a data de status e quantos dias ela tem na data da geração. Avisos da tela (como "Conecte a pasta da equipe") não saem no PDF. Marque <span class="ex">Incluir o cronograma completo no PDF</span> só se quiser todas as linhas (fica longo).</p></section>
+      <section id="p-8"><h3>8. Instalar a macro no Project</h3><p>Os arquivos ficam em <b>modulos\planejamento\macro-project</b>. O passo a passo está no arquivo <b>LEIA-ME - Instalar a macro.md</b> da mesma pasta.</p></section>
+    </div>
+  </div>
+</dialog>
+
+<div id="carregando" hidden>Lendo cronogramas…</div>
+<script src="../../js/pre-carregar.js"></script>
+<script src="../../js/acesso-pastas.js"></script><script src="../../../Planejamento%20e%20Controle/js/acesso-login.js"></script>
+<script src="js/planejamento.js"></script>
+</body>
+</html>

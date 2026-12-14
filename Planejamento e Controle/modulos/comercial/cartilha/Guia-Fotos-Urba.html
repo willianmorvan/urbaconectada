@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotos da Obra · Guia de campo Urba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--g:#079D56;--o:#FF8C23;--y:#FFB91A;--l:#82EB5C;--dk:#004D3F;--md:#007751;--a:#00D38D;--off:#EDE9E3;--ink:#1B1712;--soft:#F5F3EF;--mut:#5b5650}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.05}
+button{font-family:inherit;cursor:pointer}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #eee}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+nav img{height:28px;display:block}
+nav .links{display:flex;gap:6px}
+nav .links button{border:0;background:none;font-size:13px;font-weight:600;color:var(--dk);padding:8px 12px;border-radius:20px}
+nav .links button:hover{background:var(--soft)}
+nav .links button.cta{background:var(--o);color:#fff}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;background:var(--o);width:0}
+
+/* HERO */
+.hero{background:var(--dk);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;min-height:560px;padding-top:40px;padding-bottom:40px}
+.hero .eyebrow{color:var(--l)}
+.hero h1{font-size:clamp(42px,6vw,76px);font-weight:900;margin-top:16px}
+.hero h1 em{font-style:normal;color:var(--o)}
+.hero p{font-size:18px;color:#cfe9dc;margin-top:20px;max-width:440px}
+.hero .meta{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.hero .meta span{border:1.5px solid rgba(255,255,255,.25);border-radius:30px;padding:7px 14px;font-size:13px;font-weight:600}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.hero-svg{position:relative}
+.in .flash{animation:flash .5s ease 3.1s}
+@keyframes flash{0%{opacity:0}20%{opacity:.85}100%{opacity:0}}
+
+/* DRAW ENGINE */
+.ln{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset var(--t,1.1s) cubic-bezier(.6,.05,.3,1) var(--d,0s)}
+.in .ln{stroke-dashoffset:0}
+.pop{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .45s ease var(--d,0s),transform .6s cubic-bezier(.3,1.6,.5,1) var(--d,0s)}
+.in .pop{opacity:1;transform:scale(1)}
+.up{opacity:0;transform:translateY(40px);transition:opacity .5s ease var(--d,0s),transform .7s cubic-bezier(.2,1.3,.4,1) var(--d,0s)}
+.in .up,.up.in{opacity:1;transform:none}
+.fade{opacity:0;transition:opacity .6s ease var(--d,0s)}
+.in .fade{opacity:1}
+.lbl{font-family:Inter;font-size:11px;font-weight:700;fill:var(--dk)}
+.lbl.o{fill:var(--o)}.lbl.w{fill:#fff}
+/* loops (só rodam quando a cena está visível) */
+.in .flow{animation:flow 1.2s linear infinite;animation-delay:var(--d,0s)}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.in .drop{animation:drop 1.4s ease-in infinite;animation-delay:var(--d,0s)}
+@keyframes drop{0%{transform:translateY(-14px);opacity:0}25%{opacity:1}100%{transform:translateY(30px);opacity:0}}
+.in .glow{animation:glow 1.8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes glow{from{opacity:.25}to{opacity:1}}
+.in .sway{animation:sway 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.in .arm{animation:arm 2.6s ease-in-out infinite alternate;transform-box:view-box}
+@keyframes arm{from{transform:rotate(-6deg)}to{transform:rotate(10deg)}}
+
+/* INTRO */
+.intro{padding:80px 0 30px}
+.intro .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.intro h2{font-size:clamp(30px,4vw,44px);font-weight:900;color:var(--dk)}
+.intro h2 em{font-style:normal;color:var(--g)}
+.intro p{font-size:17px;color:#333;margin-bottom:14px}
+.intro b{color:var(--g)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.stat{background:var(--soft);border-radius:18px;padding:18px}
+.stat b{display:block;font-size:34px;font-weight:900;color:var(--dk);letter-spacing:-.03em}
+.stat span{font-size:13px;color:var(--mut)}
+
+/* SECTION HEAD */
+.shead{padding:70px 0 26px}
+.shead h2{font-size:clamp(32px,4.4vw,52px);font-weight:900;color:var(--dk);margin-top:10px}
+.shead p{font-size:17px;color:var(--mut);margin-top:14px;max-width:680px}
+
+/* TIMELINE CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips button{border:1.5px solid #ddd8d0;background:#fff;border-radius:30px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--dk);transition:.2s}
+.chips button b{color:var(--o);margin-right:6px}
+.chips button:hover,.chips button.on{background:var(--dk);color:#fff;border-color:var(--dk)}
+
+/* STAGE CARD */
+.stage{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;padding:34px;border-radius:28px;background:var(--soft);margin-bottom:22px;position:relative;scroll-margin-top:80px}
+.stage:nth-child(even){background:#fff;border:1.5px solid #ece8e1}
+.scene{background:#fff;border-radius:20px;position:relative;overflow:hidden;aspect-ratio:9/5}
+.stage:nth-child(even) .scene{background:var(--soft)}
+.scene svg{width:100%;height:100%;display:block}
+.replay{position:absolute;right:10px;bottom:10px;border:0;background:var(--dk);color:#fff;font-size:11px;font-weight:700;border-radius:20px;padding:6px 11px;opacity:.85}
+.replay:hover{opacity:1}
+.stage .num{font-size:64px;font-weight:900;color:var(--g);letter-spacing:-.05em;line-height:.9}
+.stage:nth-child(even) .num{color:var(--o)}
+.stage h3{font-size:30px;font-weight:800;margin-top:6px}
+.stage .what{font-size:15px;color:var(--mut);margin-top:8px}
+.blk{margin-top:16px}
+.blk h4{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--g);font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.blk ul{list-style:none;display:grid;gap:7px}
+.blk li{font-size:14.5px;padding-left:22px;position:relative}
+.blk li:before{content:"";position:absolute;left:2px;top:7px;width:10px;height:10px;border-radius:3px;background:var(--l)}
+.angle{margin-top:14px;background:var(--dk);color:#fff;border-radius:14px;padding:13px 16px;font-size:14px;display:flex;gap:12px;align-items:flex-start}
+.angle svg{flex:0 0 22px;margin-top:1px}
+.angle b{color:var(--y)}
+.warn{margin-top:10px;border:2px solid var(--o);border-radius:14px;padding:11px 15px;font-size:13.5px;color:#4a2b0c;background:#fff6ec}
+.warn b{color:var(--o)}
+
+/* TIPS */
+.tips{background:var(--off);padding-bottom:70px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tip{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.tip .scene{border-radius:0;aspect-ratio:30/17;background:#fff}
+.tip .body{padding:18px 20px 22px;border-top:1px solid #f0ece6;flex:1}
+.tip .tn{font-size:12px;font-weight:800;color:var(--o);letter-spacing:1.5px}
+.tip h3{font-size:21px;font-weight:800;color:var(--dk);margin-top:4px}
+.tip p{font-size:14px;color:#444;margin-top:8px}
+.tip p b{color:var(--g)}
+.tip.hl{background:var(--dk)}
+.tip.hl .body{border-top-color:#0b5e4f}
+.tip.hl h3{color:#fff}.tip.hl p{color:#cfe9dc}.tip.hl p b{color:var(--y)}
+.tip.hl .scene{background:#0a5b4c}
+
+/* NAME BUILDER */
+.namer{background:var(--dk);color:#fff;border-radius:28px;padding:34px;margin-top:10px;display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center}
+.namer h3{font-size:30px;font-weight:900}
+.namer p{color:#cfe9dc;margin-top:10px;font-size:15px}
+.form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.form label{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--l);display:block;margin-bottom:6px}
+.form select,.form input{width:100%;border:0;border-radius:12px;padding:12px;font-family:inherit;font-size:14px;font-weight:600;color:var(--dk);background:#fff}
+.out{grid-column:1/-1;margin-top:8px;background:#082F27;border-radius:14px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.out code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;color:var(--l);word-break:break-all}
+.out button{border:0;background:var(--o);color:#fff;font-weight:700;border-radius:10px;padding:10px 16px;font-size:13px;white-space:nowrap}
+
+/* CHECKLIST */
+.check{padding-bottom:30px}
+.clist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ci{display:flex;align-items:center;gap:14px;background:var(--soft);border-radius:16px;padding:16px 18px;cursor:pointer;user-select:none;transition:.2s;border:2px solid transparent}
+.ci .bx{flex:0 0 28px;height:28px;border-radius:9px;border:2.5px solid #c9c3ba;display:flex;align-items:center;justify-content:center;transition:.2s;background:#fff}
+.ci .bx svg{opacity:0;transform:scale(.4);transition:.25s}
+.ci.on{background:#eafbe2;border-color:var(--l)}
+.ci.on .bx{background:var(--g);border-color:var(--g)}
+.ci.on .bx svg{opacity:1;transform:none}
+.ci span{font-size:15px;font-weight:600}
+.cbar{margin-top:18px;height:12px;background:var(--soft);border-radius:10px;overflow:hidden}
+.cbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--l));transition:width .4s}
+.cmsg{margin-top:10px;font-weight:700;color:var(--mut);font-size:14px}
+.cmsg.ok{color:var(--g)}
+
+/* ENVIO */
+.envio{background:var(--o);color:#fff;margin-top:70px}
+.envio .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:70px}
+.envio .eyebrow{color:var(--dk)}
+.envio h2{font-size:clamp(32px,4.4vw,50px);font-weight:900;margin-top:10px}
+.envio p{font-size:17px;margin-top:14px}
+.fchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.fchips span{background:#fff;color:var(--dk);font-weight:800;border-radius:30px;padding:9px 18px;font-size:14px}
+.fchips span.no{background:transparent;border:2px solid #fff;color:#fff;text-decoration:line-through;text-decoration-thickness:2px}
+.ios{margin-top:22px;background:var(--dk);border-radius:18px;padding:18px 20px}
+.ios b{color:var(--y)}
+.ios ol{margin:10px 0 0 20px;font-size:15px;display:grid;gap:4px}
+.envio .scene{background:#ff9d45;border-radius:26px}
+
+/* FIM */
+.fim{background:var(--dk);color:#fff;text-align:center;padding:80px 0 60px}
+.fim h2{font-size:clamp(34px,5vw,58px);font-weight:900}
+.fim h2 em{font-style:normal;color:var(--l)}
+.fim p{color:#cfe9dc;font-size:17px;margin-top:14px}
+.fim .hash{margin-top:22px;color:var(--y);font-weight:800;font-size:14px;letter-spacing:.5px}
+footer{background:#fff;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center}
+footer img{height:30px}
+footer span{font-size:12.5px;color:var(--mut);text-align:right}
+
+@media (max-width:860px){
+  .hero .wrap,.intro .wrap,.stage,.namer,.envio .wrap{grid-template-columns:1fr}
+  .tgrid{grid-template-columns:1fr 1fr}
+  nav .links button:not(.cta){display:none}
+  .stage{padding:20px}
+}
+@media (max-width:560px){.tgrid,.clist,.form{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}}
+@media (prefers-reduced-motion:reduce){
+  .ln{stroke-dashoffset:0!important;transition:none!important}
+  .pop,.up,.fade{opacity:1!important;transform:none!important;transition:none!important}
+  *{animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <img src="data:image/png;base64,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" alt="Urba">
+  <div class="links">
+    <button data-go="etapas">Etapas</button>
+    <button data-go="dicas">Dicas</button>
+    <button data-go="nome">Nome do arquivo</button>
+    <button data-go="checklist">Checklist</button>
+    <button class="cta" data-go="envio">Como enviar</button>
+  </div>
+</div><div class="prog" id="prog"></div></nav>
+
+<!-- HERO -->
+<header class="hero"><div class="wrap">
+  <div class="up">
+    <div class="eyebrow">Fotos da obra · Guia de campo</div>
+    <h1>Juntos na missão de <em>encantar</em></h1>
+    <p>O guia para engenheiros, mestres de obra e equipes de campo registrarem a evolução dos nossos loteamentos com fotos que o cliente entende e em que confia.</p>
+    <div class="meta"><span>12 etapas</span><span>9 dicas práticas</span><span>Checklist de envio</span></div>
+  </div>
+  <div class="hero-svg">
+    <svg viewBox="0 0 440 400" width="100%">
+      <g transform="rotate(-10 220 200)">
+        <rect class="pop" style="--d:.1s" x="40" y="40" width="360" height="320" rx="26" fill="#007751"/>
+        <path class="ln" style="--d:.5s;--t:1s" d="M40 190 H400" stroke="#0B3B31" stroke-width="30" stroke-linecap="butt"/>
+        <path class="ln" style="--d:.7s;--t:1s" d="M205 40 V360" stroke="#0B3B31" stroke-width="30" stroke-linecap="butt"/>
+        <path class="fade" style="--d:1.3s" d="M48 190 H392 M205 48 V352" stroke="#FFB91A" stroke-width="2.5" stroke-dasharray="8 7" fill="none"/>
+        <g fill="#079D56">
+          <rect class="pop" style="--d:1.4s" x="56" y="56" width="62" height="56" rx="6"/><rect class="pop" style="--d:1.45s" x="126" y="56" width="62" height="56" rx="6"/>
+          <rect class="pop" style="--d:1.5s" x="56" y="120" width="62" height="52" rx="6"/><rect class="pop" style="--d:1.55s" x="126" y="120" width="62" height="52" rx="6"/>
+          <rect class="pop" style="--d:1.6s" x="222" y="56" width="80" height="56" rx="6"/><rect class="pop" style="--d:1.65s" x="310" y="56" width="74" height="56" rx="6"/>
+          <rect class="pop" style="--d:1.7s" x="56" y="208" width="62" height="64" rx="6"/><rect class="pop" style="--d:1.75s" x="126" y="208" width="62" height="64" rx="6"/>
+          <rect class="pop" style="--d:1.8s" x="56" y="280" width="62" height="64" rx="6"/><rect class="pop" style="--d:1.85s" x="126" y="280" width="62" height="64" rx="6"/>
+          <rect class="pop" style="--d:1.9s" x="222" y="208" width="80" height="64" rx="6"/><rect class="pop" style="--d:1.95s" x="310" y="208" width="74" height="64" rx="6"/>
+          <rect class="pop" style="--d:2s" x="222" y="280" width="80" height="64" rx="6"/><rect class="pop" style="--d:2.05s" x="310" y="280" width="74" height="64" rx="6"/>
+        </g>
+        <rect class="pop" style="--d:2.1s" x="222" y="120" width="162" height="52" rx="10" fill="#82EB5C"/>
+        <g fill="#079D56"><circle class="pop" style="--d:2.3s" cx="250" cy="146" r="15"/><circle class="pop" style="--d:2.35s" cx="285" cy="141" r="11"/><circle class="pop" style="--d:2.4s" cx="320" cy="148" r="14"/><circle class="pop" style="--d:2.45s" cx="356" cy="143" r="11"/></g>
+        <g fill="#FF8C23"><path class="pop" style="--d:2.5s" d="M72 92 l14-12 14 12 v16 h-28z"/><path class="pop" style="--d:2.55s" d="M240 250 l14-12 14 12 v16 h-28z"/><path class="pop" style="--d:2.6s" d="M142 322 l14-12 14 12 v16 h-28z"/><path class="pop" style="--d:2.65s" d="M326 92 l14-12 14 12 v16 h-28z"/></g>
+      </g>
+      <g stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round">
+        <path class="ln" style="--d:2.7s;--t:.4s" d="M90 120 v-34 h34"/><path class="ln" style="--d:2.75s;--t:.4s" d="M316 86 h34 v34"/>
+        <path class="ln" style="--d:2.8s;--t:.4s" d="M350 290 v34 h-34"/><path class="ln" style="--d:2.85s;--t:.4s" d="M124 324 h-34 v-34"/>
+      </g>
+      <circle class="ln" style="--d:2.9s;--t:.5s" cx="220" cy="205" r="22" stroke="#FF8C23" stroke-width="4"/>
+      <circle class="pop" style="--d:3s" cx="220" cy="205" r="8" fill="#FF8C23"/>
+      <circle class="pop glow" style="--d:3s" cx="108" cy="66" r="6" fill="#FF8C23"/>
+      <text class="fade" style="--d:3s" x="120" y="71" font-family="Inter" font-weight="800" font-size="15" fill="#fff">REC</text>
+    </svg>
+    <div class="flash"></div>
+  </div>
+</div></header>
+
+<!-- INTRO -->
+<section class="intro"><div class="wrap">
+  <div class="up"><div class="eyebrow" style="color:var(--o)">Por que isso importa</div>
+    <h2 style="margin-top:10px">O cliente não está na obra. <em>A sua foto são os olhos dele.</em></h2></div>
+  <div class="up" style="--d:.15s">
+    <p>Quem comprou um lote quer acompanhar o bairro nascer. Como loteamento não tem prédio subindo, a evolução aparece nas <b>ruas abertas, nas redes enterradas, no asfalto, na iluminação e nas praças</b>.</p>
+    <p>Muita coisa fica enterrada depois do reaterro. Se não for fotografada no momento, <b>o cliente nunca vai ver</b> que ela foi feita.</p>
+    <div class="stats"><div class="stat"><b>12</b><span>etapas para registrar</span></div><div class="stat"><b>1x</b><span>por mês, sempre</span></div><div class="stat"><b>0</b><span>pessoas na foto</span></div></div>
+  </div>
+</div></section>
+
+<!-- ETAPAS -->
+<section id="etapas"><div class="wrap">
+  <div class="shead up">
+    <div class="eyebrow" style="color:var(--g)">O que fotografar</div>
+    <h2>As 12 etapas do loteamento</h2>
+    <p>Para cada etapa: o que mostrar, o melhor ângulo e os cuidados. Fotografe a etapa <b>em andamento</b> e novamente quando estiver <b>concluída</b>.</p>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div id="stages"></div>
+</div></section>
+
+<!-- DICAS -->
+<section id="dicas" class="tips"><div class="wrap">
+  <div class="shead up">
+    <div class="eyebrow" style="color:var(--g)">Como fotografar</div>
+    <h2>9 dicas para fotos que encantam</h2>
+    <p>Nada de equipamento especial. O celular é suficiente, desde que você siga estes cuidados.</p>
+  </div>
+  <div class="tgrid" id="tgrid"></div>
+</div></section>
+
+<!-- NOME -->
+<section id="nome"><div class="wrap" style="padding-top:70px">
+  <div class="namer up">
+    <div><div class="eyebrow" style="color:var(--l)">Antes de enviar</div><h3 style="margin-top:8px">Monte o nome do arquivo</h3>
+      <p>Número da etapa, nome da etapa, local e mês. Assim o time de Relacionamento encontra a foto certa para cada cliente sem precisar perguntar.</p></div>
+    <div class="form">
+      <div><label>Etapa</label><select id="fEt"></select></div>
+      <div><label>Local</label><input id="fLo" value="Rua A" maxlength="30"></div>
+      <div><label>Mês</label><select id="fMe"></select></div>
+      <div class="out"><code id="fOut"></code><button id="fCp">Copiar</button></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- CHECKLIST -->
+<section id="checklist" class="check"><div class="wrap">
+  <div class="shead up"><div class="eyebrow" style="color:var(--o)">Checklist</div><h2>Antes de enviar a foto, confira</h2></div>
+  <div class="clist" id="clist"></div>
+  <div class="cbar"><i id="cbar"></i></div>
+  <div class="cmsg" id="cmsg">0 de 8 conferidos</div>
+</div></section>
+
+<!-- ENVIO -->
+<section id="envio" class="envio"><div class="wrap">
+  <div class="up">
+    <div class="eyebrow">Como enviar</div>
+    <h2>Salve na pasta do seu empreendimento</h2>
+    <p>Use o link recebido por e-mail e salve as fotos na <b>pasta do mês</b> de envio. Os links são atualizados todo mês.</p>
+    <div class="fchips"><span>JPEG / JPG</span><span>PNG</span><span>até 5 MB por foto</span><span class="no">HEIC</span></div>
+    <div class="ios"><b>Tem iPhone?</b> O formato HEIC não é aceito. Ajuste uma única vez:
+      <ol><li>Ajustes</li><li>Câmera</li><li>Formatos</li><li>Marque <b>Mais Compatível</b></li></ol></div>
+  </div>
+  <div class="scene" id="sendScene">
+    <svg viewBox="0 0 400 300">
+      <path class="pop" style="--d:.1s" d="M70 90 a12 12 0 0 1 12-12 h80 l20 20 h136 a12 12 0 0 1 12 12 v140 a12 12 0 0 1 -12 12 h-236 a12 12 0 0 1 -12-12z" fill="#FFB91A"/>
+      <path class="pop" style="--d:.3s" d="M70 120 h260 v130 a12 12 0 0 1 -12 12 h-236 a12 12 0 0 1 -12-12z" fill="#ffcb4d"/>
+      <text class="fade lbl" style="--d:.5s" x="90" y="148" font-size="15">Pasta do mês</text>
+      <g class="up" style="--d:.7s"><rect x="150" y="160" width="100" height="70" rx="8" fill="#fff"/><path d="M160 220 l25-28 18 18 12-10 25 20z" fill="#079D56"/><circle cx="228" cy="178" r="7" fill="#FF8C23"/></g>
+      <path class="ln" style="--d:1.1s" d="M200 60 V20 M184 36 L200 20 L216 36" stroke="#004D3F" stroke-width="7"/>
+      <circle class="pop" style="--d:1.5s" cx="320" cy="96" r="22" fill="#079D56"/>
+      <path class="ln" style="--d:1.7s;--t:.5s" d="M309 96 l8 8 l15-16" stroke="#fff" stroke-width="5"/>
+    </svg>
+  </div>
+</div></section>
+
+<section class="fim"><div class="wrap up">
+  <h2>Contamos com <em>você</em></h2>
+  <p>Cada foto ajuda o cliente a sentir a evolução do loteamento<br>e a se apaixonar ainda mais pela conquista.</p>
+  <div class="hash">#TimeDeObra · #FotosQueEncantam · #ClienteNoCentro</div>
+</div></section>
+<footer><div class="wrap"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJIAAAAoCAYAAAAVKqOdAAAYW0lEQVR4Xu1ciXMb93l9e+AGAYLgJVGkSN2HZR22JNuyHTlx6jhN3KTHJNNkMtPp5L/qtJ5OMk2nOVwnmTSx49uSZUu2ZN0SJd4nQBAgbmCPzvt2l5dAEpTl2G71NBhQBHb3d7zv/n5UbNu28RAP8RmhfsbrH+IhBA+J9BAPBA+J9BAPBPqDuMtCvYxstYCKWYdf1dHqj6A1ELn31rYJ1FKQdz0O6NEH8fiH+BLgMxGpbpkYyadwZX4EdxamMV8roMUXwkBLFw4ltmNHrBsBzX2EWQZyV4D8VcCqAuFeoGU/ENwKqIEvwVL8ZWDDlnUzbQtYFeZoqgpdUaEqXz1Dcd9EKhoVvDl5BX+auIRLc8OYLWddjaShPRjH0eQOvNB3DKe3PooWIwVM/AFIvQtUxwHUAS0MxPYDnX8FtD0J+GJ/mZ38glGoV/De9HXcyE0Ctg1FUWBYJvyajv5oFw619WFbJAmfqn3BI90c7otI89UizszewMu33sT/jF1AsVqA3x9B3B/CdL2CW5lRXMqMYqqSRb2axdesISTHfwbkLgOK5bj4VgXIXwZqaUdDtZ8CfMlNjX6hVsJ0OYuiUXOcPcW5nAkNXVXRGYyjMxRv6p7pSl6EoWYZsrnOjQALNkKaH92h1sbmepPI18r4w9jH+OPYx4CiQVMV1EwDId2PJzv3IaT50BmK/d8n0lw1jz9PXMZ/DZ3BW1NXUKzk0Rppw2PtO9EX7cB0JYvzqSGkSlm8PvEpKtlbKOnTeMkaQ8yyAZo6qnQ1DNSLQOoth0h2BWh/DvB3NL01txem8Is772G0kBbfzCMSTUdUD+I72x/DS30noHrEWAcXUoN4ZeRDzFcL8Hnm2IYQa0s4gX8YeAqnuvc1Pba1ULPqGM6ncHt+FIoehF/VUDXrCOoBbAm3IVVdEA31VcOmNBI37L9HPsTvxy7gzPQN5Kt5DMS34sXtx/H8tsPoDicxXy/jzYlP8croxxjMjOH14gwq/grmgnG8GAD2oOxsuPgBNaCWAzIfAFYdqM4BHV8HonubWsfxYgZ/HL+IoewEAr7QIpFqRg1BXxADsU58t+/4kqpaBzdzk/jd6HnkKnn4fa7PZgNVo4It0XYc79iFU/jsRKKGY1BimzXYqsYVgG3VUbMcQtUtA1ZTs/9yoSki0TGcKefwysg5/MuN13B5bgia6sPhjl34bt/jeGn7cRzp2A0f51bNoC9/Cy2hGn7pq+GmHcIbSGC0XkFBCeBHSKFPq0DVLEChFtGBWgGYOwtUZwEjD2z9PhDqB1S545oom1XMlnMoVBZQhgXFVUlGvYy8UcFCrdz0aufrZTGTRq0EnVGlC6NawIzmQ8msNn2v9cAx6vR/qEFVXX6u2c47X5qieor1K4UNiWTZNq5nx/Hq8If49fA5XJ8fB8w6DrXvwk/3fxMvbjuGnkibQyKSYOYs9k28in/KfYw+1Y9/9XXgXSuMQSuEn9c6ULUV/NCfxgGluJQOJZnMGlC4DUz/FrBKQPffAPGj6y+m7QY+jao88rvNVX8aV4sYZ9kNH3G/cD0wRzG7N/F+5nszpvjLhg2JdD49iP+48x7+MPoRbmYnEfIFcbLzCH6w82l8v/8ktoQSzpxooibeBgZ/AX3mDHrrWXxPb4XiU6EZKt63YrhuRvEzW0UWPvwQszjhy0NXTEcr0V0mmfK3IKkCo+C8EicB1d9w3egUM1zGoiQ722JQqlVtU2E0N48awVRU0QqLGknRoCu8l7flwGQpg1R5ARYs+S6FjSRsC7agL9q+qBmH8rPix9Hn4e/3xXuEOmsRhdoqoPnFuaefdzM3gbFCGkWj6t7TRtQXxvZoO3bEuhy/cBMoGzUZE8dfMCowLY5fQUgPYGs4gYGWTkR9ITG9w/kZea5oT66p63dui7Yjot+brmk4Espxxajhem4cPx98Bz8bfAeZUgaJUAKnuvbh7weexAu9R9DtkcgoA7OfAHd/C0yeAYwi4IuiVbHwkpKBXzMRVky8b8YwZIXwbzU/CrYqxuiYVkAYJqCqgBIA6GiWxoHJVwDLAALdQGSHRDhfFBxt4RCJfszZmZs4O3vTDdt98m5ZFo60D+C5nkOIaAFcy47j3OxtvD99Xa57vudRCeuJ5UT14NE0Wy3i8vwIUuU83p66ik8zwxIl0+BRMyaDcRxJbsfJzj14JNEnUWlQ28AFMGpitq9kRnAuNSgWJlMtoG4aQpTWQBh74z042bEbBxK9mCln8e7UVcxWF4TYVMecNyPX01sfwdH2AYS0lWRqSCSG1R/M3sKvhs6KA5opzkHXg3KTn+59Hsc7dqM92LK0r+U0MPomMHkOqJUc+w9NBpBAHS+o8+hUDCRh4NdmEgXLh1drSdRtFT/2z+IpLKBFyOQ64dRM5jSQuwTkPgb8rZuK5h40qPm8zZ8pZfH+zA38eugD1K06AloAdduAZdlIVwvQVA1jhRTemLyCscIcpopptAVj6G/pQI5rAxsqhWYZeH/+q5l1nE8NSjQ8VpzDeDEtG870AIlGAQ9oPlydH8FrE5eETAwmTnbubqglPOK/M31VAqRP0sMYK6Yll0ViWLYl2tGv+fBJeghnZm4IOamRLqTvSIQeUH1C4KpRQ3c4gbJVQ8QXlITzcs3akEiDC1P4zfAH+M3wOaRLGWxv7cGprv344c6n8XzP4XtzHNUFYO4qkJ8A/GFHuzD0oDlQgDatjm8oWaiaDT9s/NmKY9gK43f1BKKKiXaljseUApNLYqZAj8uuA7Ws4zfFj3yhRCI8jcFy0ERxHiML044p1oMMu+R1bjaAbK2IuwvTuJ4ZdhJatiWmo2zWFhO2S0bSgaZosllT5Xmkq3mMFlIoVAsS2SqqCv7zQKd/vpzDncwIBnOTSJVzMC0Tz3QfQFBfqZmytRLenbqG/7z7Hv40fhGpUsaho+YXDeeRkyYsU5rHaH4GN7MTIgypSg6mUXeia87DrCHPHGFuUgIcO0FaL83kHiLR3l+cG8ZbU1eRruTQH9+K7w+cxN/2P4ETjMwaZVy5kPUqYNQAXxiwFNeRdp1di2bLxjPKAiKaibhi4FdQMG778XY9jkNqEQf0MkKMljwC2hrAvBPNpll50ErmvkEp9KkqFE2Xzdfl3cF4cU5MCEN4VfOL38TQnkThdYuJzlXw/KyJYmaxhKK4moCbxefwWodSKixdg23rSJWzeHX0IzFtcX8Ex9p3SCKW4D5ezozg32+/hbenroh2UVRdtKFHTKYiHCGgi6rLMygInobUdcc35TxMWJJ9p1/WyDSvIBIv4GJwAHdy0zKJ01sewU92P4cDrdvWce44IEkDO4NaDJhcztsOc3VYOKYUhExlqHjZ6MRtK4QLRhTPGTns0U1oXAfZGQVy3X1EX58nKMeshXEx6dR7i8oZkkAVOsaqKmvFzazb5uLGrNZEq1G1DNkDko4vOsO2ZcIWEmqi6OUz3klRUbVM5Ct5yaV1hRLojSYleeqQOi2m6oPZm0gV56DofvhIJIXEdIhG08b7yxpTOKDI753IcSkNQSJ7QQjn2yhYWEEkql86YrdzU3Lx7tgWPNt9AEfa+jfYG244VaBr0jysiG85eQW6ZuCgUsA31RzOKS34FFHcskK4akbQo9YQYx3OgxCQzPryFzG5OV4uiJvBjLhtGoBREZ+kYtZk45xEbGMwAjVsU5x3+iFdobhoGv6f5oRapWoai4TwawGJHMfzs3hj8lOc3npQnG8+56PUIN6YvCymkoEKSeSZMt6P400GWuT7AVUXszVTyaFYrzjEUlaaro2wgkgsxI4UUpguz6PFH8KjyX4JMzfEci0kWoQvUYquZvF+pig4hOpFFUfUIkatAFK2D8NmAAuahpjCXC8vVVZquK8IKICEhOaqD6aqI+4PI6IHxcStB5KCmiARiGB/ohdPdO4RYaYPc272lkSKdOCdZ1BLcb+51hYmS/P4KHUbR5P98umHqUGcT98RQtP8etrQtE0hfGewFSc6d+FExy5p+xkupHAudVusUaaSd7i0kQpdhhVEMixLwn6qWC5EPBAW+0t1u5Z9X6E9VhCKn3imbfnPjpqi090KA35YqENBxVZRXyTgahP51QDXj5vMAuzOlm7sa+1B3BdGezCG4507JdJlKN+oliZm0DLQF+3Et3qP4hs9j0reiRqD0dzBRB86QjG8Nn5JhJ2RHAkhm62qQrYbuQkMF9II6375Dh1oRfNBc/NNfIZh1NEb78APdp7C81sPSxkprPlFc9HH+uXQWbw1eQXztaJUNJptaVlBJC8pRxUrEzMNSYw1DTG+S/xZItmyO7g/M6CtMZdkM7S2QJdVFSIuI9/mk9P3DS9PdL9wpmWLdB9rH5BNOt65SzoQSKyOYAwxf1iIJL1Iy0BNxOsZ3R1p78c/7npGXIrlY+qNdiDmC6JqGPjl0BmUayVoasi5i6ILOadKWdxZmEFXKIaSwUL40nPEHwIQ9gVxtH2HROCHl7ksDO33t/bK9+YqedGAhXoZqjitG2Pd1OimCgwcM82WZ5I8JeTpR9pc+dkxbZ7SWUE2j4Seo+05758BzWvntWe70Tp4mW0ShprjJ7tP45s9R8SkMe/jZEG8kdxbbjEtW7TLtkg7jiQHxJytJjav5mePdezE78fOO4lbd2TimNsmctWS+FKMKqmxnKe62X7bgq7q2BHvxuPtO6XTYDWY5WYXx8WOYTFxLMpLt0YTaO5bzWITGqnhDi/XQBvt3qL1W/uLToSxsUTRgaU5bwiGvsxcr9IiqzUKP+8MteOJrt041b0f3eHWZlfNTQzqEnH1R1mmCDa8lqRkXVM+Z/RF2Vz2TZpW6SAwDTfwXfrUtiyJ+rZHu7C/tUfKMI2wPdqBw8kBMY/gfZa6c9bFxqvcDJjvoQSYDCVd8+T5O4t+k+uAL6YIPIfcxWr/ive0LOe+fG+A5aWLRqCjySztRshU827W2U2iLgNrdmE9IFHPWpB8kW2LP3Mw0St+0ebgCAO10kb1M9b9+GokiUvr0chQO2E9W5+pORvlgggKHpvrHJ+4CWl28WCIRIhp4+Yvf63+nfc99/feOIVEbil/8TP3PuvMhb6c9ISrTNAtm7bkQBRMleYlU7teoxh9QDaasTtSoiFXg0kSzrYQ9IWlYS8RcA4q0IythvMrSwjXEYjJRm0Kol1siZoX6iXJH62FslF1hMO2Fj2F1WhIATd/xIQjC84UskZIVRYwlJ8RLc11bTZyezBE8keA1h1AoA0o54BiGihll17lLFCex9L7PED7y0y4W0ZgvkVKLeUMUJl3MuX+JBDfCwTbG05aNi4Yg08PuArN2WSVCwDg2vyY9JVzc9bCRHEOr01cxKdzI0IkXkuIlWZ5wx9Cb6R9iUjrMJsZY2qV5SWNZsC0AAk6tjCDTxl+sz+rAVgn+2RuSMo0y3fYTQZI5jniCyDkCzgmTxxsd034DNgYzE3jwtxdpCsLDZ9xIzeOszO3nHzSBv1gy7GmvuZAqP6k0WojWobagIHTToNayj0l4nOl0sspirNNjcx6Gu8bgmbFoJhubkVPQq5R3UXyR4HOU0DHU0Boa8NJMyI6kOiTzs3pck5OYdDx5Ji5fDzZ8vrEJeyKd+OZ7v3wqz73M0fbUDrfmLosBU0mYqUtxSUSF92yTImUmEtrczWStzGN4PQtOf1LmwE1K53l6eKcdAwwI03zSF+IpPTG+tvR8/jz5GWJyBTNL1rXeaabGwrHpF2FY6WQraiFqU4kTsFhRHYk2Y8WX1ACApozam0WiN+ZuoaLc0OSnHYE0nnGRlizjYSM54Z4tZt1EWgB+p8BEtuB4qxzbm15Tc4Rj6V5kUjFeWhTt6FM34WtacDW40D3DiAYdqSNzmBkGxAbWDMb3Bttx1Ode3FlfhTTxTRM6NA1x8Hm5GkqmJirXTFwPnUH+xI9SPgjYs6YN6HZYyX/+vyYZJRJNM+7oIPNBr6uUCue7NorTq5n7tbDxkveGArHrKiiMV6++SZG8mkcSGxDVA8gUy1KKzCFgtGU0/7hbJ2YVctEUPNjV2wL9rduk+XjAYKwP4Sq5SQXaOxVhT3opjQnvnzrDQznZ3Gobbv0IJFgF9NDeGf6mnQeSK/Vqi6F9bCCSJKwYm2IfTduExSl/Vhy5/o35aSinc6rSUzM3MLdmWmUbAsRXwxG8iCs/ucdIjWJZDAmm/z+7A1p/2XEQul12lWdmhhVOFsumKzjItPXYeKPv2fOhb03JB0jIo/p4lPZFqKBqBwPOpockPN6pluf+jzAEfv1AEpGBe/KZqaxt7VHDjFQU9xdmMFEaU4SxiQRQ3UnPnECHWoX5oV6wkk5YMC59se6pRmxbrLdxdFg9ClpGt+dvi5Z8v2JbTI31livZkaRrZacthl1KXXQDFYQiRvABWU2mz1J7I1hvWZnrFuikaUU/2q5W8oNbQS6kXcLc3hr4hOcnbmGbGVB8icBmlF7jRB8DXAxmZl9snMPrmXGRDNRJVP0pNoOLghVuiV9RGwa4/+pWZhXkTBZiqTSCOUUJyXcNxD1R/BE5248230QHe6RJic622iG9w/xdRSncEoBZp+8V7ylc0whER/MJRHDff7zBSLSmEbt4tc00cqPte/AyY49mCjNI8dWE9WW9eI8nW4DS8hD55r3o5amIHpbudkE7Qoi0SbvaOmSlD5PdeTLWZFmTvDrWw+hJ9wmk1kvp7IWuEA+hX0uC3h7+pr0x8zm2exfFTu9I5pE66p+mmbAGhZ7pNh7Uxms4/LcMAyzJmUBr5leKvWslNPp9pjg+n/svfGyLXXTlLYPtk8cTm6XduLTWw4uy7l8jixynXuvHCUby2BEXAIKBg8HeF1EjiYyRWg0HO/ajb8beEIEnuC3mBjlulATX6iVUeN3NZ/bNsxbaque4QQKvC+J7HUZNDvjFUSig0a7zFZKdkjOFdK4nb4rYTSd0f5oh0jy/RLJr+jSL/xRehCZfFoWKBHtkGzqo4l+xHik6D7ABfxe/wkZG51URh488GjWa45/5Uoi/RCn18Y5+MgFk81wW1V4MqYj2iGO6Hf6HseL246ix22P9cC5c5MNSq9ZR5X3Z6hsGyLRdA3WW3wSRSTfqMJWdVRdYnNUjLpUVUHFqIsD7RbSFls6+Fxb+oeczC9TE48mt+PHu57Fi33HVqwfTfhTXfswU8kKedjxWKoVITpf2km4FhBBco6Ps+vARos/LGPhQU5nDF5jW13G7czx3vTEPc42+7C/1n1QbPLr45cwW5yTNogLqTu4Oj+2xkmL5kCWcyAcJAfYFknghW1H8WLvUYk2PgvoaP7z3m9gd6wbrwyfw5mZm0JaWXOnUXMFnJ4ehvgkGsQkUBuz/+rbfcekiS+5vJ3YBTdAzudLv5Elicq6m0xlMpGbtl5ZhkSWpCODCVWX670j28xXUZjYHJepLqDOnJybSPQ0jcWMjWIL6Wi6frT7WXy79zGJYFeD/Uk/2PG0aG1qs4/Sd1Colpxir9ebwR5E0U4OiViGoQa/lB6Sv+UgTr3rO3OsfK4cuFiFe4jEm7AKzHeG1lczIzIxOmiMZESemy9gLcE9/kw/i5FIdyiO/W19UpykM+s4u/cPjpfN6d/adlRyS2w95QmO0Xwac7UFEQb23PD8GslFMy7hry8sBUtGgKzWsxf5kbZeiYJWgyRKBqPyvROdu0UrBXS/+CqaAumh7m/pXPe4NfuMnu7eD8OsouAmBUkkWgOSl833PO17PTuG2wvTEhTQAWZ6gMQmYdhFwD/Uwec91b0XXcHG5RiuCU+H/HXvY3Ltx+k7GMxNYaKUwUwph1yt6LSUhOJyX2p2lneIt1uuyPoxyiOZaWa3RNrwROdemePq5jZlvT/9xzwLe3TZ6CZJsGXScT9wVL4ijeoc9N74Vscf+5xAjXRtfhwTpTTmKgWJftgcRiK1BaNo80ckvN/R0o098a3SprER2K7xSfouLmdGYTLhIP3WEPIcaO3F4x071y1zVK06bmWn5KgR+35oJkgS1r5YlT+c7HfOEs6P42JmSELx6VJWyLYt0iab2BtOSr9Ss3/XgOAYSUruJU+T3M3PSjafjf/bWzqkULyHr9YeMc/8DqNa55Cp0+LCPw7CHqZd4out1CbrEomgXaYUP8jz6IycGHJuVFd6EGDyjsdxuIGsiHvFWT6bapp1Jar+ZjWi5KfqVbmv9FK7C0oJDetBp9i5Drih3BSOiX1GXu6ZEVXcF5ExEZKErBal2b9Mn4klGC0gGo3PaKQxmwGjP96XOTaWWjhuzp/7QS3t1eA4toJRdduInEQrScdWmEambUMiPcRDNIMHU2t7iP/3eEikh3gg+F/iexsSHu9oHgAAAABJRU5ErkJggg==" alt="Urba"><span>Dúvidas? Fale com o time de Relacionamento com Cliente</span></div></footer>
+
+<script>
+/* ---------- ETAPAS ---------- */
+const G='#079D56',O='#FF8C23',Y='#FFB91A',L='#82EB5C',D='#004D3F',A='#00D38D',S='#ADCB54',S2='#5DB67A',GR='#C9C3BA';
+const ground=(y=60)=>`<path class="ln" style="--d:0s" d="M10 ${y} H350" stroke="${D}" stroke-width="3"/>`;
+const angleIco=`<svg width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="3" fill="${Y}"/><circle cx="12" cy="13" r="4" fill="${D}"/><rect x="8" y="3" width="8" height="4" rx="1.5" fill="${Y}"/></svg>`;
+
+const stages=[
+{n:'Terraplenagem',w:'Cortes e aterros que desenham as ruas e os platôs dos lotes.',
+ f:['Visão geral das ruas abertas e do traçado do loteamento','Taludes de corte e aterro já conformados','Platôs dos lotes nivelados','Máquinas trabalhando, sem operador em destaque'],
+ a:'Procure um <b>ponto alto</b> (topo de talude, caçamba parada, mirante) e mostre a extensão da área aberta.',
+ s:`<path class="ln" style="--t:1.4s" d="M0 110 Q60 60 120 92 T240 70 T360 100" stroke="#9a958d" stroke-width="2.5" stroke-dasharray="1 1"/>
+    <text class="fade lbl" style="--d:.4s;fill:#8a857d" x="20" y="72">terreno natural</text>
+    <path class="pop" style="--d:1.2s" d="M0 130 H110 L130 112 H240 L260 98 H360 V200 H0Z" fill="${S}" opacity=".55"/>
+    <path class="ln" style="--d:1s;--t:1.2s" d="M0 130 H110 L130 112 H240 L260 98 H360" stroke="${G}" stroke-width="4"/>
+    <text class="fade lbl o" style="--d:1.8s" x="150" y="62">corte</text><path class="ln" style="--d:1.9s" d="M168 66 V104" stroke="${O}" stroke-width="2"/>
+    <text class="fade lbl o" style="--d:1.8s" x="262" y="148">aterro</text><path class="ln" style="--d:1.9s" d="M280 134 V104" stroke="${O}" stroke-width="2"/>
+    <g class="pop" style="--d:2.1s"><rect x="40" y="114" width="56" height="12" rx="6" fill="${D}"/><rect x="48" y="90" width="38" height="24" rx="4" fill="${O}"/><rect x="70" y="80" width="14" height="12" rx="2" fill="${Y}"/></g>
+    <g class="arm" style="transform-origin:86px 96px"><path class="ln" style="--d:2.4s" d="M86 96 L118 66 L130 92" stroke="${D}" stroke-width="5"/><path class="pop" style="--d:2.7s" d="M124 92 h16 l-4 12 h-12z" fill="${D}"/></g>
+    <text class="fade lbl" style="--d:2.4s" x="20" y="180">platôs dos lotes nivelados</text>`},
+{n:'Drenagem profunda',w:'Galerias de águas pluviais, tubos de concreto e poços de visita.',
+ f:['Tubos assentados na vala, antes do reaterro','Poços de visita (PV) e caixas de ligação','Bocas de lobo em execução','Sequência de tubos mostrando a extensão da galeria'],
+ a:'Fotografe <b>ao longo da vala</b>, no sentido dos tubos, para mostrar a sequência. Faça a foto antes de fechar: depois do reaterro, não é mais possível.',
+ x:'Não se aproxime da borda de valas abertas para fotografar. Use o zoom óptico ou peça apoio da equipe de segurança.',
+ s:`${ground(62)}<path class="ln" style="--d:.3s;--t:1s" d="M40 62 V176 H320 V62" stroke="${D}" stroke-width="3"/>
+    <rect class="up" style="--d:1s" x="52" y="126" width="210" height="40" rx="20" fill="${G}"/>
+    <path class="ln" style="--d:1.3s" d="M102 128 V164 M152 128 V164 M202 128 V164" stroke="#fff" stroke-width="2"/>
+    <path class="flow" style="--d:1.6s" d="M66 146 H252" stroke="${A}" stroke-width="5" stroke-dasharray="12 6" stroke-linecap="round" fill="none"/>
+    <rect class="pop" style="--d:1.4s" x="262" y="56" width="44" height="114" rx="6" fill="${O}"/><rect class="pop" style="--d:1.6s" x="256" y="50" width="56" height="10" rx="4" fill="${D}"/>
+    <text class="fade lbl" style="--d:1.8s" x="70" y="114">tubo de concreto</text><text class="fade lbl o" style="--d:2s" x="248" y="40">poço de visita</text>`},
+{n:'Esgoto sanitário',w:'Rede coletora, poços de visita e ligações de cada lote.',
+ f:['Tubulação assentada na vala, antes do reaterro','Poços de visita da rede de esgoto','Ramais de ligação chegando aos lotes','Testes de estanqueidade, se houver registro'],
+ a:'Mostre a tubulação com <b>um elemento de referência</b> (PV, estaca, meio-fio) para o cliente entender onde fica.',
+ x:'Mesma regra das valas: fotografe de uma distância segura da borda.',
+ s:`${ground(70)}<path class="ln" style="--d:.2s" d="M40 70 V60 L62 42 L84 60 V70" stroke="${O}" stroke-width="3.5"/><text class="fade lbl" style="--d:.6s" x="30" y="32">lote</text>
+    <path class="ln" style="--d:.8s;--t:1s" d="M62 70 V120 Q62 136 80 136 H120" stroke="${O}" stroke-width="4"/>
+    <path class="ln" style="--d:.6s" d="M110 70 V176 H330 V70" stroke="${D}" stroke-width="3"/>
+    <rect class="up" style="--d:1.1s" x="118" y="128" width="170" height="22" rx="11" fill="${G}"/>
+    <path class="flow" style="--d:1.6s" d="M128 139 H280" stroke="${L}" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round" fill="none"/>
+    <rect class="pop" style="--d:1.4s" x="288" y="64" width="34" height="96" rx="6" fill="${D}"/>
+    <text class="fade lbl o" style="--d:1.6s" x="40" y="168">ligação</text><text class="fade lbl" style="--d:1.8s" x="140" y="118">rede coletora</text><text class="fade lbl" style="--d:2s" x="276" y="182">PV</text>`},
+{n:'Abastecimento de água',w:'Rede de distribuição, registros, hidrantes e reservatório.',
+ f:['Rede assentada antes do reaterro','Registros e hidrantes instalados','Reservatório ou elevatória, se o empreendimento tiver','Ligações de água nos lotes'],
+ a:'Para registros e hidrantes, fotografe <b>de perto e de frente</b>, com a rua ao fundo para dar contexto.',
+ s:`${ground(80)}<path class="ln" style="--d:.3s;--t:1.4s" d="M20 140 H340" stroke="${A}" stroke-width="10"/>
+    <g class="pop" style="--d:1.1s"><rect x="110" y="96" width="10" height="44" fill="${D}"/><circle cx="115" cy="92" r="12" fill="${D}"/><rect x="99" y="88" width="32" height="8" rx="4" fill="${O}"/></g>
+    <g class="pop" style="--d:1.4s"><rect x="250" y="60" width="26" height="80" rx="8" fill="${O}"/><rect x="244" y="54" width="38" height="10" rx="5" fill="${D}"/><rect x="238" y="86" width="50" height="10" rx="5" fill="${O}"/></g>
+    <path class="ln" style="--d:1.6s" d="M263 140 V80" stroke="${A}" stroke-width="0"/>
+    <g fill="${A}"><path class="drop" style="--d:1.6s" d="M190 40 c-6 9 -6 13 0 15 c6 -2 6 -6 0 -15z"/><path class="drop" style="--d:2s" d="M210 34 c-6 9 -6 13 0 15 c6 -2 6 -6 0 -15z"/><path class="drop" style="--d:2.4s" d="M170 36 c-6 9 -6 13 0 15 c6 -2 6 -6 0 -15z"/></g>
+    <text class="fade lbl" style="--d:1.6s" x="80" y="170">registro</text><text class="fade lbl o" style="--d:1.8s" x="236" y="170">hidrante</text><text class="fade lbl" style="--d:1.2s" x="24" y="128">rede de água</text>`},
+{n:'Pavimentação',w:'Meio-fio, camadas de base e capa asfáltica.',
+ f:['Meio-fio e sarjeta assentados e alinhados','Base compactada antes do asfalto','Aplicação da capa asfáltica','Rua pronta, vista de ponta a ponta'],
+ a:'Fique <b>no eixo da rua</b> com o celular na altura dos olhos: as linhas do meio-fio levam o olhar até o fundo da foto.',
+ s:`<rect class="up" style="--d:.2s" x="60" y="146" width="240" height="30" fill="${S}"/>
+    <rect class="up" style="--d:.5s" x="60" y="122" width="240" height="24" fill="${S2}"/>
+    <rect class="up" style="--d:.8s" x="60" y="102" width="240" height="20" fill="${G}"/>
+    <rect class="up" style="--d:1.1s" x="60" y="88" width="240" height="14" fill="${D}"/>
+    <path class="ln" style="--d:1.5s" d="M76 95 H284" stroke="${Y}" stroke-width="2.5" stroke-dasharray="1 1"/>
+    <rect class="pop" style="--d:1.3s" x="40" y="74" width="20" height="40" rx="3" fill="${GR}"/><rect class="pop" style="--d:1.35s" x="300" y="74" width="20" height="40" rx="3" fill="${GR}"/>
+    <g class="fade" style="--d:1.7s"><text class="lbl" x="232" y="62">capa asfáltica</text><text class="lbl w" x="250" y="116">base</text><text class="lbl" x="236" y="139">sub-base</text><text class="lbl" x="242" y="166">subleito</text><text class="lbl o" x="8" y="62">meio-fio</text></g>`},
+{n:'Rede elétrica',w:'Postes, cabeamento, transformadores e iluminação pública.',
+ f:['Postes implantados e alinhados ao longo da rua','Cabos e transformadores instalados','Iluminação pública funcionando','Padrão de entrada, se fizer parte do escopo'],
+ a:'Aqui vale uma exceção à luz do dia: uma foto <b>no fim da tarde</b>, com a iluminação acesa, mostra o bairro "vivo".',
+ s:`${ground(176)}
+    ${[60,180,300].map((x,i)=>`<path class="ln" style="--d:${.2+i*.2}s" d="M${x} 176 V40" stroke="${D}" stroke-width="6"/><path class="ln" style="--d:${.5+i*.2}s" d="M${x-22} 52 H${x+22}" stroke="${D}" stroke-width="4"/>
+      <path class="ln" style="--d:${.8+i*.2}s" d="M${x} 80 q16 -2 22 10" stroke="${D}" stroke-width="3"/><circle class="glow" style="--d:${1.6+i*.3}s" cx="${x+22}" cy="96" r="14" fill="${Y}" opacity=".3"/><circle class="pop" style="--d:${1.4+i*.2}s" cx="${x+22}" cy="94" r="5" fill="${Y}"/>`).join('')}
+    <path class="ln" style="--d:1.2s;--t:1.2s" d="M38 52 Q120 74 202 52 Q280 74 322 52" stroke="${O}" stroke-width="2.5"/>
+    <path class="ln" style="--d:1.3s;--t:1.2s" d="M82 52 Q120 70 158 52 M202 52 Q240 70 278 52" stroke="${O}" stroke-width="2"/>
+    <rect class="pop" style="--d:1.6s" x="190" y="104" width="22" height="30" rx="4" fill="${G}"/>
+    <text class="fade lbl" style="--d:1.9s" x="218" y="124">transformador</text><text class="fade lbl o" style="--d:1.9s" x="96" y="40">cabeamento</text>`},
+{n:'Drenagem superficial',w:'Sarjetas, sarjetões, bocas de lobo e canaletas que levam a chuva até a galeria.',
+ f:['Sarjetas e sarjetões concluídos','Bocas de lobo com grelha instalada','Canaletas, escadas hidráulicas e dissipadores','Se possível, a água escoando depois de uma chuva'],
+ a:'Abaixe um pouco e fotografe <b>rente à sarjeta</b>, mostrando o caminho da água até a boca de lobo.',
+ s:`<g fill="${Y}" opacity=".9">${[40,80,120,160,200,240,280].map((x,i)=>`<path class="drop" style="--d:${i*.18}s" d="M${x} 20 l-4 10" stroke="${A}" stroke-width="2.5"/>`).join('')}</g>
+    <path class="ln" style="--d:.2s;--t:1.2s" d="M10 110 L230 128 L236 150 L350 150" stroke="${D}" stroke-width="3"/>
+    <path class="pop" style="--d:.6s" d="M10 110 L230 128 L230 200 L10 200Z" fill="${D}" opacity=".88"/>
+    <rect class="pop" style="--d:.8s" x="230" y="128" width="18" height="40" fill="${GR}"/>
+    <path class="flow" style="--d:1.2s" d="M30 116 L214 132" stroke="${A}" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round" fill="none"/>
+    <g class="pop" style="--d:1.4s"><rect x="250" y="150" width="70" height="36" rx="4" fill="${G}"/><path d="M260 156 V180 M272 156 V180 M284 156 V180 M296 156 V180 M308 156 V180" stroke="#fff" stroke-width="3"/></g>
+    <text class="fade lbl" style="--d:1.6s" x="60" y="100">a chuva escorre pela pista</text><text class="fade lbl o" style="--d:1.8s" x="200" y="120">sarjeta</text><text class="fade lbl" style="--d:2s" x="252" y="144">boca de lobo</text>`},
+{n:'Obras complementares',w:'Calçadas, rampas de acessibilidade, muros, contenções e cercamento.',
+ f:['Calçadas executadas com piso tátil','Rampas de acessibilidade nas esquinas','Muros de divisa e contenções','Portaria e cercamento, se estiverem no escopo'],
+ a:'Mostre a calçada <b>na diagonal</b>, pegando calçada, meio-fio e rua na mesma foto.',
+ s:`<g>${[0,1,2,3].map(r=>[0,1,2,3,4,5,6].map(c=>`<rect class="pop" style="--d:${.1+(r*7+c)*.02}s" x="${30+c*44+(r%2)*22}" y="${30+r*16}" width="40" height="13" rx="2" fill="${r%2?S2:G}"/>`).join('')).join('')}</g>
+    <text class="fade lbl" style="--d:.8s" x="30" y="22">muro de divisa</text>
+    <rect class="up" style="--d:.9s" x="20" y="104" width="320" height="34" fill="${GR}"/>
+    ${[0,1,2,3,4,5,6,7].map(i=>`<circle class="pop" style="--d:${1.2+i*.05}s" cx="${40+i*14}" cy="121" r="3.5" fill="${Y}"/>`).join('')}
+    <path class="up" style="--d:1.4s" d="M220 104 L300 104 L340 138 L220 138Z" fill="${O}"/>
+    <rect class="up" style="--d:1.1s" x="20" y="138" width="320" height="8" fill="${D}"/><rect class="up" style="--d:1.2s" x="20" y="146" width="320" height="40" fill="#2c2a27"/>
+    <text class="fade lbl w" style="--d:1.6s" x="40" y="168">piso tátil</text><text class="fade lbl w" style="--d:1.8s" x="246" y="128">rampa acessível</text>`},
+{n:'Sinalização',w:'Placas de nome de rua, regulamentação e pintura de solo.',
+ f:['Placas com nome das ruas instaladas','Placas de PARE e regulamentação','Faixas de pedestre pintadas','Pintura de eixo e bordas da pista'],
+ a:'Enquadre <b>a placa com a rua ao fundo</b>: o cliente reconhece o endereço dele.',
+ s:`<rect x="10" y="130" width="340" height="60" fill="#2c2a27" class="up" style="--d:.1s"/>
+    ${[0,1,2,3,4,5].map(i=>`<rect class="pop" style="--d:${.6+i*.12}s" x="${110+i*24}" y="138" width="14" height="44" rx="2" fill="#fff"/>`).join('')}
+    <path class="ln" style="--d:.3s" d="M60 130 V40" stroke="${D}" stroke-width="5"/>
+    <path class="ln" style="--d:.6s;--t:1s" d="M48 18 H72 L86 32 V52 L72 66 H48 L34 52 V32Z" stroke="${O}" stroke-width="5"/>
+    <text class="fade" style="--d:1.3s" x="60" y="47" text-anchor="middle" font-family="Inter" font-weight="900" font-size="13" fill="${O}">PARE</text>
+    <path class="ln" style="--d:.8s" d="M300 130 V50" stroke="${D}" stroke-width="5"/>
+    <rect class="pop" style="--d:1.3s" x="244" y="30" width="112" height="30" rx="5" fill="${G}"/>
+    <text class="fade" style="--d:1.5s" x="300" y="50" text-anchor="middle" font-family="Inter" font-weight="800" font-size="12" fill="#fff">RUA DAS FLORES</text>
+    <text class="fade lbl" style="--d:1.6s" x="130" y="124">faixa de pedestre</text>`},
+{n:'Arborização urbana',w:'Plantio de mudas nas calçadas e áreas verdes.',
+ f:['Mudas plantadas com tutor e protetor','Alinhamento das árvores ao longo da calçada','Áreas verdes com plantio concluído'],
+ a:'Fotografe <b>a fileira de mudas</b> em perspectiva, não só uma muda isolada: mostra a escala do plantio.',
+ s:`<rect class="up" x="10" y="150" width="340" height="40" fill="${GR}"/>
+    ${[70,180,290].map((x,i)=>`<rect class="pop" style="--d:${.3+i*.15}s" x="${x-22}" y="146" width="44" height="10" rx="3" fill="${S}"/>
+      <path class="ln" style="--d:${.5+i*.15}s" d="M${x+16} 150 V70" stroke="${O}" stroke-width="3"/>
+      <g class="sway"><path class="ln" style="--d:${.8+i*.15}s;--t:1s" d="M${x} 150 V80" stroke="${G}" stroke-width="5"/>
+      <path class="pop" style="--d:${1.4+i*.15}s" d="M${x} 104 C${x-30} 104 ${x-34} 80 ${x-28} 70 C${x-12} 70 ${x} 82 ${x} 104Z" fill="${G}"/>
+      <path class="pop" style="--d:${1.5+i*.15}s" d="M${x} 92 C${x+26} 92 ${x+30} 70 ${x+24} 58 C${x+10} 58 ${x} 70 ${x} 92Z" fill="${L}"/>
+      <path class="pop" style="--d:${1.6+i*.15}s" d="M${x} 82 C${x-14} 70 ${x-6} 52 ${x} 46 C${x+6} 52 ${x+14} 70 ${x} 82Z" fill="${S2}"/></g>`).join('')}
+    <text class="fade lbl o" style="--d:2s" x="210" y="80">tutor</text>`},
+{n:'Praças',w:'Equipamentos de lazer, mobiliário, paisagismo e iluminação.',
+ f:['Playground, academia ao ar livre e quadras instalados','Bancos, lixeiras e mobiliário','Paisagismo e gramado','Visão geral da praça pronta'],
+ a:'Comece por uma <b>visão geral</b> da praça e depois faça fotos de cada equipamento. Lembre: sem crianças ou pessoas usando.',
+ s:`<rect class="up" x="10" y="160" width="340" height="30" fill="${S2}"/>
+    <path class="ln" style="--d:.3s;--t:1s" d="M40 160 V80 H70 L150 160" stroke="${O}" stroke-width="5"/>
+    <path class="ln" style="--d:.7s" d="M40 100 H70 M40 120 H70 M40 140 H70" stroke="${O}" stroke-width="3"/>
+    <path class="ln" style="--d:.9s" d="M180 140 H260 M184 140 V160 M256 140 V160 M180 128 H260" stroke="${D}" stroke-width="5"/>
+    <path class="ln" style="--d:1.2s" d="M310 160 V60" stroke="${D}" stroke-width="4"/><path class="ln" style="--d:1.4s" d="M310 66 q16 0 18 12" stroke="${D}" stroke-width="3"/>
+    <circle class="glow" style="--d:1.8s" cx="328" cy="84" r="12" fill="${Y}" opacity=".35"/><circle class="pop" style="--d:1.6s" cx="328" cy="82" r="5" fill="${Y}"/>
+    <g class="sway"><circle class="pop" style="--d:1.5s" cx="220" cy="62" r="34" fill="${G}"/><circle class="pop" style="--d:1.6s" cx="198" cy="76" r="20" fill="${L}"/></g>
+    <rect class="pop" style="--d:1.4s" x="216" y="92" width="8" height="36" fill="${D}"/>
+    <text class="fade lbl w" style="--d:1.9s" x="44" y="182">playground</text><text class="fade lbl" style="--d:1.9s" x="196" y="186">banco</text>`},
+{n:'Áreas edificáveis',w:'Os lotes prontos, limpos e demarcados, da forma como o cliente vai recebê-los.',
+ f:['Lotes limpos e sem entulho','Marcos e piquetes de demarcação visíveis','Identificação de quadra e lote, quando houver','Lote visto da rua, como o cliente vai chegar nele'],
+ a:'Fique <b>na frente do lote, na calçada</b>, e enquadre o lote inteiro com os piquetes das divisas.',
+ s:`<path class="pop" style="--d:.1s" d="M40 170 L110 70 H250 L320 170Z" fill="${L}" opacity=".55"/>
+    <path class="ln" style="--d:.3s;--t:1s" d="M40 170 L110 70 H250 L320 170Z" stroke="${G}" stroke-width="3"/>
+    <path class="ln" style="--d:.9s" d="M133 70 L110 170 M180 70 V170 M227 70 L250 170" stroke="${G}" stroke-width="2" stroke-dasharray="1 1"/>
+    ${[[40,170],[110,170],[180,170],[250,170],[320,170],[110,70],[133,70],[180,70],[227,70],[250,70]].map(([x,y],i)=>`<g class="pop" style="--d:${1.2+i*.08}s"><rect x="${x-2.5}" y="${y-20}" width="5" height="20" fill="${D}"/><rect x="${x-4}" y="${y-24}" width="8" height="7" rx="1.5" fill="${O}"/></g>`).join('')}
+    <g class="pop" style="--d:2.1s"><rect x="140" y="110" width="80" height="26" rx="13" fill="${D}"/><text x="180" y="127" text-anchor="middle" font-family="Inter" font-weight="800" font-size="12" fill="#fff">Q3 · L12</text></g>
+    <circle class="pop" style="--d:2.3s" cx="300" cy="50" r="18" fill="${G}"/><path class="ln" style="--d:2.5s;--t:.5s" d="M291 50 l6 6 l12-13" stroke="#fff" stroke-width="4"/>`}
+];
+
+const stEl=document.getElementById('stages'),chipsEl=document.getElementById('chips');
+stages.forEach((s,i)=>{
+  const id='etapa-'+(i+1);
+  chipsEl.insertAdjacentHTML('beforeend',`<button data-go="${id}"><b>${String(i+1).padStart(2,'0')}</b>${s.n}</button>`);
+  stEl.insertAdjacentHTML('beforeend',`<article class="stage" id="${id}">
+    <div class="scene"><svg viewBox="0 0 360 200">${s.s}</svg><button class="replay">↻ ver novamente</button></div>
+    <div>
+      <div class="num">${String(i+1).padStart(2,'0')}</div><h3>${s.n}</h3><p class="what">${s.w}</p>
+      <div class="blk"><h4>O que fotografar</h4><ul>${s.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      <div class="angle">${angleIco}<div><b>Melhor ângulo:</b> ${s.a}</div></div>
+      ${s.x?`<div class="warn"><b>Segurança:</b> ${s.x}</div>`:''}
+    </div></article>`);
+});
+
+/* ---------- DICAS ---------- */
+const P=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-58" r="10" fill="${D}"/><path d="M-13 -44 h26 v30 h-26z" fill="${D}"/><path d="M-10 -14 v30 M10 -14 v30" stroke="${D}" stroke-width="7" stroke-linecap="round"/></g>`;
+const tips=[
+{t:'Luz natural, sol às costas',p:'Os melhores horários são <b>das 8h às 10h e das 15h às 17h</b>. Evite o meio-dia (sombras duras) e nunca fotografe contra o sol.',
+ s:`<path class="ln" d="M20 150 H280" stroke="${D}" stroke-width="3"/>
+   <path class="ln" style="--d:.2s;--t:1.4s" d="M40 150 A110 110 0 0 1 260 150" stroke="${Y}" stroke-width="2" stroke-dasharray="1 1"/>
+   <g style="transform-origin:150px 150px" class="sunrot"><circle cx="70" cy="80" r="16" fill="${Y}"/></g>
+   ${P(110,150,.9)}<rect class="pop" style="--d:.8s" x="122" y="96" width="8" height="14" rx="2" fill="${O}"/>
+   <path class="ln" style="--d:1s" d="M134 103 L200 103" stroke="${O}" stroke-width="3" stroke-dasharray="1 1"/>
+   <path class="pop" style="--d:1.3s" d="M200 125 l14-12 14 12 v20 h-28z" fill="${G}"/>
+   <text class="fade lbl" style="--d:1.4s" x="160" y="40">sol atrás de você</text>`},
+{t:'Sempre na horizontal',p:'Celular <b>deitado</b>. A foto horizontal mostra muito mais da rua, das quadras e do entorno, e encaixa melhor no app e nos e-mails.',
+ s:`<g class="phoneRot" style="transform-origin:150px 85px;transform-box:view-box"><rect x="122" y="35" width="56" height="100" rx="10" fill="${D}"/><rect x="128" y="45" width="44" height="80" rx="4" fill="${L}"/><circle cx="150" cy="130" r="2.5" fill="${L}"/></g>
+   <path class="ln" style="--d:.4s" d="M60 60 A70 70 0 0 1 100 30" stroke="${O}" stroke-width="3"/><path class="pop" style="--d:.9s" d="M96 22 l10 8 l-12 6z" fill="${O}"/>
+   <circle class="pop" style="--d:1.8s" cx="240" cy="40" r="16" fill="${G}"/><path class="ln" style="--d:2s;--t:.4s" d="M233 40 l5 5 l10-11" stroke="#fff" stroke-width="3.5"/>`},
+{t:'Horizonte reto, grade ligada',p:'Ligue a <b>grade da câmera</b> (iPhone: Ajustes › Câmera › Grade. Android: configurações da câmera › Linhas de grade) e alinhe o horizonte com a linha.',
+ s:`<rect x="50" y="20" width="200" height="130" rx="10" fill="${L}" opacity=".35"/>
+   <g class="level" style="transform-origin:150px 85px;transform-box:view-box"><path d="M50 95 H250 V150 H50Z" fill="${G}"/><path d="M50 95 H250" stroke="${D}" stroke-width="3"/><path class="pop" style="--d:0s" d="M180 95 l12-10 12 10 v14 h-24z" fill="${O}"/></g>
+   <path class="ln" style="--d:1.4s" d="M117 20 V150 M183 20 V150 M50 63 H250 M50 107 H250" stroke="#fff" stroke-width="2"/>
+   <rect x="50" y="20" width="200" height="130" rx="10" fill="none" stroke="${D}" stroke-width="4"/>`},
+{t:'Câmera traseira em 1x',p:'Use a <b>lente traseira</b>, nunca a frontal. Prefira o 1x: o zoom digital reduz a qualidade. Precisa de detalhe? <b>Chegue mais perto</b>, com segurança.',
+ s:`<rect x="40" y="30" width="140" height="100" rx="10" fill="${D}"/>
+   <g class="pix">${Array.from({length:20}).map((_,i)=>`<rect x="${50+(i%5)*24}" y="${40+Math.floor(i/5)*20}" width="24" height="20" fill="${[G,S2,L,G,S][i%5]}"/>`).join('')}</g>
+   <g class="sharp"><rect x="50" y="40" width="120" height="80" rx="4" fill="${L}" opacity=".5"/><path d="M50 120 L100 70 L130 100 L150 84 L170 104 V120Z" fill="${G}"/><circle cx="150" cy="58" r="9" fill="${Y}"/></g>
+   <rect x="200" y="74" width="80" height="6" rx="3" fill="#ddd8d0"/><circle class="knob" cx="270" cy="77" r="11" fill="${O}"/>
+   <text class="lbl" x="196" y="104">1x</text><text class="lbl" x="266" y="104">3x</text>`},
+{t:'Mesmo ponto, todo mês',p:'Escolha um <b>ponto fixo</b> (um poste, a portaria, uma esquina) e repita a foto dali todo mês. Lado a lado, as fotos contam a evolução por si sós.',
+ s:`${['set','out','nov'].map((m,i)=>`<g class="pop" style="--d:${.2+i*.5}s"><rect x="${18+i*92}" y="30" width="84" height="64" rx="7" fill="#fff" stroke="${D}" stroke-width="2.5"/>
+     ${i==0?`<path d="M${22} 80 Q${44} 60 ${60} 72 T${98} 66 V90 H22Z" fill="${S}"/>`:''}
+     ${i==1?`<rect x="${114}" y="70" width="76" height="20" fill="${S}"/><rect x="${118}" y="76" width="68" height="8" rx="4" fill="${G}"/>`:''}
+     ${i==2?`<rect x="${206}" y="66" width="76" height="24" fill="#2c2a27"/><path d="M${210} 78 H${278}" stroke="${Y}" stroke-width="2" stroke-dasharray="6 5"/><rect x="${206}" y="62" width="76" height="4" fill="${GR}"/>`:''}
+     <text class="lbl" x="${60+i*92}" y="112" text-anchor="middle">${m}</text></g>`).join('')}
+   <path class="ln" style="--d:1.6s" d="M30 135 H270" stroke="${O}" stroke-width="3"/><path class="pop" style="--d:2s" d="M270 128 l12 7 l-12 7z" fill="${O}"/>
+   <g class="pop" style="--d:.1s"><path d="M150 140 c-8 0 -12 6 -12 11 c0 8 12 17 12 17 c0 0 12 -9 12 -17 c0 -5 -4 -11 -12 -11z" fill="${G}"/><circle cx="150" cy="151" r="4" fill="#fff"/></g>`},
+{t:'Lente limpa, foto nítida',p:'Na obra, a lente acumula poeira. <b>Limpe na camiseta antes de fotografar</b>, toque na tela onde quer o foco e segure firme com as duas mãos.',
+ s:`<defs><filter id="bl"><feGaussianBlur stdDeviation="5"/></filter></defs>
+   <g class="blurry" filter="url(#bl)"><circle cx="150" cy="80" r="50" fill="${G}"/><path d="M120 90 l30-30 30 30 v26 h-60z" fill="${O}"/></g>
+   <g class="clear"><circle cx="150" cy="80" r="50" fill="${G}"/><path d="M120 90 l30-30 30 30 v26 h-60z" fill="${O}"/></g>
+   <g class="wipe"><rect x="70" y="30" width="34" height="100" rx="10" fill="${Y}" opacity=".9"/></g>
+   <rect class="focus" x="126" y="62" width="48" height="48" rx="6" fill="none" stroke="${Y}" stroke-width="3"/>`},
+{t:'Área limpa',p:'Antes de clicar, <b>retire do enquadramento</b> entulho, sacos, ferramentas, bombonas e material solto. A foto deve mostrar a obra organizada.',
+ s:`<path d="M20 140 H280" stroke="${D}" stroke-width="3" class="ln"/>
+   <path class="pop" style="--d:.2s" d="M180 140 l25-20 25 20z" fill="${G}"/>
+   <g class="trash"><rect x="70" y="118" width="22" height="22" rx="3" fill="#8a857d"/><path d="M100 140 l10-18 10 18z" fill="#a39e95"/><rect x="128" y="126" width="30" height="14" rx="3" fill="#8a857d"/></g>
+   <g class="broom"><path d="M60 40 L100 120" stroke="${O}" stroke-width="5" stroke-linecap="round"/><path d="M88 112 L114 112 L118 136 L90 140Z" fill="${Y}"/></g>
+   <circle class="pop" style="--d:2.4s" cx="250" cy="50" r="16" fill="${G}"/><path class="ln" style="--d:2.6s;--t:.4s" d="M243 50 l5 5 l10-11" stroke="#fff" stroke-width="3.5"/>`},
+{t:'Nenhuma pessoa na foto',p:'Por direito de imagem, <b>ninguém pode aparecer</b>: nem equipe, nem operador, nem visitante. Aguarde a pessoa sair do enquadramento ou mude o ângulo.',
+ s:`<rect x="60" y="25" width="180" height="120" rx="10" fill="${L}" opacity=".35" stroke="${D}" stroke-width="3"/>
+   <g class="person">${P(150,132,1)}</g>
+   <path class="ln" style="--d:1.2s;--t:.5s" d="M100 40 L200 130" stroke="${O}" stroke-width="7"/><path class="ln" style="--d:1.5s;--t:.5s" d="M200 40 L100 130" stroke="${O}" stroke-width="7"/>
+   <path class="pop" style="--d:2.4s" d="M180 115 l18-15 18 15 v24 h-36z" fill="${G}"/>`},
+{t:'Segurança em primeiro lugar',p:'Fotografe sempre <b>com EPI</b>. Não entre em valas, não suba em máquinas ou estruturas e mantenha distância de equipamentos em operação. Nenhuma foto vale um acidente.',hl:1,
+ s:`<path class="ln" d="M20 140 H110 M190 140 H280" stroke="#fff" stroke-width="3"/>
+   <path class="ln" style="--d:.3s" d="M110 140 V160 H190 V140" stroke="#fff" stroke-width="3"/>
+   ${[0,1,2,3,4].map(i=>`<rect class="pop" style="--d:${.6+i*.08}s" x="${104+i*20}" y="118" width="14" height="10" fill="${i%2?'#fff':O}"/>`).join('')}
+   <path class="ln" style="--d:.5s" d="M104 128 V140 M196 128 V140" stroke="#fff" stroke-width="3"/>
+   <g class="pop" style="--d:1.2s"><path d="M110 70 a40 36 0 0 1 80 0 z" fill="${Y}"/><rect x="100" y="68" width="100" height="10" rx="5" fill="${Y}"/><rect x="146" y="34" width="8" height="34" rx="3" fill="#e5a30f"/></g>
+   <text class="fade lbl w" style="--d:1.6s" x="150" y="108" text-anchor="middle">distância segura da vala</text>`}
+];
+const tg=document.getElementById('tgrid');
+tips.forEach((t,i)=>tg.insertAdjacentHTML('beforeend',`<div class="tip ${t.hl?'hl':''}"><div class="scene"><svg viewBox="0 0 300 170">${t.s}</svg><button class="replay">↻</button></div>
+  <div class="body"><div class="tn">DICA ${i+1}</div><h3>${t.t}</h3><p>${t.p}</p></div></div>`));
+
+/* animações específicas das dicas (loops) */
+const st=document.createElement('style');st.textContent=`
+.in .sunrot{animation:sun 6s ease-in-out infinite}
+@keyframes sun{0%{transform:rotate(0)}50%{transform:rotate(-30deg)}100%{transform:rotate(0)}}
+.in .phoneRot{animation:rot 3.4s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes rot{0%,25%{transform:rotate(0)}45%,90%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+.level{transform:rotate(-9deg)}
+.in .level{animation:lev 4s ease-in-out infinite}
+@keyframes lev{0%,15%{transform:rotate(-9deg)}45%,90%{transform:rotate(0)}100%{transform:rotate(-9deg)}}
+.sharp{opacity:0}.in .sharp{animation:shp 4s ease infinite}.in .pix{animation:pix 4s ease infinite}
+@keyframes shp{0%,35%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+@keyframes pix{0%,35%{opacity:1}50%,90%{opacity:0}100%{opacity:1}}
+.in .knob{animation:knob 4s ease infinite}
+@keyframes knob{0%,20%{transform:translateX(0)}45%,90%{transform:translateX(-62px)}100%{transform:translateX(0)}}
+.clear{opacity:0}.in .clear{animation:clr 4s ease infinite}
+@keyframes clr{0%,40%{opacity:0}55%,90%{opacity:1}100%{opacity:0}}
+.wipe{opacity:0}.in .wipe{animation:wipe 4s ease infinite}
+@keyframes wipe{0%{opacity:0;transform:translateX(0)}10%{opacity:1}45%{opacity:1;transform:translateX(130px)}55%,100%{opacity:0;transform:translateX(130px)}}
+.focus{opacity:0}.in .focus{animation:foc 4s ease infinite;transform-box:fill-box;transform-origin:center}
+@keyframes foc{0%,58%{opacity:0;transform:scale(1.5)}68%,90%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.in .broom{animation:broom 2.2s ease-in-out .3s forwards}
+@keyframes broom{0%{transform:translateX(0)}100%{transform:translateX(70px)}}
+.in .trash{animation:trash 1.2s ease-in .9s forwards}
+@keyframes trash{to{transform:translate(160px,-10px);opacity:0}}
+.in .person{animation:pers 1s ease 1.8s forwards}
+@keyframes pers{to{opacity:0}}
+`;document.head.appendChild(st);
+
+/* ---------- motor: pathLength, reveal, replay ---------- */
+document.querySelectorAll('.ln').forEach(e=>e.setAttribute('pathLength','1'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});
+document.querySelectorAll('.hero,.intro,.shead,.stage,.tip,.namer,.envio,.fim,#sendScene').forEach(e=>io.observe(e));
+document.addEventListener('click',e=>{
+  const r=e.target.closest('.replay');
+  if(r){const host=r.closest('.stage,.tip');host.classList.remove('in');void host.offsetWidth;requestAnimationFrame(()=>host.classList.add('in'));return}
+  const g=e.target.closest('[data-go]');
+  if(g){document.getElementById(g.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})}
+});
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+/* ---------- nome do arquivo ---------- */
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const fEt=document.getElementById('fEt'),fLo=document.getElementById('fLo'),fMe=document.getElementById('fMe'),fOut=document.getElementById('fOut');
+stages.forEach((s,i)=>fEt.insertAdjacentHTML('beforeend',`<option value="${i}">${String(i+1).padStart(2,'0')} ${s.n}</option>`));
+fEt.value=4;
+const ms=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const now=new Date();
+for(let k=-2;k<=3;k++){const d=new Date(now.getFullYear(),now.getMonth()+k,1);const v=ms[d.getMonth()]+String(d.getFullYear()).slice(2);fMe.insertAdjacentHTML('beforeend',`<option ${k==0?'selected':''}>${v}</option>`)}
+function nome(){const i=+fEt.value;fOut.textContent=`${String(i+1).padStart(2,'0')}_${slug(stages[i].n).replace(/-/g,'')}_${slug(fLo.value)||'Local'}_${fMe.value}.jpg`}
+[fEt,fLo,fMe].forEach(e=>e.addEventListener('input',nome));nome();
+document.getElementById('fCp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(fOut.textContent);e.target.textContent='Copiado'}catch(_){e.target.textContent='Selecione e copie'}setTimeout(()=>e.target.textContent='Copiar',1800)});
+
+/* ---------- checklist ---------- */
+const items=['Foto na horizontal','Nenhuma pessoa aparecendo','Imagem nítida, lente limpa','Horizonte reto','Área limpa, sem entulho no quadro','Nome com nº da etapa, local e mês','Formato JPEG/JPG ou PNG, até 5 MB','Salva na pasta do mês certo'];
+const cl=document.getElementById('clist'),cb=document.getElementById('cbar'),cm=document.getElementById('cmsg');
+items.forEach(t=>cl.insertAdjacentHTML('beforeend',`<div class="ci"><div class="bx"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>${t}</span></div>`));
+cl.addEventListener('click',e=>{const c=e.target.closest('.ci');if(!c)return;c.classList.toggle('on');const n=cl.querySelectorAll('.on').length;cb.style.width=n/items.length*100+'%';cm.textContent=n==items.length?'Tudo conferido. Pode enviar.':`${n} de ${items.length} conferidos`;cm.classList.toggle('ok',n==items.length)});
+</script>
+<script src="../../../js/icones.js"></script><!-- ícones próprios da Produção Conectada -->
+</body>
+</html>

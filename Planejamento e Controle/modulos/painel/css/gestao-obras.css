@@ -1,0 +1,44 @@
+/* =====================================================================
+   GESTÃO DE OBRAS — aba com a página do Power BI (js/gestao-obras.js)
+   ===================================================================== */
+.pagina[hidden]{display:none!important}
+.go{display:block;overflow:auto}
+.go-cab{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.go-cab h2{margin:0 6px 4px 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--verde);display:flex;gap:8px;align-items:center;white-space:nowrap}
+.go-cab h2::before{content:"";width:20px;height:3px;background:var(--lar);border-radius:3px}
+.go-cab .muted{font-size:11px;padding-bottom:6px}
+.go-c{background:#fff;border-radius:8px;box-shadow:var(--sombra);padding:12px 14px;margin-bottom:12px;min-width:0}
+.go-c h3{margin:0 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--verde);display:flex;align-items:center;gap:8px}
+.go-c h3::before{content:"";width:14px;height:2px;background:var(--lar)}
+.go-kpis{display:grid;grid-template-columns:1.25fr 1.1fr 1fr .8fr;gap:12px}
+.go-kpi{margin-bottom:12px}
+.go-kpi b{display:block;font-size:24px;color:var(--verde);line-height:1.15}
+.go-kpi b.pos{color:var(--ok)}.go-kpi b.neg{color:var(--ruim)}
+.go-kpi span{display:block;color:var(--muted);font-size:11.5px;margin-bottom:4px}
+/* AMP no formato do Power BI */
+.go-amp{padding:0;overflow:hidden}
+.go-ticker{background:#2E3A44;color:#fff;overflow:hidden;white-space:nowrap;padding:7px 0;font-weight:700;font-size:13px}
+.go-ticker__trilho{display:inline-block;padding-left:14px;animation:go-rola 60s linear infinite}
+.go-ticker:hover .go-ticker__trilho{animation-play-state:paused}
+.go-ticker span{margin-right:32px}.go-ticker em{font-style:normal}
+.go-up{color:#0EB952}.go-dn{color:#F23535}
+@keyframes go-rola{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.go-amp__cab{display:flex;align-items:center;gap:24px;padding:12px 16px 0}
+.go-amp__cab b{display:block;font-size:15px;color:#2E3A44}.go-amp__cab span{font-size:11px;color:var(--muted)}
+.go-amp svg{display:block;padding:0 16px}
+.go-leg{display:flex;gap:14px;font-size:11.5px;color:#555}.go-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+/* portfólio */
+.go-port__cab{display:flex;align-items:center;gap:12px;margin-bottom:8px}.go-port__cab h3{margin:0}
+.go-seg{margin-left:auto;display:inline-flex;border:1px solid var(--linha);border-radius:100px;overflow:hidden}
+.go-seg button{border:0;background:#fff;padding:5px 12px;font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.go-seg button.on{background:var(--verde);color:#fff}
+.go-tab{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+.go-tab th{background:var(--verde);color:#fff;font-weight:600;font-size:11.5px;padding:7px 10px;text-align:right;white-space:nowrap}
+.go-tab th:first-child{text-align:left;border-radius:8px 0 0 0}.go-tab th:last-child{border-radius:0 8px 0 0}
+.go-tab td{padding:6px 10px;border-bottom:1px solid #EFEFEF;text-align:right;white-space:nowrap}
+.go-tab td:first-child{text-align:left;font-weight:700;color:var(--verde)}
+.go-tab tfoot td{background:var(--bege);font-weight:700;color:var(--verde);border:0}
+.go-tab .pos{color:var(--ok);font-weight:700}.go-tab .neg{color:var(--ruim);font-weight:700}
+.go-far{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.go-nota{font-size:11px;color:var(--muted);margin-top:8px}
+@media (max-width:1100px){.go-kpis{grid-template-columns:1fr 1fr}}
