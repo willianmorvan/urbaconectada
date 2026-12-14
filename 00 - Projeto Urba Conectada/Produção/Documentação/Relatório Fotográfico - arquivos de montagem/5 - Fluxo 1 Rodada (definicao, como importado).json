@@ -1,0 +1,1143 @@
+{
+  "name": "3b8e5a90-6c41-4d2f-8f7e-1a9d0c3e5b11",
+  "id": "/providers/Microsoft.Flow/flows/3b8e5a90-6c41-4d2f-8f7e-1a9d0c3e5b11",
+  "type": "Microsoft.Flow/flows",
+  "properties": {
+    "apiId": "/providers/Microsoft.PowerApps/apis/shared_logicflows",
+    "displayName": "Fotos para o App do Cliente - Rodada (todo dia)",
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Todo_dia_0h05": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "E. South America Standard Time",
+            "schedule": {
+              "hours": [
+                "0"
+              ],
+              "minutes": [
+                5
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "H_Ler": {
+          "runAfter": {},
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "https://mrvengenhariasa.sharepoint.com/sites/PlanejamentoeControle-Urba",
+              "path": "/Documentos Compartilhados/General/Planejamento e controle/00 - Projeto Urba Conectada/Banco de dados/Produção/Relatório Fotográfico/relfoto_parametro.json",
+              "inferContentType": false
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "H_PAR": {
+          "runAfter": {
+            "H_Ler": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@json(if(contains(string(body('H_Ler')), '$content'), base64ToString(body('H_Ler')?['$content']), string(body('H_Ler'))))"
+        },
+        "H_Sel": {
+          "runAfter": {
+            "H_PAR": [
+              "Succeeded"
+            ]
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('H_PAR')",
+            "select": "@concat('\"', item()?['chave'], '\":', string(createArray(item()?['valor'])))"
+          }
+        },
+        "H_P": {
+          "runAfter": {
+            "H_Sel": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@json(concat('{', join(body('H_Sel'), ','), '}'))"
+        },
+        "Horario": {
+          "runAfter": {
+            "H_P": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(equals(length(trim(string(outputs('H_P')?['horario_envio']?[0]))), 5), trim(string(outputs('H_P')?['horario_envio']?[0])), '08:01')"
+        },
+        "Esperar_horario": {
+          "runAfter": {
+            "Horario": [
+              "Succeeded"
+            ]
+          },
+          "type": "Wait",
+          "inputs": {
+            "until": {
+              "timestamp": "@{convertToUtc(concat(convertTimeZone(utcNow(), 'UTC', 'E. South America Standard Time', 'yyyy-MM-dd'), 'T', outputs('Horario'), ':00'), 'E. South America Standard Time')}"
+            }
+          }
+        },
+        "Ler_parametros": {
+          "runAfter": {
+            "Esperar_horario": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "https://mrvengenhariasa.sharepoint.com/sites/PlanejamentoeControle-Urba",
+              "path": "/Documentos Compartilhados/General/Planejamento e controle/00 - Projeto Urba Conectada/Banco de dados/Produção/Relatório Fotográfico/relfoto_parametro.json",
+              "inferContentType": false
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Ler_obras": {
+          "runAfter": {
+            "Ler_parametros": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "https://mrvengenhariasa.sharepoint.com/sites/PlanejamentoeControle-Urba",
+              "path": "/Documentos Compartilhados/General/Planejamento e controle/00 - Projeto Urba Conectada/Banco de dados/Produção/Relatório Fotográfico/relfoto_obra_responsavel.json",
+              "inferContentType": false
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Ler_pessoas": {
+          "runAfter": {
+            "Ler_obras": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "https://mrvengenhariasa.sharepoint.com/sites/PlanejamentoeControle-Urba",
+              "path": "/Documentos Compartilhados/General/Planejamento e controle/00 - Projeto Urba Conectada/Banco de dados/Produção/Relatório Fotográfico/relfoto_responsavel.json",
+              "inferContentType": false
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Ler_feriados": {
+          "runAfter": {
+            "Ler_pessoas": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "https://mrvengenhariasa.sharepoint.com/sites/PlanejamentoeControle-Urba",
+              "path": "/Documentos Compartilhados/General/Planejamento e controle/00 - Projeto Urba Conectada/Banco de dados/_Comum/comum_feriado.json",
+              "inferContentType": false
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "PAR": {
+          "runAfter": {
+            "Ler_emails": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@json(if(contains(string(body('Ler_parametros')), '$content'), base64ToString(body('Ler_parametros')?['$content']), string(body('Ler_parametros'))))"
+        },
+        "OBR": {
+          "runAfter": {
+            "PAR": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@json(if(contains(string(body('Ler_obras')), '$content'), base64ToString(body('Ler_obras')?['$content']), string(body('Ler_obras'))))"
+        },
+        "PES": {
+          "runAfter": {
+            "OBR": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@json(if(contains(string(body('Ler_pessoas')), '$content'), base64ToString(body('Ler_pessoas')?['$content']), string(body('Ler_pessoas'))))"
+        },
+        "FER": {
+          "runAfter": {
+            "PES": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@json(if(contains(string(body('Ler_feriados')), '$content'), base64ToString(body('Ler_feriados')?['$content']), string(body('Ler_feriados'))))"
+        },
+        "Feriados": {
+          "runAfter": {
+            "M_atraso": [
+              "Succeeded"
+            ]
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('FER')",
+            "select": "@if(equals(item()?['ativo'], false), '-', substring(string(item()?['data']), 0, 10))"
+          }
+        },
+        "Sel_PAR": {
+          "runAfter": {
+            "Feriados": [
+              "Succeeded"
+            ]
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('PAR')",
+            "select": "@concat('\"', item()?['chave'], '\":', string(createArray(item()?['valor'])))"
+          }
+        },
+        "P": {
+          "runAfter": {
+            "Sel_PAR": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@json(concat('{', join(body('Sel_PAR'), ','), '}'))"
+        },
+        "EhTeste": {
+          "runAfter": {
+            "P": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@not(equals(toLower(trim(string(outputs('P')?['modo']?[0]))), 'valendo'))"
+        },
+        "EmailTeste": {
+          "runAfter": {
+            "EhTeste": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@replace(replace(trim(string(outputs('P')?['email_teste']?[0])), ',', ';'), ' ', '')"
+        },
+        "Hoje": {
+          "runAfter": {
+            "EmailTeste": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@convertTimeZone(utcNow(), 'UTC', 'E. South America Standard Time', 'yyyy-MM-dd')"
+        },
+        "Primeira": {
+          "runAfter": {
+            "Hoje": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@string(outputs('P')?['data_primeira_rodada']?[0])"
+        },
+        "Periodo": {
+          "runAfter": {
+            "Primeira": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@int(outputs('P')?['periodicidade_meses']?[0])"
+        },
+        "PrazoDias": {
+          "runAfter": {
+            "Periodo": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@int(outputs('P')?['prazo_dias']?[0])"
+        },
+        "MesesDesde": {
+          "runAfter": {
+            "PrazoDias": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@sub(add(mul(int(substring(outputs('Hoje'), 0, 4)), 12), int(substring(outputs('Hoje'), 5, 2))), add(mul(int(substring(outputs('Primeira'), 0, 4)), 12), int(substring(outputs('Primeira'), 5, 2))))"
+        },
+        "Var_dAbre": {
+          "runAfter": {
+            "MesesDesde": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "dAbre",
+                "type": "string",
+                "value": "@{formatDateTime(addDays(concat(substring(outputs('Hoje'), 0, 8), substring(outputs('Primeira'), 8, 2)), -1), 'yyyy-MM-dd')}"
+              }
+            ]
+          }
+        },
+        "Until_abre": {
+          "runAfter": {
+            "Var_dAbre": [
+              "Succeeded"
+            ]
+          },
+          "type": "Until",
+          "expression": "@and(not(contains(createArray(0, 6), dayOfWeek(variables('dAbre')))), not(contains(body('Feriados'), variables('dAbre'))))",
+          "limit": {
+            "count": 60,
+            "timeout": "PT1H"
+          },
+          "actions": {
+            "Prox_abre": {
+              "runAfter": {},
+              "type": "Compose",
+              "inputs": "@formatDateTime(addDays(variables('dAbre'), 1), 'yyyy-MM-dd')"
+            },
+            "Set_abre": {
+              "runAfter": {
+                "Prox_abre": [
+                  "Succeeded"
+                ]
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "dAbre",
+                "value": "@{outputs('Prox_abre')}"
+              }
+            }
+          }
+        },
+        "Var_dPrazo": {
+          "runAfter": {
+            "Until_abre": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "dPrazo",
+                "type": "string",
+                "value": "@{formatDateTime(addDays(outputs('Hoje'), sub(outputs('PrazoDias'), 1)), 'yyyy-MM-dd')}"
+              }
+            ]
+          }
+        },
+        "Until_prazo": {
+          "runAfter": {
+            "Var_dPrazo": [
+              "Succeeded"
+            ]
+          },
+          "type": "Until",
+          "expression": "@and(not(contains(createArray(0, 6), dayOfWeek(variables('dPrazo')))), not(contains(body('Feriados'), variables('dPrazo'))))",
+          "limit": {
+            "count": 60,
+            "timeout": "PT1H"
+          },
+          "actions": {
+            "Prox_prazo": {
+              "runAfter": {},
+              "type": "Compose",
+              "inputs": "@formatDateTime(addDays(variables('dPrazo'), 1), 'yyyy-MM-dd')"
+            },
+            "Set_prazo": {
+              "runAfter": {
+                "Prox_prazo": [
+                  "Succeeded"
+                ]
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "dPrazo",
+                "value": "@{outputs('Prox_prazo')}"
+              }
+            }
+          }
+        },
+        "Ja_aberta": {
+          "runAfter": {
+            "Until_prazo": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetItems",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "https://mrvengenhariasa.sharepoint.com/sites/PlanejamentoeControle-Urba",
+              "table": "cbf767a8-388e-4325-8c66-0c3bb3f1f654",
+              "$filter": "Rodada eq '@{substring(outputs('Hoje'), 0, 7)}'",
+              "$top": 1
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "AbreHoje": {
+          "runAfter": {
+            "Ja_aberta": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@and(equals(outputs('Hoje'), variables('dAbre')), greaterOrEquals(outputs('MesesDesde'), 0), equals(mod(outputs('MesesDesde'), outputs('Periodo')), 0), equals(length(body('Ja_aberta')?['value']), 0))"
+        },
+        "A_Abrir_rodada": {
+          "runAfter": {
+            "AbreHoje": [
+              "Succeeded"
+            ]
+          },
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@outputs('AbreHoje')",
+                  true
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Rodada_anterior": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "GetItems",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "parameters": {
+                  "dataset": "https://mrvengenhariasa.sharepoint.com/sites/PlanejamentoeControle-Urba",
+                  "table": "cbf767a8-388e-4325-8c66-0c3bb3f1f654",
+                  "$filter": "RodadaAtual eq 1",
+                  "$top": 500
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Fechar_anterior": {
+              "runAfter": {
+                "Rodada_anterior": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Foreach",
+              "foreach": "@body('Rodada_anterior')?['value']",
+              "actions": {
+                "Desmarcar": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "PatchItem",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                    },
+                    "parameters": {
+                      "dataset": "https://mrvengenhariasa.sharepoint.com/sites/PlanejamentoeControle-Urba",
+                      "table": "cbf767a8-388e-4325-8c66-0c3bb3f1f654",
+                      "id": "@items('Fechar_anterior')?['ID']",
+                      "item/Title": "@items('Fechar_anterior')?['Title']",
+                      "item/RodadaAtual": false
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              }
+            },
+            "Obra": {
+              "runAfter": {
+                "Fechar_anterior": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Foreach",
+              "foreach": "@outputs('OBR')",
+              "actions": {
+                "Obra_ativa": {
+                  "runAfter": {},
+                  "type": "If",
+                  "expression": {
+                    "and": [
+                      {
+                        "equals": [
+                          "@items('Obra')?['ativo']",
+                          true
+                        ]
+                      }
+                    ]
+                  },
+                  "actions": {
+                    "Pessoa": {
+                      "runAfter": {},
+                      "type": "Query",
+                      "inputs": {
+                        "from": "@outputs('PES')",
+                        "where": "@equals(item()?['id'], items('Obra')?['responsavel_id'])"
+                      }
+                    },
+                    "Criar_linha": {
+                      "runAfter": {
+                        "Pessoa": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_sharepointonline",
+                          "operationId": "PostItem",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                        },
+                        "parameters": {
+                          "dataset": "https://mrvengenhariasa.sharepoint.com/sites/PlanejamentoeControle-Urba",
+                          "table": "cbf767a8-388e-4325-8c66-0c3bb3f1f654",
+                          "item/Title": "@items('Obra')?['obra_nome']",
+                          "item/NomeForms": "@items('Obra')?['nome_forms']",
+                          "item/ObraId": "@items('Obra')?['obra_id']",
+                          "item/Engenheiro": "@first(body('Pessoa'))?['nome']",
+                          "item/Email": "@first(body('Pessoa'))?['email']",
+                          "item/Rodada": "@substring(outputs('Hoje'), 0, 7)",
+                          "item/RodadaAtual": true,
+                          "item/Situacao/Value": "Pendente",
+                          "item/Prazo": "@variables('dPrazo')",
+                          "item/TotalFotos": 0,
+                          "item/DisciplinasComFotos": 0
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {}
+                  }
+                }
+              }
+            },
+            "Rodada": {
+              "runAfter": {
+                "Obra": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "GetItems",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "parameters": {
+                  "dataset": "https://mrvengenhariasa.sharepoint.com/sites/PlanejamentoeControle-Urba",
+                  "table": "cbf767a8-388e-4325-8c66-0c3bb3f1f654",
+                  "$filter": "RodadaAtual eq 1",
+                  "$top": 500
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Emails": {
+              "runAfter": {
+                "Rodada": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Select",
+              "inputs": {
+                "from": "@body('Rodada')?['value']",
+                "select": "@item()?['Email']"
+              }
+            },
+            "Eng": {
+              "runAfter": {
+                "Emails": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Foreach",
+              "foreach": "@union(body('Emails'), body('Emails'))",
+              "actions": {
+                "DoEng": {
+                  "runAfter": {},
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@body('Rodada')?['value']",
+                    "where": "@equals(item()?['Email'], items('Eng'))"
+                  }
+                },
+                "ObrasEng": {
+                  "runAfter": {
+                    "DoEng": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@body('DoEng')",
+                    "select": "@item()?['Title']"
+                  }
+                },
+                "Avisar_abertura": {
+                  "runAfter": {
+                    "ObrasEng": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                    },
+                    "parameters": {
+                      "emailMessage/To": "@{if(outputs('EhTeste'), outputs('EmailTeste'), items('Eng'))}",
+                      "emailMessage/Subject": "@concat(if(outputs('EhTeste'), '[TESTE] ', ''), replace(replace(replace(replace(replace(replace(string(coalesce(first(body('M_aviso'))?['assunto'], '')), '{engenheiro}', string(first(body('DoEng'))?['Engenheiro'])), '{rodada}', string(first(body('DoEng'))?['Rodada'])), '{prazo}', string(formatDateTime(first(body('DoEng'))?['Prazo'], 'dd/MM/yyyy'))), '{obras}', join(body('ObrasEng'), ', ')), '{instrucoes}', string(coalesce(outputs('P')?['instrucoes']?[0], ''))), '{cartilha}', string(coalesce(outputs('P')?['link_cartilha']?[0], '(em breve)'))), if(outputs('EhTeste'), concat(' (iria para ', string(items('Eng')), ')'), ''))",
+                      "emailMessage/Body": "@concat('<div style=''font-family:Segoe UI,Arial,sans-serif;font-size:14px;color:#1E2B27;max-width:620px''>', if(outputs('EhTeste'), concat('<p style=''background:#FFF3CD;border:1px solid #F39530;padding:8px 12px''>', concat('<b>MODO TESTE</b> — de verdade, esta mensagem iria para ', string(items('Eng'))), '</p>'), ''), '<div style=''background:#195042;color:#fff;padding:14px 18px;border-bottom:3px solid #F39530;''><b style=''font-size:17px''>', replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(string(coalesce(first(body('M_aviso'))?['titulo'], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), decodeUriComponent('%0D'), ''), decodeUriComponent('%0A'), '<br>'), '{engenheiro}', replace(replace(replace(string(first(body('DoEng'))?['Engenheiro']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{rodada}', replace(replace(replace(string(first(body('DoEng'))?['Rodada']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{prazo}', replace(replace(replace(string(formatDateTime(first(body('DoEng'))?['Prazo'], 'dd/MM/yyyy')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{obras}', concat('<b style=''color:#195042''>', join(body('ObrasEng'), '<br>'), '</b>')), '{instrucoes}', replace(replace(replace(string(coalesce(outputs('P')?['instrucoes']?[0], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{cartilha}', replace(replace(replace(string(coalesce(outputs('P')?['link_cartilha']?[0], '(em breve)')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '</b>', if(empty(trim(string(coalesce(first(body('M_aviso'))?['subtitulo'], '')))), '', concat('<br><span style=''color:#EAF2EC''>', replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(string(coalesce(first(body('M_aviso'))?['subtitulo'], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), decodeUriComponent('%0D'), ''), decodeUriComponent('%0A'), '<br>'), '{engenheiro}', replace(replace(replace(string(first(body('DoEng'))?['Engenheiro']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{rodada}', replace(replace(replace(string(first(body('DoEng'))?['Rodada']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{prazo}', replace(replace(replace(string(formatDateTime(first(body('DoEng'))?['Prazo'], 'dd/MM/yyyy')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{obras}', concat('<b style=''color:#195042''>', join(body('ObrasEng'), '<br>'), '</b>')), '{instrucoes}', replace(replace(replace(string(coalesce(outputs('P')?['instrucoes']?[0], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{cartilha}', replace(replace(replace(string(coalesce(outputs('P')?['link_cartilha']?[0], '(em breve)')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '</span>')), '</div>', '<div style=''padding:16px 18px;background:#FAF7F3''><p style=''margin:0''>', replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(string(coalesce(first(body('M_aviso'))?['texto'], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), decodeUriComponent('%0D'), ''), decodeUriComponent('%0A'), '<br>'), '{engenheiro}', replace(replace(replace(string(first(body('DoEng'))?['Engenheiro']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{rodada}', replace(replace(replace(string(first(body('DoEng'))?['Rodada']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{prazo}', replace(replace(replace(string(formatDateTime(first(body('DoEng'))?['Prazo'], 'dd/MM/yyyy')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{obras}', concat('<b style=''color:#195042''>', join(body('ObrasEng'), '<br>'), '</b>')), '{instrucoes}', replace(replace(replace(string(coalesce(outputs('P')?['instrucoes']?[0], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{cartilha}', replace(replace(replace(string(coalesce(outputs('P')?['link_cartilha']?[0], '(em breve)')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '</p>', '<p style=''margin:20px 0''><a href=''', string(outputs('P')?['link_forms']?[0]), ''' style=''background:#195042;color:#fff;padding:10px 20px;border-radius:20px;text-decoration:none;font-weight:600''>', replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(string(coalesce(first(body('M_aviso'))?['botao'], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), decodeUriComponent('%0D'), ''), decodeUriComponent('%0A'), '<br>'), '{engenheiro}', replace(replace(replace(string(first(body('DoEng'))?['Engenheiro']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{rodada}', replace(replace(replace(string(first(body('DoEng'))?['Rodada']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{prazo}', replace(replace(replace(string(formatDateTime(first(body('DoEng'))?['Prazo'], 'dd/MM/yyyy')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{obras}', concat('<b style=''color:#195042''>', join(body('ObrasEng'), '<br>'), '</b>')), '{instrucoes}', replace(replace(replace(string(coalesce(outputs('P')?['instrucoes']?[0], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{cartilha}', replace(replace(replace(string(coalesce(outputs('P')?['link_cartilha']?[0], '(em breve)')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '</a></p>', if(empty(trim(string(coalesce(first(body('M_aviso'))?['rodape'], '')))), '', concat('<p style=''font-size:12.5px;color:#6B7A74;margin:0''>', replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(string(coalesce(first(body('M_aviso'))?['rodape'], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), decodeUriComponent('%0D'), ''), decodeUriComponent('%0A'), '<br>'), '{engenheiro}', replace(replace(replace(string(first(body('DoEng'))?['Engenheiro']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{rodada}', replace(replace(replace(string(first(body('DoEng'))?['Rodada']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{prazo}', replace(replace(replace(string(formatDateTime(first(body('DoEng'))?['Prazo'], 'dd/MM/yyyy')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{obras}', concat('<b style=''color:#195042''>', join(body('ObrasEng'), '<br>'), '</b>')), '{instrucoes}', replace(replace(replace(string(coalesce(outputs('P')?['instrucoes']?[0], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{cartilha}', replace(replace(replace(string(coalesce(outputs('P')?['link_cartilha']?[0], '(em breve)')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '</p>')), '</div></div>')",
+                      "emailMessage/Importance": "Normal"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        },
+        "Pendentes": {
+          "runAfter": {
+            "A_Abrir_rodada": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetItems",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "https://mrvengenhariasa.sharepoint.com/sites/PlanejamentoeControle-Urba",
+              "table": "cbf767a8-388e-4325-8c66-0c3bb3f1f654",
+              "$filter": "RodadaAtual eq 1 and Situacao eq 'Pendente'",
+              "$top": 500
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "PrazoAtual": {
+          "runAfter": {
+            "Pendentes": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@formatDateTime(coalesce(first(body('Pendentes')?['value'])?['Prazo'], outputs('Hoje')), 'yyyy-MM-dd')"
+        },
+        "Var_dLemb": {
+          "runAfter": {
+            "PrazoAtual": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "dLemb",
+                "type": "string",
+                "value": "@{outputs('PrazoAtual')}"
+              }
+            ]
+          }
+        },
+        "Var_nLemb": {
+          "runAfter": {
+            "Var_dLemb": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "nLemb",
+                "type": "integer",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "Until_lemb": {
+          "runAfter": {
+            "Var_nLemb": [
+              "Succeeded"
+            ]
+          },
+          "type": "Until",
+          "expression": "@greaterOrEquals(variables('nLemb'), max(1, int(coalesce(outputs('P')?['lembrete_dias_antes']?[0], 1))))",
+          "limit": {
+            "count": 120,
+            "timeout": "PT1H"
+          },
+          "actions": {
+            "Ant_lemb": {
+              "runAfter": {},
+              "type": "Compose",
+              "inputs": "@formatDateTime(addDays(variables('dLemb'), -1), 'yyyy-MM-dd')"
+            },
+            "Set_lemb": {
+              "runAfter": {
+                "Ant_lemb": [
+                  "Succeeded"
+                ]
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "dLemb",
+                "value": "@{outputs('Ant_lemb')}"
+              }
+            },
+            "Se_util_lemb": {
+              "runAfter": {
+                "Set_lemb": [
+                  "Succeeded"
+                ]
+              },
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@and(not(contains(createArray(0, 6), dayOfWeek(variables('dLemb')))), not(contains(body('Feriados'), variables('dLemb'))))",
+                      true
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Conta_lemb": {
+                  "runAfter": {},
+                  "type": "IncrementVariable",
+                  "inputs": {
+                    "name": "nLemb",
+                    "value": 1
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            }
+          }
+        },
+        "Var_dAtraso": {
+          "runAfter": {
+            "Until_lemb": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "dAtraso",
+                "type": "string",
+                "value": "@{outputs('PrazoAtual')}"
+              }
+            ]
+          }
+        },
+        "Until_atraso": {
+          "runAfter": {
+            "Var_dAtraso": [
+              "Succeeded"
+            ]
+          },
+          "type": "Until",
+          "expression": "@and(not(contains(createArray(0, 6), dayOfWeek(variables('dAtraso')))), not(contains(body('Feriados'), variables('dAtraso'))))",
+          "limit": {
+            "count": 60,
+            "timeout": "PT1H"
+          },
+          "actions": {
+            "Prox_atraso": {
+              "runAfter": {},
+              "type": "Compose",
+              "inputs": "@formatDateTime(addDays(variables('dAtraso'), 1), 'yyyy-MM-dd')"
+            },
+            "Set_atraso": {
+              "runAfter": {
+                "Prox_atraso": [
+                  "Succeeded"
+                ]
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "dAtraso",
+                "value": "@{outputs('Prox_atraso')}"
+              }
+            }
+          }
+        },
+        "B_Lembrete": {
+          "runAfter": {
+            "Until_atraso": [
+              "Succeeded"
+            ]
+          },
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@and(greater(length(body('Pendentes')?['value']), 0), equals(toLower(string(outputs('P')?['lembrete_automatico']?[0])), 'true'), equals(outputs('Hoje'), variables('dLemb')))",
+                  true
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Emails_L": {
+              "runAfter": {},
+              "type": "Select",
+              "inputs": {
+                "from": "@body('Pendentes')?['value']",
+                "select": "@item()?['Email']"
+              }
+            },
+            "Eng_L": {
+              "runAfter": {
+                "Emails_L": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Foreach",
+              "foreach": "@union(body('Emails_L'), body('Emails_L'))",
+              "actions": {
+                "DoEng_L": {
+                  "runAfter": {},
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@body('Pendentes')?['value']",
+                    "where": "@equals(item()?['Email'], items('Eng_L'))"
+                  }
+                },
+                "ObrasEng_L": {
+                  "runAfter": {
+                    "DoEng_L": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@body('DoEng_L')",
+                    "select": "@item()?['Title']"
+                  }
+                },
+                "Lembrar": {
+                  "runAfter": {
+                    "ObrasEng_L": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                    },
+                    "parameters": {
+                      "emailMessage/To": "@{if(outputs('EhTeste'), outputs('EmailTeste'), items('Eng_L'))}",
+                      "emailMessage/Subject": "@concat(if(outputs('EhTeste'), '[TESTE] ', ''), replace(replace(replace(replace(replace(replace(string(coalesce(first(body('M_lembrete'))?['assunto'], '')), '{engenheiro}', string(first(body('DoEng_L'))?['Engenheiro'])), '{rodada}', string(first(body('DoEng_L'))?['Rodada'])), '{prazo}', string(formatDateTime(first(body('DoEng_L'))?['Prazo'], 'dd/MM/yyyy'))), '{obras}', join(body('ObrasEng_L'), ', ')), '{instrucoes}', string(coalesce(outputs('P')?['instrucoes']?[0], ''))), '{cartilha}', string(coalesce(outputs('P')?['link_cartilha']?[0], '(em breve)'))), if(outputs('EhTeste'), concat(' (iria para ', string(items('Eng_L')), ')'), ''))",
+                      "emailMessage/Body": "@concat('<div style=''font-family:Segoe UI,Arial,sans-serif;font-size:14px;color:#1E2B27;max-width:620px''>', if(outputs('EhTeste'), concat('<p style=''background:#FFF3CD;border:1px solid #F39530;padding:8px 12px''>', concat('<b>MODO TESTE</b> — de verdade, esta mensagem iria para ', string(items('Eng_L'))), '</p>'), ''), '<div style=''background:#F39530;color:#fff;padding:14px 18px;''><b style=''font-size:17px''>', replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(string(coalesce(first(body('M_lembrete'))?['titulo'], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), decodeUriComponent('%0D'), ''), decodeUriComponent('%0A'), '<br>'), '{engenheiro}', replace(replace(replace(string(first(body('DoEng_L'))?['Engenheiro']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{rodada}', replace(replace(replace(string(first(body('DoEng_L'))?['Rodada']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{prazo}', replace(replace(replace(string(formatDateTime(first(body('DoEng_L'))?['Prazo'], 'dd/MM/yyyy')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{obras}', concat('<b style=''color:#195042''>', join(body('ObrasEng_L'), '<br>'), '</b>')), '{instrucoes}', replace(replace(replace(string(coalesce(outputs('P')?['instrucoes']?[0], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{cartilha}', replace(replace(replace(string(coalesce(outputs('P')?['link_cartilha']?[0], '(em breve)')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '</b>', if(empty(trim(string(coalesce(first(body('M_lembrete'))?['subtitulo'], '')))), '', concat('<br><span style=''color:#EAF2EC''>', replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(string(coalesce(first(body('M_lembrete'))?['subtitulo'], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), decodeUriComponent('%0D'), ''), decodeUriComponent('%0A'), '<br>'), '{engenheiro}', replace(replace(replace(string(first(body('DoEng_L'))?['Engenheiro']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{rodada}', replace(replace(replace(string(first(body('DoEng_L'))?['Rodada']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{prazo}', replace(replace(replace(string(formatDateTime(first(body('DoEng_L'))?['Prazo'], 'dd/MM/yyyy')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{obras}', concat('<b style=''color:#195042''>', join(body('ObrasEng_L'), '<br>'), '</b>')), '{instrucoes}', replace(replace(replace(string(coalesce(outputs('P')?['instrucoes']?[0], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{cartilha}', replace(replace(replace(string(coalesce(outputs('P')?['link_cartilha']?[0], '(em breve)')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '</span>')), '</div>', '<div style=''padding:16px 18px;background:#FAF7F3''><p style=''margin:0''>', replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(string(coalesce(first(body('M_lembrete'))?['texto'], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), decodeUriComponent('%0D'), ''), decodeUriComponent('%0A'), '<br>'), '{engenheiro}', replace(replace(replace(string(first(body('DoEng_L'))?['Engenheiro']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{rodada}', replace(replace(replace(string(first(body('DoEng_L'))?['Rodada']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{prazo}', replace(replace(replace(string(formatDateTime(first(body('DoEng_L'))?['Prazo'], 'dd/MM/yyyy')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{obras}', concat('<b style=''color:#195042''>', join(body('ObrasEng_L'), '<br>'), '</b>')), '{instrucoes}', replace(replace(replace(string(coalesce(outputs('P')?['instrucoes']?[0], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{cartilha}', replace(replace(replace(string(coalesce(outputs('P')?['link_cartilha']?[0], '(em breve)')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '</p>', '<p style=''margin:20px 0''><a href=''', string(outputs('P')?['link_forms']?[0]), ''' style=''background:#195042;color:#fff;padding:10px 20px;border-radius:20px;text-decoration:none;font-weight:600''>', replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(string(coalesce(first(body('M_lembrete'))?['botao'], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), decodeUriComponent('%0D'), ''), decodeUriComponent('%0A'), '<br>'), '{engenheiro}', replace(replace(replace(string(first(body('DoEng_L'))?['Engenheiro']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{rodada}', replace(replace(replace(string(first(body('DoEng_L'))?['Rodada']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{prazo}', replace(replace(replace(string(formatDateTime(first(body('DoEng_L'))?['Prazo'], 'dd/MM/yyyy')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{obras}', concat('<b style=''color:#195042''>', join(body('ObrasEng_L'), '<br>'), '</b>')), '{instrucoes}', replace(replace(replace(string(coalesce(outputs('P')?['instrucoes']?[0], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{cartilha}', replace(replace(replace(string(coalesce(outputs('P')?['link_cartilha']?[0], '(em breve)')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '</a></p>', if(empty(trim(string(coalesce(first(body('M_lembrete'))?['rodape'], '')))), '', concat('<p style=''font-size:12.5px;color:#6B7A74;margin:0''>', replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(string(coalesce(first(body('M_lembrete'))?['rodape'], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), decodeUriComponent('%0D'), ''), decodeUriComponent('%0A'), '<br>'), '{engenheiro}', replace(replace(replace(string(first(body('DoEng_L'))?['Engenheiro']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{rodada}', replace(replace(replace(string(first(body('DoEng_L'))?['Rodada']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{prazo}', replace(replace(replace(string(formatDateTime(first(body('DoEng_L'))?['Prazo'], 'dd/MM/yyyy')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{obras}', concat('<b style=''color:#195042''>', join(body('ObrasEng_L'), '<br>'), '</b>')), '{instrucoes}', replace(replace(replace(string(coalesce(outputs('P')?['instrucoes']?[0], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{cartilha}', replace(replace(replace(string(coalesce(outputs('P')?['link_cartilha']?[0], '(em breve)')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '</p>')), '</div></div>')",
+                      "emailMessage/Importance": "Normal"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        },
+        "C_Atraso": {
+          "runAfter": {
+            "B_Lembrete": [
+              "Succeeded"
+            ]
+          },
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@and(greater(length(body('Pendentes')?['value']), 0), equals(outputs('Hoje'), variables('dAtraso')))",
+                  true
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Marcar_atrasada": {
+              "runAfter": {},
+              "type": "Foreach",
+              "foreach": "@body('Pendentes')?['value']",
+              "actions": {
+                "Atrasada": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "PatchItem",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                    },
+                    "parameters": {
+                      "dataset": "https://mrvengenhariasa.sharepoint.com/sites/PlanejamentoeControle-Urba",
+                      "table": "cbf767a8-388e-4325-8c66-0c3bb3f1f654",
+                      "id": "@items('Marcar_atrasada')?['ID']",
+                      "item/Title": "@items('Marcar_atrasada')?['Title']",
+                      "item/Situacao/Value": "Atrasada"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              }
+            },
+            "Emails_A": {
+              "runAfter": {
+                "Marcar_atrasada": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Select",
+              "inputs": {
+                "from": "@body('Pendentes')?['value']",
+                "select": "@item()?['Email']"
+              }
+            },
+            "Eng_A": {
+              "runAfter": {
+                "Emails_A": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Foreach",
+              "foreach": "@union(body('Emails_A'), body('Emails_A'))",
+              "actions": {
+                "DoEng_A": {
+                  "runAfter": {},
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@body('Pendentes')?['value']",
+                    "where": "@equals(item()?['Email'], items('Eng_A'))"
+                  }
+                },
+                "ObrasEng_A": {
+                  "runAfter": {
+                    "DoEng_A": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@body('DoEng_A')",
+                    "select": "@item()?['Title']"
+                  }
+                },
+                "Avisar_atraso": {
+                  "runAfter": {
+                    "ObrasEng_A": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                    },
+                    "parameters": {
+                      "emailMessage/To": "@{if(outputs('EhTeste'), outputs('EmailTeste'), items('Eng_A'))}",
+                      "emailMessage/Cc": "@{if(outputs('EhTeste'), '', trim(string(outputs('P')?['copia_atraso']?[0])))}",
+                      "emailMessage/Subject": "@concat(if(outputs('EhTeste'), '[TESTE] ', ''), replace(replace(replace(replace(replace(replace(string(coalesce(first(body('M_atraso'))?['assunto'], '')), '{engenheiro}', string(first(body('DoEng_A'))?['Engenheiro'])), '{rodada}', string(first(body('DoEng_A'))?['Rodada'])), '{prazo}', string(formatDateTime(first(body('DoEng_A'))?['Prazo'], 'dd/MM/yyyy'))), '{obras}', join(body('ObrasEng_A'), ', ')), '{instrucoes}', string(coalesce(outputs('P')?['instrucoes']?[0], ''))), '{cartilha}', string(coalesce(outputs('P')?['link_cartilha']?[0], '(em breve)'))), if(outputs('EhTeste'), concat(' (iria para ', concat(string(items('Eng_A')), if(empty(trim(string(outputs('P')?['copia_atraso']?[0]))), '', concat('; cópia para ', trim(string(outputs('P')?['copia_atraso']?[0]))))), ')'), ''))",
+                      "emailMessage/Body": "@concat('<div style=''font-family:Segoe UI,Arial,sans-serif;font-size:14px;color:#1E2B27;max-width:620px''>', if(outputs('EhTeste'), concat('<p style=''background:#FFF3CD;border:1px solid #F39530;padding:8px 12px''>', concat('<b>MODO TESTE</b> — de verdade, esta mensagem iria para ', concat(string(items('Eng_A')), if(empty(trim(string(outputs('P')?['copia_atraso']?[0]))), '', concat('; cópia para ', trim(string(outputs('P')?['copia_atraso']?[0])))))), '</p>'), ''), '<div style=''background:#F39530;color:#fff;padding:14px 18px;''><b style=''font-size:17px''>', replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(string(coalesce(first(body('M_atraso'))?['titulo'], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), decodeUriComponent('%0D'), ''), decodeUriComponent('%0A'), '<br>'), '{engenheiro}', replace(replace(replace(string(first(body('DoEng_A'))?['Engenheiro']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{rodada}', replace(replace(replace(string(first(body('DoEng_A'))?['Rodada']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{prazo}', replace(replace(replace(string(formatDateTime(first(body('DoEng_A'))?['Prazo'], 'dd/MM/yyyy')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{obras}', concat('<b style=''color:#195042''>', join(body('ObrasEng_A'), '<br>'), '</b>')), '{instrucoes}', replace(replace(replace(string(coalesce(outputs('P')?['instrucoes']?[0], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{cartilha}', replace(replace(replace(string(coalesce(outputs('P')?['link_cartilha']?[0], '(em breve)')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '</b>', if(empty(trim(string(coalesce(first(body('M_atraso'))?['subtitulo'], '')))), '', concat('<br><span style=''color:#EAF2EC''>', replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(string(coalesce(first(body('M_atraso'))?['subtitulo'], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), decodeUriComponent('%0D'), ''), decodeUriComponent('%0A'), '<br>'), '{engenheiro}', replace(replace(replace(string(first(body('DoEng_A'))?['Engenheiro']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{rodada}', replace(replace(replace(string(first(body('DoEng_A'))?['Rodada']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{prazo}', replace(replace(replace(string(formatDateTime(first(body('DoEng_A'))?['Prazo'], 'dd/MM/yyyy')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{obras}', concat('<b style=''color:#195042''>', join(body('ObrasEng_A'), '<br>'), '</b>')), '{instrucoes}', replace(replace(replace(string(coalesce(outputs('P')?['instrucoes']?[0], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{cartilha}', replace(replace(replace(string(coalesce(outputs('P')?['link_cartilha']?[0], '(em breve)')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '</span>')), '</div>', '<div style=''padding:16px 18px;background:#FAF7F3''><p style=''margin:0''>', replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(string(coalesce(first(body('M_atraso'))?['texto'], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), decodeUriComponent('%0D'), ''), decodeUriComponent('%0A'), '<br>'), '{engenheiro}', replace(replace(replace(string(first(body('DoEng_A'))?['Engenheiro']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{rodada}', replace(replace(replace(string(first(body('DoEng_A'))?['Rodada']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{prazo}', replace(replace(replace(string(formatDateTime(first(body('DoEng_A'))?['Prazo'], 'dd/MM/yyyy')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{obras}', concat('<b style=''color:#195042''>', join(body('ObrasEng_A'), '<br>'), '</b>')), '{instrucoes}', replace(replace(replace(string(coalesce(outputs('P')?['instrucoes']?[0], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{cartilha}', replace(replace(replace(string(coalesce(outputs('P')?['link_cartilha']?[0], '(em breve)')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '</p>', '<p style=''margin:20px 0''><a href=''', string(outputs('P')?['link_forms']?[0]), ''' style=''background:#195042;color:#fff;padding:10px 20px;border-radius:20px;text-decoration:none;font-weight:600''>', replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(string(coalesce(first(body('M_atraso'))?['botao'], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), decodeUriComponent('%0D'), ''), decodeUriComponent('%0A'), '<br>'), '{engenheiro}', replace(replace(replace(string(first(body('DoEng_A'))?['Engenheiro']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{rodada}', replace(replace(replace(string(first(body('DoEng_A'))?['Rodada']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{prazo}', replace(replace(replace(string(formatDateTime(first(body('DoEng_A'))?['Prazo'], 'dd/MM/yyyy')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{obras}', concat('<b style=''color:#195042''>', join(body('ObrasEng_A'), '<br>'), '</b>')), '{instrucoes}', replace(replace(replace(string(coalesce(outputs('P')?['instrucoes']?[0], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{cartilha}', replace(replace(replace(string(coalesce(outputs('P')?['link_cartilha']?[0], '(em breve)')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '</a></p>', if(empty(trim(string(coalesce(first(body('M_atraso'))?['rodape'], '')))), '', concat('<p style=''font-size:12.5px;color:#6B7A74;margin:0''>', replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(string(coalesce(first(body('M_atraso'))?['rodape'], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), decodeUriComponent('%0D'), ''), decodeUriComponent('%0A'), '<br>'), '{engenheiro}', replace(replace(replace(string(first(body('DoEng_A'))?['Engenheiro']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{rodada}', replace(replace(replace(string(first(body('DoEng_A'))?['Rodada']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{prazo}', replace(replace(replace(string(formatDateTime(first(body('DoEng_A'))?['Prazo'], 'dd/MM/yyyy')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{obras}', concat('<b style=''color:#195042''>', join(body('ObrasEng_A'), '<br>'), '</b>')), '{instrucoes}', replace(replace(replace(string(coalesce(outputs('P')?['instrucoes']?[0], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '{cartilha}', replace(replace(replace(string(coalesce(outputs('P')?['link_cartilha']?[0], '(em breve)')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')), '</p>')), '</div></div>')",
+                      "emailMessage/Importance": "Normal"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        },
+        "Ler_emails": {
+          "runAfter": {
+            "Ler_feriados": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetFileContentByPath",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "https://mrvengenhariasa.sharepoint.com/sites/PlanejamentoeControle-Urba",
+              "path": "/Documentos Compartilhados/General/Planejamento e controle/00 - Projeto Urba Conectada/Banco de dados/Produção/Relatório Fotográfico/relfoto_email.json",
+              "inferContentType": false
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "EM": {
+          "runAfter": {
+            "FER": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@json(if(contains(string(body('Ler_emails')), '$content'), base64ToString(body('Ler_emails')?['$content']), string(body('Ler_emails'))))"
+        },
+        "M_aviso": {
+          "runAfter": {
+            "EM": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@outputs('EM')",
+            "where": "@equals(item()?['tipo'], 'aviso')"
+          }
+        },
+        "M_lembrete": {
+          "runAfter": {
+            "M_aviso": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@outputs('EM')",
+            "where": "@equals(item()?['tipo'], 'lembrete')"
+          }
+        },
+        "M_atraso": {
+          "runAfter": {
+            "M_lembrete": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@outputs('EM')",
+            "where": "@equals(item()?['tipo'], 'atraso')"
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "connectionName": "shared-sharepointonl-rf01",
+        "source": "Embedded",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+        "tier": "NotSpecified"
+      },
+      "shared_office365": {
+        "connectionName": "shared-office365-rf01",
+        "source": "Embedded",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_office365",
+        "tier": "NotSpecified"
+      }
+    },
+    "flowFailureAlertSubscribed": false,
+    "isManaged": false
+  }
+}
