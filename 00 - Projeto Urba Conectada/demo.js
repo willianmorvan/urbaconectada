@@ -37,8 +37,8 @@
  ready.catch(e=>console.error('Demonstração:',e));window.UCDEMO={ready,folder};
  document.addEventListener('DOMContentLoaded',()=>{
    const banner=document.createElement('div');banner.textContent='AMBIENTE DE DEMONSTRAÇÃO · Dados fictícios · OneDrive desativado';
-   banner.style.cssText='position:fixed;left:0;right:0;bottom:0;padding:7px 12px;background:#f39530;color:#173f35;font:700 12px Segoe UI,Arial;text-align:center;z-index:10002;pointer-events:none';
-   document.body.appendChild(banner);document.body.style.paddingBottom='30px';document.title='DEMO · '+document.title;
+   banner.style.cssText='position:relative;box-sizing:border-box;flex:0 0 auto;width:100%;padding:4px 12px;background:#f39530;color:#173f35;font:600 11px/1.4 Segoe UI,Arial,sans-serif;text-align:center;pointer-events:none';
+   document.body.prepend(banner);document.title='DEMO · '+document.title;
    document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href);}catch{return;}if(u.protocol==='mailto:'||(u.origin===BASE.origin&&!u.pathname.startsWith(BASE.pathname))){e.preventDefault();e.stopImmediatePropagation();alert('Esta ação não está disponível na demonstração.');}},true);
    document.addEventListener('click',e=>{if(e.target.matches&&e.target.matches('input[type=file]')){e.preventDefault();e.stopImmediatePropagation();alert('Importação de arquivos locais desativada na demonstração.');}},true);
  });
