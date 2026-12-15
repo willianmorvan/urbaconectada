@@ -101,6 +101,17 @@
 .rf-envio-modal progress::-webkit-progress-bar{background:#e6ede8;border-radius:10px}.rf-envio-modal progress::-webkit-progress-value{background:#2c805f;border-radius:10px;transition:width .12s}.rf-envio-modal progress::-moz-progress-bar{background:#2c805f;border-radius:10px}
 #rfEnvioAviso{font-size:11px;color:#748379;margin:17px 0 0;line-height:1.5}
 @media(prefers-reduced-motion:reduce){.rf-envio-spinner{animation:none}.rf-envio-modal progress::-webkit-progress-value{transition:none}}
+
+/* Ação principal da conferência, centralizada e com ondas discretas enquanto pendente. */
+.rf-confirmar-centro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin:18px 0 8px;text-align:center}
+#btnConfirmar{position:relative;isolation:isolate;overflow:visible;min-height:44px;max-width:100%;padding:12px 24px;white-space:normal;text-align:center}
+#btnConfirmar.rf-confirmar-onda:not(:disabled)::before,#btnConfirmar.rf-confirmar-onda:not(:disabled)::after{content:"";position:absolute;inset:0;border:2px solid #2c805f;border-radius:inherit;pointer-events:none;z-index:-1;animation:rf-confirmar-wave 2.6s ease-out infinite}
+#btnConfirmar.rf-confirmar-onda:not(:disabled)::after{animation-delay:1.3s;opacity:0}
+@keyframes rf-confirmar-wave{0%{transform:scale(1);opacity:.55}75%,100%{transform:scale(1.10,1.38);opacity:0}}
+#btnConfirmar:focus-visible{outline:2px solid #F0A202;outline-offset:4px}
+.rf-confirmar-centro small{font-size:12px;color:#687970}
+@media(prefers-reduced-motion:reduce){#btnConfirmar.rf-confirmar-onda::before,#btnConfirmar.rf-confirmar-onda::after{animation:none!important;display:none}}
+@media(max-width:480px){#btnConfirmar{padding:12px 14px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -125,7 +136,7 @@
 <footer class="rodape-u"><span>PRODUÇÃO CONECTADA · Produção · Relatório Fotográfico de Obra · Uso interno</span><a class="mrv" href="https://www.mrv.com.br" target="_blank" rel="noopener" title="Site da MRV"><img src="../../../Planejamento%20e%20Controle/assets/mrv-co-branco.svg" alt="MRV&amp;CO"></a></footer>
 <script src="../../../Planejamento%20e%20Controle/js/acesso-pastas-demo-v2.js"></script><script src="../../../Planejamento%20e%20Controle/js/acesso-login.js"></script>
 <script src="../../../Planejamento%20e%20Controle/js/pre-carregar.js"></script>
-<script src="js/rf-demonstracao-v25.js"></script>
+<script src="js/rf-demonstracao-v26.js"></script>
 <script src="js/rf-gestao-demonstracao-v24.js"></script>
 </body>
 </html>
