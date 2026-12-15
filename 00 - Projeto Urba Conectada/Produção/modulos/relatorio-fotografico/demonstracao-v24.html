@@ -112,6 +112,20 @@
 .rf-confirmar-centro small{font-size:12px;color:#687970}
 @media(prefers-reduced-motion:reduce){#btnConfirmar.rf-confirmar-onda::before,#btnConfirmar.rf-confirmar-onda::after{animation:none!important;display:none}}
 @media(max-width:480px){#btnConfirmar{padding:12px 14px;font-size:13px}}
+
+/* Conferência compacta: indicadores, atalhos de revisão e detalhes sob demanda. */
+.rf-review-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 16px}
+.rf-review-kpis>div{padding:12px 15px;border:1px solid #dce7df;background:#f4f8f5;border-radius:10px;display:flex;flex-direction:column;gap:5px;color:#195042}.rf-review-kpis small{font-size:12px;color:#62776b}.rf-review-kpis strong{font-size:25px;line-height:1.15;letter-spacing:-.4px}.rf-review-kpis em{font-style:normal;font-size:13px;font-weight:500}
+.rf-review-section-head{display:flex;justify-content:space-between;align-items:center;color:#195042;font-size:14px;margin-bottom:8px}.rf-review-section-head span{font-size:12px;color:#748379}
+.rf-review-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rf-review-step{display:flex;align-items:center;gap:9px;text-align:left;width:100%;min-width:0;padding:10px;border:1px solid #dce7df;background:#fff;border-radius:9px;cursor:pointer;color:#195042}.rf-review-step:hover{background:#f2f7f3;border-color:#91b5a0}.rf-review-step.pendente{background:#fff8ed;border-color:#efcea0;color:#89590f}.rf-review-step-ico{flex:0 0 23px;height:23px;border-radius:50%;background:#e5f2e9;color:#2c805f;display:grid;place-items:center;font-size:14px;font-weight:700}.rf-review-step.pendente .rf-review-step-ico{background:#ffebc6;color:#a56700}.rf-review-step-name{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.rf-review-step-name b{font-size:12px;line-height:1.25}.rf-review-step-name small{font-size:11px;color:#718077}.rf-review-arrow{font-size:19px;color:#82988b}.rf-review-step:focus-visible{outline:2px solid #F0A202;outline-offset:2px}
+.rf-review-details{margin:12px 0;border:1px solid #e0e7e1;border-radius:9px;background:#fff}.rf-review-details summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;padding:11px 13px;color:#195042;font-size:13px;list-style:none}.rf-review-details summary::-webkit-details-marker{display:none}.rf-review-details summary:after{content:'⌄';font-size:18px}.rf-review-details[open] summary:after{transform:rotate(180deg)}.rf-review-details summary span:first-child{flex:1}.rf-review-details summary small{display:block;color:#748379;font-size:11px;margin-top:3px}.rf-review-expand{font-size:11px;color:#687970}.rf-review-pend{padding:0 14px 10px;color:#89590f;font-size:12px}.rf-review-evo{padding:0 13px 9px}.rf-review-evo-row{display:grid;grid-template-columns:minmax(120px,1fr) minmax(80px,2fr) 55px 65px;gap:10px;align-items:center;border-top:1px solid #eef1ee;padding:6px 0;font-size:12px;color:#195042}.rf-review-evo-row small{color:#748379}.rf-review-evo-bar{height:9px;background:#e8eeea;border-radius:8px;overflow:hidden}.rf-review-evo-bar i{height:100%;display:block;border-radius:8px}
+.rf-review-confirm{text-align:center;background:#f4f8f5;border:1px solid #dbe7de;border-radius:11px;margin:14px 0 3px;padding:15px 12px 12px;color:#195042}.rf-review-confirm.confirmado{background:#e8f5ed;border-color:#a8cdb4}.rf-review-confirm-title{font-size:14px;font-weight:700}.rf-review-confirm>small{display:block;color:#62776b;font-size:11px;margin-top:5px}.rf-confirmar-centro{margin:15px 0 4px;padding:5px 12px}
+#btnConfirmar.rf-confirmar-onda:not(:disabled){animation:rf-confirmar-pulso 1.8s ease-out infinite!important;box-shadow:0 0 0 0 rgba(44,128,95,.55)}
+#btnConfirmar.rf-confirmar-onda::before,#btnConfirmar.rf-confirmar-onda::after{display:none!important;animation:none!important}
+@keyframes rf-confirmar-pulso{0%{box-shadow:0 0 0 0 rgba(44,128,95,.58),0 0 0 0 rgba(240,162,2,.25)}65%,100%{box-shadow:0 0 0 11px rgba(44,128,95,0),0 0 0 17px rgba(240,162,2,0)}}
+@media(prefers-reduced-motion:reduce){#btnConfirmar.rf-confirmar-onda:not(:disabled){animation:none!important;outline:3px solid #a4cbb1;outline-offset:4px}}
+@media(max-width:760px){.rf-review-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.rf-review-kpis>div{padding:9px}.rf-review-kpis strong{font-size:20px}.rf-review-kpis small{font-size:10px}.rf-review-evo-row{grid-template-columns:minmax(95px,1fr) minmax(45px,1fr) 44px}.rf-review-evo-row small{display:none}}
 </style>
 </head>
 <body>
@@ -136,7 +150,7 @@
 <footer class="rodape-u"><span>PRODUÇÃO CONECTADA · Produção · Relatório Fotográfico de Obra · Uso interno</span><a class="mrv" href="https://www.mrv.com.br" target="_blank" rel="noopener" title="Site da MRV"><img src="../../../Planejamento%20e%20Controle/assets/mrv-co-branco.svg" alt="MRV&amp;CO"></a></footer>
 <script src="../../../Planejamento%20e%20Controle/js/acesso-pastas-demo-v2.js"></script><script src="../../../Planejamento%20e%20Controle/js/acesso-login.js"></script>
 <script src="../../../Planejamento%20e%20Controle/js/pre-carregar.js"></script>
-<script src="js/rf-demonstracao-v26.js"></script>
+<script src="js/rf-demonstracao-v27.js"></script>
 <script src="js/rf-gestao-demonstracao-v24.js"></script>
 </body>
 </html>
