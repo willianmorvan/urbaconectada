@@ -1,0 +1,19 @@
+[
+ {"id":12,"usuario_id":2,"modulo_id":"*","submodulo_id":"*","nivel":"editar","criado_em":"2026-11-17T18:03:11.583Z","alterado_em":"2026-11-17T18:03:11.583Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":13,"usuario_id":2,"modulo_id":"planejamento_controle","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:03:11.583Z","alterado_em":"2026-11-17T18:03:11.583Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":14,"usuario_id":2,"modulo_id":"orcamentos","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:03:11.583Z","alterado_em":"2026-11-17T18:03:11.583Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":15,"usuario_id":2,"modulo_id":"projetos_complementares","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:03:11.583Z","alterado_em":"2026-11-17T18:03:11.583Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":16,"usuario_id":2,"modulo_id":"producao","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:03:11.583Z","alterado_em":"2026-11-17T18:03:11.583Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":17,"usuario_id":2,"modulo_id":"qualidade","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:03:11.583Z","alterado_em":"2026-11-17T18:03:11.583Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":18,"usuario_id":2,"modulo_id":"meio_ambiente","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:03:11.583Z","alterado_em":"2026-11-17T18:03:11.583Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":19,"usuario_id":2,"modulo_id":"assistencia_tecnica","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:03:11.583Z","alterado_em":"2026-11-17T18:03:11.583Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":20,"usuario_id":2,"modulo_id":"pre_obra","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:03:11.583Z","alterado_em":"2026-11-17T18:03:11.583Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":21,"usuario_id":2,"modulo_id":"pos_legal","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:03:11.583Z","alterado_em":"2026-11-17T18:03:11.583Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":22,"usuario_id":2,"modulo_id":"conexoes","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:03:11.583Z","alterado_em":"2026-11-17T18:03:11.583Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":23,"usuario_id":3,"modulo_id":"*","submodulo_id":"*","nivel":"ver","criado_em":"2026-11-18T20:07:22.248Z","alterado_em":"2026-11-18T20:07:22.248Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":24,"usuario_id":3,"modulo_id":"planejamento_controle","submodulo_id":"*","nivel":"ver","criado_em":"2026-11-18T20:08:05.624Z","alterado_em":"2026-11-18T20:08:05.624Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":25,"usuario_id":3,"modulo_id":"orcamentos","submodulo_id":"*","nivel":"ver","criado_em":"2026-11-18T20:08:16.431Z","alterado_em":"2026-11-18T20:08:16.431Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":26,"usuario_id":3,"modulo_id":"projetos_complementares","submodulo_id":"*","nivel":"ver","criado_em":"2026-11-18T20:08:41.404Z","alterado_em":"2026-11-18T20:08:41.404Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":27,"usuario_id":3,"modulo_id":"producao","submodulo_id":"*","nivel":"ver","criado_em":"2026-11-18T20:08:50.155Z","alterado_em":"2026-11-18T20:08:50.155Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":28,"usuario_id":3,"modulo_id":"qualidade","submodulo_id":"*","nivel":"ver","criado_em":"2026-11-18T20:08:54.841Z","alterado_em":"2026-11-18T20:08:54.841Z","alterado_por":"araujo.felipe@urba.com.br"}
+]

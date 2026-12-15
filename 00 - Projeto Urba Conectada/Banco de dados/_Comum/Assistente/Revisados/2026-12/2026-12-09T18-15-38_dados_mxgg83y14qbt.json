@@ -1,0 +1,17 @@
+{
+  "id": "mxgg83y14qbt",
+  "quando": "2026-12-09T18:15:38.233Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R01 · 07/12/2026",
+  "tela": "apuracao",
+  "pagina": "modulos/apuracao/index.html",
+  "tipo": "dados",
+  "pergunta": "Atualize a base dashboard",
+  "entendeu": "base:base_atualizar",
+  "alvo": "",
+  "mes": ""
+}

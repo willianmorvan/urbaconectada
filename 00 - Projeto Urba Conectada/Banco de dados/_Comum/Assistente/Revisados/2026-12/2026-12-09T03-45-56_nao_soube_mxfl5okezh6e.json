@@ -1,0 +1,17 @@
+{
+  "id": "mxfl5okezh6e",
+  "quando": "2026-12-09T03:45:56.894Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R01 · 07/12/2026",
+  "tela": "gestao_projeto",
+  "pagina": "modulos/entregas/gestao-projeto.html",
+  "tipo": "nao_soube",
+  "pergunta": "o que temos pronto no sistema hoje",
+  "entendeu": "naoEntendi",
+  "alvo": "",
+  "resposta": "Ainda não sei responder isso. Anotei a pergunta para aprender depois.\nVocê sabe me explicar? Se souber, clique em “Vou explicar” e escreva: eu guardo para o Claude conferir."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "mxgg7mjxoih1",
+  "quando": "2026-12-09T18:15:15.693Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R01 · 07/12/2026",
+  "tela": "apuracao",
+  "pagina": "modulos/apuracao/index.html",
+  "tipo": "pedido",
+  "pergunta": "O que é cji3?",
+  "entendeu": "responder",
+  "alvo": "cji3",
+  "resposta": "CJI3: A CJI3 é o relatório do SAP com as despesas da obra já lançadas na contabilidade, pagas ou não. É o \"gasto\" (custo incorrido). Todo mês o analista extrai a CJI3 e classifica cada linha na apuração."
+}

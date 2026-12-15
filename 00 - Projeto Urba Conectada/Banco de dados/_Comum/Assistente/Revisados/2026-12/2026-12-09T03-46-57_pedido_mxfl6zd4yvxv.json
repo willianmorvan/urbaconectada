@@ -1,0 +1,17 @@
+{
+  "id": "mxfl6zd4yvxv",
+  "quando": "2026-12-09T03:46:57.544Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R01 · 07/12/2026",
+  "tela": "central_pc",
+  "pagina": "00 - Projeto Urba Conectada/Planejamento e Controle/index.html",
+  "tipo": "pedido",
+  "pergunta": "Abra p módulo de rateio backoffice",
+  "entendeu": "abrir",
+  "alvo": "rateio",
+  "resposta": "Vou abrir “Rateio Backoffice”."
+}

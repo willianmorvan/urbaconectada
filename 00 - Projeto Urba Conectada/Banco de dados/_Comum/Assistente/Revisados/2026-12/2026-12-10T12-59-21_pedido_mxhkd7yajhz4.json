@@ -1,0 +1,17 @@
+{
+  "id": "mxhkd7yajhz4",
+  "quando": "2026-12-10T12:59:21.346Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R02 · 09/12/2026",
+  "tela": "rateio",
+  "pagina": "modulos/rateio/index.html",
+  "tipo": "pedido",
+  "pergunta": "o que é Rateio?",
+  "entendeu": "responder",
+  "alvo": "rateio",
+  "resposta": "Rateio: Rateio é dividir entre as obras um custo que nasceu em um centro comum. Exemplo: o salário da equipe própria (MOP = mão de obra própria) e os centros backoffice. O total é dividido pelas obras conforme a regra do mês, e o saldo do centro precisa zerar."
+}

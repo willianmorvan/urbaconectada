@@ -1,0 +1,17 @@
+{
+  "id": "mxnb9u5k5xtu",
+  "quando": "2026-12-14T13:31:24.008Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R02 · 09/12/2026",
+  "tela": "rateio",
+  "pagina": "modulos/rateio/index.html",
+  "tipo": "pedido",
+  "pergunta": "Como funciona o rateio bake off",
+  "entendeu": "responder",
+  "alvo": "rateio",
+  "resposta": "Rateio: Rateio é dividir entre as obras um custo que nasceu em um centro comum. Exemplo: o salário da equipe própria (MOP = mão de obra própria) e os centros backoffice. O total é dividido pelas obras conforme a regra do mês, e o saldo do centro precisa zerar."
+}

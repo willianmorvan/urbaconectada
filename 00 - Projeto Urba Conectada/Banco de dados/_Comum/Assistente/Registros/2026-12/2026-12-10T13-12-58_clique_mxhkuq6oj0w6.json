@@ -1,0 +1,19 @@
+{
+  "id": "mxhkuq6oj0w6",
+  "quando": "2026-12-10T13:12:58.128Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R02 · 09/12/2026",
+  "tela": "inicio",
+  "pagina": "Planejamento e controle - Planejamento e Controle - Urba/00 - Projeto Urba Conectada/Produção Conectada.html",
+  "tipo": "clique",
+  "botao": "Abrir Rateio Backoffice",
+  "pergunta": "O que é o rateio bake Office",
+  "resposta": "Rateio: Rateio é dividir entre as obras um custo que nasceu em um centro comum. Exemplo: o salário da equipe própria (MOP = mão de obra própria) e os centros backoffice. O total é dividido pelas obras conforme a regra do mês, e o saldo do centro precisa zerar.",
+  "opcoes": [
+    "Abrir Rateio Backoffice"
+  ]
+}

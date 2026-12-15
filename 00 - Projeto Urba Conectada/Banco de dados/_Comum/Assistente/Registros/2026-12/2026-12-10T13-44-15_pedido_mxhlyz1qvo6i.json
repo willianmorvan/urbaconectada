@@ -1,0 +1,17 @@
+{
+  "id": "mxhlyz1qvo6i",
+  "quando": "2026-12-10T13:44:15.854Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R02 · 09/12/2026",
+  "tela": "base_dashboard",
+  "pagina": "modulos/painel/index.html",
+  "tipo": "pedido",
+  "pergunta": "Como funciona o módulo de a base atualização dashboard",
+  "entendeu": "responder",
+  "alvo": "painel_bi",
+  "resposta": "Painel Gestão de Obras (Power BI): O Painel Gestão de Obras (código URBENGPRD007) lê a base gerada pelos Gerenciais. Ele se atualiza automaticamente às 00:00 e às 13:00. Na Produção Conectada, a tela Atualização da Base do Dashboard gera a base oficial."
+}

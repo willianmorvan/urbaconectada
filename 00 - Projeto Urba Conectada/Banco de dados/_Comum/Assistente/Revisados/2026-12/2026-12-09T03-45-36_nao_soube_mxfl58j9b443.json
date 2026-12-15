@@ -1,0 +1,17 @@
+{
+  "id": "mxfl58j9b443",
+  "quando": "2026-12-09T03:45:36.117Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R01 · 07/12/2026",
+  "tela": "gestao_projeto",
+  "pagina": "modulos/entregas/gestao-projeto.html",
+  "tipo": "nao_soube",
+  "pergunta": "quantos módulos tem a central de planejamento",
+  "entendeu": "descrever",
+  "alvo": "central_pc",
+  "resposta": "Essa pergunta sobre “Central de Planejamento e Controle” eu ainda não sei responder: anotei para aprender. Se ajudar, eu abro a tela."
+}

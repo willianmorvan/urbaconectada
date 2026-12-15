@@ -1,0 +1,17 @@
+{
+  "id": "mxgge8tb4mox",
+  "quando": "2026-12-09T18:20:24.479Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R01 · 07/12/2026",
+  "tela": "central_pc",
+  "pagina": "00 - Projeto Urba Conectada/Planejamento e Controle/index.html",
+  "tipo": "pedido",
+  "pergunta": "Quando finaliza a obra de Esmeraldas",
+  "entendeu": "obra",
+  "alvo": "ESM",
+  "resposta": "Término de obra · Esmeraldas: O término de obra está previsto para 26/02/2027. A linha de base era 13/10/2026: 136 dias de atraso (vermelho).\nStatus de 04/12/2026 (5 dias de defasagem)."
+}

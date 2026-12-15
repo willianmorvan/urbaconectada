@@ -1,0 +1,13 @@
+[
+ {"id": "planejamento_controle", "nome": "Planejamento e Controle", "ordem": 1, "ativo": true, "criado_em": "2026-11-17T00:00:00.000Z", "alterado_em": "2026-11-17T00:00:00.000Z", "alterado_por": "carga inicial (via Claude)"},
+ {"id": "orcamentos", "nome": "Orçamentos", "ordem": 2, "ativo": true, "criado_em": "2026-11-17T00:00:00.000Z", "alterado_em": "2026-11-17T00:00:00.000Z", "alterado_por": "carga inicial (via Claude)"},
+ {"id": "projetos_complementares", "nome": "Projetos Complementares", "ordem": 3, "ativo": true, "criado_em": "2026-11-17T00:00:00.000Z", "alterado_em": "2026-11-17T00:00:00.000Z", "alterado_por": "carga inicial (via Claude)"},
+ {"id": "producao", "nome": "Produção", "ordem": 4, "ativo": true, "criado_em": "2026-11-17T00:00:00.000Z", "alterado_em": "2026-11-17T00:00:00.000Z", "alterado_por": "carga inicial (via Claude)"},
+ {"id": "qualidade", "nome": "Qualidade", "ordem": 5, "ativo": true, "criado_em": "2026-11-17T00:00:00.000Z", "alterado_em": "2026-11-17T00:00:00.000Z", "alterado_por": "carga inicial (via Claude)"},
+ {"id": "meio_ambiente", "nome": "Meio Ambiente", "ordem": 6, "ativo": true, "criado_em": "2026-11-17T00:00:00.000Z", "alterado_em": "2026-11-17T00:00:00.000Z", "alterado_por": "carga inicial (via Claude)"},
+ {"id": "assistencia_tecnica", "nome": "Assistência Técnica", "ordem": 7, "ativo": true, "criado_em": "2026-11-17T00:00:00.000Z", "alterado_em": "2026-11-17T00:00:00.000Z", "alterado_por": "carga inicial (via Claude)"},
+ {"id": "pre_obra", "nome": "Pré-obra", "ordem": 8, "ativo": true, "criado_em": "2026-11-17T00:00:00.000Z", "alterado_em": "2026-11-17T00:00:00.000Z", "alterado_por": "carga inicial (via Claude)"},
+ {"id": "pos_legal", "nome": "Pós-legal", "ordem": 9, "ativo": true, "criado_em": "2026-11-17T00:00:00.000Z", "alterado_em": "2026-11-17T00:00:00.000Z", "alterado_por": "carga inicial (via Claude)"},
+ {"id": "conexoes", "nome": "Conexões entre áreas", "ordem": 10, "ativo": true, "criado_em": "2026-11-17T00:00:00.000Z", "alterado_em": "2026-11-17T00:00:00.000Z", "alterado_por": "carga inicial (via Claude)"},
+ {"id": "sst", "nome": "SST - Segurança e Saúde do Trabalho", "ordem": 11, "ativo": true, "criado_em": "2026-11-23T00:00:00.000Z", "alterado_em": "2026-11-23T00:00:00.000Z", "alterado_por": "araujo.felipe (via Claude)"}
+]

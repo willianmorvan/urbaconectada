@@ -1,0 +1,15 @@
+{
+  "id": "mxhkv88hg94k",
+  "quando": "2026-12-10T13:13:21.521Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R02 · 09/12/2026",
+  "tela": "rateio",
+  "pagina": "modulos/rateio/index.html",
+  "tipo": "ensino",
+  "pergunta": "Conhecer o Rateio Backoffice, parte por parte",
+  "alvo": "e_rateio_conhecer"
+}

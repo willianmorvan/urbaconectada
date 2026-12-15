@@ -1,0 +1,17 @@
+{
+  "id": "mxhkgz4xen2g",
+  "quando": "2026-12-10T13:02:16.545Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R02 · 09/12/2026",
+  "tela": "rateio",
+  "pagina": "modulos/rateio/index.html",
+  "tipo": "pedido",
+  "pergunta": "o que é o produção conectada?",
+  "entendeu": "responder",
+  "alvo": "sobre",
+  "resposta": "Produção Conectada: A Produção Conectada reúne em uma única ferramenta as telas da diretoria de Produção da Urba: Planejamento e Controle, Produção, Pré-obra, Qualidade, SST, Meio Ambiente e outras. Os dados ficam na pasta da equipe no OneDrive."
+}

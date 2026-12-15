@@ -1,0 +1,18 @@
+{
+  "id": "mxhme1jut9il",
+  "quando": "2026-12-10T13:55:58.938Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R02 · 09/12/2026",
+  "tela": "inicio",
+  "pagina": "Planejamento e controle - Planejamento e Controle - Urba/00 - Projeto Urba Conectada/Produção Conectada.html",
+  "tipo": "dados",
+  "pergunta": "atualize para mim a base dashboard",
+  "entendeu": "base:base_atualizar",
+  "alvo": "",
+  "mes": "",
+  "resposta": "Atualizar a Base do Dashboard: Isso regrava a BaseDashboard_v2.xlsx que o Power BI lê (antes a tela guarda uma cópia da anterior). Leva cerca de 1 a 2 minutos.\nEu abro a tela da Base do Dashboard e aperto “Atualizar base” lá.\nPosso atualizar agora?"
+}

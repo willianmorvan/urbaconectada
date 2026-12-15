@@ -1,0 +1,4 @@
+[
+ {"id":1,"email":"araujo.felipe@urba.com.br","nome":"Felipe Araujo","perfil":"suporte","situacao":"ativo","senha_hash":"kt7DKf6GbJd4XQyNxn67qOIeB2QE01hyX9A56ex9j7U=","senha_sal":"4uIv3VIOhR3hAhw/I/9Xhw==","senha_iter":150000,"trocar_senha":false,"ultimo_acesso":"2026-11-17T17:44:21.921Z","criado_em":"2026-11-17T00:00:00.000Z","alterado_em":"2026-11-17T17:44:21.936Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":2,"email":"tales.freitas@urba.com.br","nome":"Tales Vitor","perfil":"admin_geral","situacao":"ativo","senha_hash":"e7jKTeabEKJpJfAtIT/uQZ3A1aA93ccxzAWf7/kRoeE=","senha_sal":"36KYrcyqYhqe+UsFbLoOTQ==","senha_iter":150000,"trocar_senha":false,"ultimo_acesso":"2026-11-18T13:46:35.749Z","criado_em":"2026-11-17T18:00:51.394Z","alterado_em":"2026-11-18T13:46:35.758Z","alterado_por":"tales.freitas@urba.com.br"}
+]

@@ -1,0 +1,17 @@
+{
+  "id": "mxfl5inpi751",
+  "quando": "2026-12-09T03:45:49.237Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R01 · 07/12/2026",
+  "tela": "gestao_projeto",
+  "pagina": "modulos/entregas/gestao-projeto.html",
+  "tipo": "nao_soube",
+  "pergunta": "quantos módulos tem a central de orçamentos",
+  "entendeu": "descrever",
+  "alvo": "orcamentos",
+  "resposta": "Essa pergunta sobre “Central de Orçamentos” eu ainda não sei responder: anotei para aprender. Se ajudar, eu abro a tela."
+}

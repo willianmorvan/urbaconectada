@@ -1,0 +1,17 @@
+{
+  "id": "mxn8hauefdjz",
+  "quando": "2026-12-14T12:13:13.382Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R02 · 09/12/2026",
+  "tela": "relatorio_fotografico",
+  "pagina": "modulos/relatorio-fotografico/index.html",
+  "tipo": "pedido",
+  "pergunta": "como que funciona o módulo de relatório fotográfico",
+  "entendeu": "responder",
+  "alvo": "uso_rf_etapas",
+  "resposta": "Relatório Fotográfico de Obra: as 8 etapas: Fotos, chuvas e evolução física de cada obra, mês a mês. Etapas:\n1) Obra e competência; 2) Dados do empreendimento (vêm do cadastro, só conferir);\n3) Chuvas do mês; 4) Evolução e fotos por disciplina;\n5) Visão geral da obra; 6) Fotos avulsas do mês (não entram no PDF, ficam como acervo);\n7) Conferir relatório (botão “Confirmo as informações”); 8) PDF e envio para análise.\nO rascunho é salvo e você continua do mesmo ponto depois."
+}

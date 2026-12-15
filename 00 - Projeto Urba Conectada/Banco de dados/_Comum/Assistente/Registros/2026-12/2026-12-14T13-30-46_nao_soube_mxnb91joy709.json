@@ -1,0 +1,17 @@
+{
+  "id": "mxnb91joy709",
+  "quando": "2026-12-14T13:30:46.932Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R02 · 09/12/2026",
+  "tela": "rateio",
+  "pagina": "modulos/rateio/index.html",
+  "tipo": "nao_soube",
+  "pergunta": "Como funciona o raiteo backofffice?",
+  "entendeu": "naoEntendi",
+  "alvo": "",
+  "resposta": "Ainda não sei responder isso. Anotei a pergunta para aprender depois.\nVocê sabe explicar? Se souber, clique em “Vou explicar” e escreva. Eu guardo para o Claude conferir."
+}

@@ -1,0 +1,7 @@
+[
+ {"id": 1, "chave": "dominios", "valor": "urba.com.br", "descricao": "E-mails aceitos no login (separar por vírgula)", "criado_em": "2026-11-17T00:00:00.000Z", "alterado_em": "2026-11-17T00:00:00.000Z", "alterado_por": "carga inicial (via Claude)"},
+ {"id": 2, "chave": "senha_minimo", "valor": 8, "descricao": "Tamanho mínimo da senha", "criado_em": "2026-11-17T00:00:00.000Z", "alterado_em": "2026-11-17T00:00:00.000Z", "alterado_por": "carga inicial (via Claude)"},
+ {"id": 3, "chave": "horas_sessao", "valor": 12, "descricao": "Horas que a pessoa fica conectada antes de pedir a senha de novo", "criado_em": "2026-11-17T00:00:00.000Z", "alterado_em": "2026-11-17T00:00:00.000Z", "alterado_por": "carga inicial (via Claude)"},
+ {"id": 4, "chave": "nivel_padrao", "valor": "ver", "descricao": "Nível que um módulo ou submódulo recebe ao ser marcado (ver = Só ver; editar = Pode trabalhar)", "criado_em": "2026-11-17T00:00:00.000Z", "alterado_em": "2026-11-17T00:00:00.000Z", "alterado_por": "carga inicial (via Claude)"},
+ {"id": 5, "chave": "senha_iteracoes", "valor": 150000, "descricao": "Voltas do PBKDF2-SHA256 para guardar o resumo da senha (não mexer)", "criado_em": "2026-11-17T00:00:00.000Z", "alterado_em": "2026-11-17T00:00:00.000Z", "alterado_por": "carga inicial (via Claude)"}
+]

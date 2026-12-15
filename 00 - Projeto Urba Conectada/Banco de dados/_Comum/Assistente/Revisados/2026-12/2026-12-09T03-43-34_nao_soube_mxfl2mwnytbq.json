@@ -1,0 +1,17 @@
+{
+  "id": "mxfl2mwnytbq",
+  "quando": "2026-12-09T03:43:34.775Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R01 · 07/12/2026",
+  "tela": "gestao_projeto",
+  "pagina": "modulos/entregas/gestao-projeto.html",
+  "tipo": "nao_soube",
+  "pergunta": "Como funciona essa conta das porcentagens do mandatório?",
+  "entendeu": "naoEntendi",
+  "alvo": "",
+  "resposta": "Ainda não sei responder isso. Anotei a pergunta para aprender depois.\nVocê sabe me explicar? Se souber, clique em “Vou explicar” e escreva: eu guardo para o Claude conferir."
+}

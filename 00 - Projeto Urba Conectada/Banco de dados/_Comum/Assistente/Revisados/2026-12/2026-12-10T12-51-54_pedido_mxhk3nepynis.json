@@ -1,0 +1,17 @@
+{
+  "id": "mxhk3nepynis",
+  "quando": "2026-12-10T12:51:54.817Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R02 · 09/12/2026",
+  "tela": "rateio",
+  "pagina": "modulos/rateio/index.html",
+  "tipo": "pedido",
+  "pergunta": "como o módulo de rateio bake Office funciona",
+  "entendeu": "responder",
+  "alvo": "rateio",
+  "resposta": ""
+}

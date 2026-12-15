@@ -1,0 +1,21 @@
+{
+  "id": "mxhklgshxj13",
+  "quando": "2026-12-10T13:05:46.049Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R02 · 09/12/2026",
+  "tela": "rateio",
+  "pagina": "modulos/rateio/index.html",
+  "tipo": "clique",
+  "botao": "Teste final com usuário",
+  "pergunta": "me mostre como esse módulo funciona",
+  "resposta": "Sei mostrar isso na tela: Achei estes passo a passo:\nQuer que eu mostre na tela? A tela escurece e eu acendo cada lugar, um de cada vez. Nada é gravado.",
+  "opcoes": [
+    "Teste final com usuário",
+    "Assistente explica como o módulo funciona quando a pessoa pergunta na própria tela (começando pelo Rateio Backoffice)",
+    "Não"
+  ]
+}

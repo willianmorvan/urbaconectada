@@ -1,0 +1,17 @@
+{
+  "id": "mxhkuddu1xan",
+  "quando": "2026-12-10T13:12:41.538Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R02 · 09/12/2026",
+  "tela": "inicio",
+  "pagina": "Planejamento e controle - Planejamento e Controle - Urba/00 - Projeto Urba Conectada/Produção Conectada.html",
+  "tipo": "pedido",
+  "pergunta": "O que é o rateio be coffee",
+  "entendeu": "responder",
+  "alvo": "rateio",
+  "resposta": "Rateio: Rateio é dividir entre as obras um custo que nasceu em um centro comum. Exemplo: o salário da equipe própria (MOP = mão de obra própria) e os centros backoffice. O total é dividido pelas obras conforme a regra do mês, e o saldo do centro precisa zerar."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "mxfl67ac48ko",
+  "quando": "2026-12-09T03:46:21.156Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R01 · 07/12/2026",
+  "tela": "central_pc",
+  "pagina": "00 - Projeto Urba Conectada/Planejamento e Controle/index.html",
+  "tipo": "nao_soube",
+  "pergunta": "O que é seja 3",
+  "entendeu": "naoEntendi",
+  "alvo": "",
+  "resposta": "Ainda não sei responder isso. Anotei a pergunta para aprender depois.\nVocê sabe me explicar? Se souber, clique em “Vou explicar” e escreva: eu guardo para o Claude conferir."
+}

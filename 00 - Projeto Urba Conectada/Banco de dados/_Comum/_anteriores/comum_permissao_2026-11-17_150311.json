@@ -1,0 +1,13 @@
+[
+ {"id":1,"usuario_id":2,"modulo_id":"*","submodulo_id":"*","nivel":"editar","criado_em":"2026-11-17T18:01:18.140Z","alterado_em":"2026-11-17T18:01:18.140Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":2,"usuario_id":2,"modulo_id":"planejamento_controle","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:01:18.140Z","alterado_em":"2026-11-17T18:01:18.140Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":3,"usuario_id":2,"modulo_id":"orcamentos","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:01:18.140Z","alterado_em":"2026-11-17T18:01:18.140Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":4,"usuario_id":2,"modulo_id":"projetos_complementares","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:01:18.140Z","alterado_em":"2026-11-17T18:01:18.140Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":5,"usuario_id":2,"modulo_id":"producao","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:01:18.140Z","alterado_em":"2026-11-17T18:01:18.140Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":6,"usuario_id":2,"modulo_id":"qualidade","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:01:18.140Z","alterado_em":"2026-11-17T18:01:18.140Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":7,"usuario_id":2,"modulo_id":"meio_ambiente","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:01:18.140Z","alterado_em":"2026-11-17T18:01:18.140Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":8,"usuario_id":2,"modulo_id":"assistencia_tecnica","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:01:18.140Z","alterado_em":"2026-11-17T18:01:18.140Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":9,"usuario_id":2,"modulo_id":"pre_obra","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:01:18.140Z","alterado_em":"2026-11-17T18:01:18.140Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":10,"usuario_id":2,"modulo_id":"pos_legal","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:01:18.140Z","alterado_em":"2026-11-17T18:01:18.140Z","alterado_por":"araujo.felipe@urba.com.br"},
+ {"id":11,"usuario_id":2,"modulo_id":"conexoes","submodulo_id":"*","nivel":"admin","criado_em":"2026-11-17T18:01:18.140Z","alterado_em":"2026-11-17T18:01:18.140Z","alterado_por":"araujo.felipe@urba.com.br"}
+]

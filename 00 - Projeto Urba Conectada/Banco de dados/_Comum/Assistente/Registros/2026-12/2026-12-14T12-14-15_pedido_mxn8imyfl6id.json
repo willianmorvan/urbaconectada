@@ -1,0 +1,17 @@
+{
+  "id": "mxn8imyfl6id",
+  "quando": "2026-12-14T12:14:15.735Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R02 · 09/12/2026",
+  "tela": "relatorio_fotografico",
+  "pagina": "modulos/relatorio-fotografico/index.html",
+  "tipo": "pedido",
+  "pergunta": "quando aperta enviar para análise o que que acontece",
+  "entendeu": "responder",
+  "alvo": "uso_rf_enviar",
+  "resposta": "Relatório Fotográfico: PDF e envio: Na etapa 8:\n1) “Gerar e visualizar PDF”: na janela, use Imprimir › Salvar como PDF.\n2) “Baixar acervo (ZIP)”: todas as fotos originais.\n3) “Enviar para análise” (só libera com as etapas preenchidas, relatório conferido e PDF gerado com o conteúdo atual).\nSe o navegador bloquear a janela do PDF, permita janelas deste site e tente de novo."
+}

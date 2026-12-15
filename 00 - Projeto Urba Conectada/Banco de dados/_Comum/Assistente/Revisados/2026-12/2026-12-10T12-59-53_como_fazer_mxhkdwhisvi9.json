@@ -1,0 +1,14 @@
+{
+  "id": "mxhkdwhisvi9",
+  "quando": "2026-12-10T12:59:53.142Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R02 · 09/12/2026",
+  "tela": "rateio",
+  "pagina": "modulos/rateio/index.html",
+  "tipo": "como_fazer",
+  "pergunta": "me mostre como fucniona o modulo"
+}

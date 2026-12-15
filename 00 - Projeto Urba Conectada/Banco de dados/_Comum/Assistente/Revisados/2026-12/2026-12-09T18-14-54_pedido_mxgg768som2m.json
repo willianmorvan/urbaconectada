@@ -1,0 +1,17 @@
+{
+  "id": "mxgg768som2m",
+  "quando": "2026-12-09T18:14:54.556Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R01 · 07/12/2026",
+  "tela": "inicio",
+  "pagina": "Planejamento e controle - Planejamento e Controle - Urba/00 - Projeto Urba Conectada/Produção Conectada.html",
+  "tipo": "pedido",
+  "pergunta": "abrir a apuração",
+  "entendeu": "abrir",
+  "alvo": "apuracao",
+  "resposta": "Vou abrir “Apuração de Custos”."
+}

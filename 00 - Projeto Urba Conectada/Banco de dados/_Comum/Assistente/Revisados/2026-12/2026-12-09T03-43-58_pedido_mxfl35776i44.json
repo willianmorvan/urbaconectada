@@ -1,0 +1,17 @@
+{
+  "id": "mxfl35776i44",
+  "quando": "2026-12-09T03:43:58.483Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R01 · 07/12/2026",
+  "tela": "gestao_projeto",
+  "pagina": "modulos/entregas/gestao-projeto.html",
+  "tipo": "pedido",
+  "pergunta": "O que você sabe fzer?",
+  "entendeu": "ajuda",
+  "alvo": "",
+  "resposta": "O que eu já sei fazer: • Abrir telas: “abrir a apuração”, “abre o rateio backoffice”, “quero ver o gerencial”, “voltar”.\n• Explicar termos: “o que é CJI3?”, “AMP e POC”, “como fecho o mês?”.\n• Dizer o nome da obra pela sigla: “o que significa SDA?”.\n• Dois pedidos de uma vez: “abre a apuração e me explica CJI3”.\n• Falar pelo microfone 🎤 e responder falando 🔈.\nO que eu não souber, eu anoto para aprender depois."
+}

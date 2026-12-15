@@ -1,0 +1,20 @@
+{
+  "id": "mxhmhbwa7ns9",
+  "quando": "2026-12-10T13:58:32.314Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R02 · 09/12/2026",
+  "tela": "base_dashboard",
+  "pagina": "modulos/painel/index.html",
+  "tipo": "clique",
+  "botao": "Abrir Rateio Backoffice",
+  "pergunta": "Como funciona o módulo de rateio backoffice",
+  "resposta": "Rateio Backoffice: como o módulo funciona: Todo mês, o custo dos centros de custo do backoffice (analistas, manutenção, SSMA, projetos, controle…) é repassado para as obras por uma nota de débito lançada no SAP. O módulo faz isso no lugar das planilhas (Calculadora Backoffice e Planilha ND):\n1) Lê a extração do SAP: quanto cada centro gastou no mês.\n2) Calculadora: define quanto cada obra recebe de cada centro (Operacional pelos lotes, Projetos, AT, SSMA e itens pontuais de valor fixo).\n3) Operação: monta a nota de débito no modelo da controladoria e a nota de resquícios (o que sobrou nos cent…",
+  "opcoes": [
+    "Mostrar na tela, parte por parte",
+    "Abrir Rateio Backoffice"
+  ]
+}

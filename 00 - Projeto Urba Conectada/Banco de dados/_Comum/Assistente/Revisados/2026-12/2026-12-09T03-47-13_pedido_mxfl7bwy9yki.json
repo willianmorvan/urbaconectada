@@ -1,0 +1,17 @@
+{
+  "id": "mxfl7bwy9yki",
+  "quando": "2026-12-09T03:47:13.810Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R01 · 07/12/2026",
+  "tela": "rateio",
+  "pagina": "modulos/rateio/index.html",
+  "tipo": "pedido",
+  "pergunta": "abra por favor o módulo de planejamento de controle",
+  "entendeu": "abrir",
+  "alvo": "central_pc",
+  "resposta": "Vou abrir “Central de Planejamento e Controle”."
+}

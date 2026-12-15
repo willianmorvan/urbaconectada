@@ -1,0 +1,17 @@
+{
+  "id": "mxhkdx1f1oku",
+  "quando": "2026-12-10T12:59:53.859Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R02 · 09/12/2026",
+  "tela": "rateio",
+  "pagina": "modulos/rateio/index.html",
+  "tipo": "nao_soube",
+  "pergunta": "me mostre como fucniona o modulo",
+  "entendeu": "naoEntendi",
+  "alvo": "",
+  "resposta": "Ainda não sei mostrar esse passo a passo na tela. Anotei o pedido: o Claude vai escrever o passo a passo e, da próxima vez, eu mostro."
+}

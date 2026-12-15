@@ -1,0 +1,17 @@
+{
+  "id": "mxggdx5qoa8e",
+  "quando": "2026-12-09T18:20:09.374Z",
+  "quem": {
+    "id": 1,
+    "nome": "Felipe Araujo",
+    "email": "araujo.felipe@urba.com.br"
+  },
+  "base": "R01 · 07/12/2026",
+  "tela": "central_pc",
+  "pagina": "00 - Projeto Urba Conectada/Planejamento e Controle/index.html",
+  "tipo": "dados",
+  "pergunta": "Quando acaba a obra do Botanique?",
+  "entendeu": "cronograma:cron_termino",
+  "alvo": "Esmeraldas",
+  "mes": ""
+}
