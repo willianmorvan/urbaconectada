@@ -1,0 +1,13 @@
+[
+ {"id": 1,  "disciplina": "TERRAPLENAGEM",         "ordem": 1,  "minimo_fotos": null, "ativa": true, "observacao": null, "criado_em": "2026-11-16", "alterado_em": "2026-11-16", "alterado_por": "araujo.felipe (via Claude)"},
+ {"id": 2,  "disciplina": "DRENAGEM PROFUNDA",     "ordem": 2,  "minimo_fotos": null, "ativa": true, "observacao": null, "criado_em": "2026-11-16", "alterado_em": "2026-11-16", "alterado_por": "araujo.felipe (via Claude)"},
+ {"id": 3,  "disciplina": "ESGOTO SANITÁRIO",      "ordem": 3,  "minimo_fotos": null, "ativa": true, "observacao": null, "criado_em": "2026-11-16", "alterado_em": "2026-11-16", "alterado_por": "araujo.felipe (via Claude)"},
+ {"id": 4,  "disciplina": "ABASTECIMENTO DE ÁGUA", "ordem": 4,  "minimo_fotos": null, "ativa": true, "observacao": null, "criado_em": "2026-11-16", "alterado_em": "2026-11-16", "alterado_por": "araujo.felipe (via Claude)"},
+ {"id": 5,  "disciplina": "PAVIMENTAÇÃO",          "ordem": 5,  "minimo_fotos": null, "ativa": true, "observacao": null, "criado_em": "2026-11-16", "alterado_em": "2026-11-16", "alterado_por": "araujo.felipe (via Claude)"},
+ {"id": 6,  "disciplina": "REDE ELÉTRICA",         "ordem": 6,  "minimo_fotos": null, "ativa": true, "observacao": null, "criado_em": "2026-11-16", "alterado_em": "2026-11-16", "alterado_por": "araujo.felipe (via Claude)"},
+ {"id": 7,  "disciplina": "OBRAS COMPLEMENTARES",  "ordem": 7,  "minimo_fotos": null, "ativa": true, "observacao": null, "criado_em": "2026-11-16", "alterado_em": "2026-11-16", "alterado_por": "araujo.felipe (via Claude)"},
+ {"id": 8,  "disciplina": "PRAÇAS",                "ordem": 8,  "minimo_fotos": null, "ativa": true, "observacao": null, "criado_em": "2026-11-16", "alterado_em": "2026-11-16", "alterado_por": "araujo.felipe (via Claude)"},
+ {"id": 9,  "disciplina": "ARBORIZAÇÃO URBANA",    "ordem": 9,  "minimo_fotos": null, "ativa": true, "observacao": null, "criado_em": "2026-11-16", "alterado_em": "2026-11-16", "alterado_por": "araujo.felipe (via Claude)"},
+ {"id": 10, "disciplina": "SINALIZAÇÃO",           "ordem": 10, "minimo_fotos": null, "ativa": true, "observacao": null, "criado_em": "2026-11-16", "alterado_em": "2026-11-16", "alterado_por": "araujo.felipe (via Claude)"},
+ {"id": 11, "disciplina": "ÁREAS EDIFICÁVEIS",     "ordem": 11, "minimo_fotos": null, "ativa": true, "observacao": null, "criado_em": "2026-11-16", "alterado_em": "2026-11-16", "alterado_por": "araujo.felipe (via Claude)"}
+]

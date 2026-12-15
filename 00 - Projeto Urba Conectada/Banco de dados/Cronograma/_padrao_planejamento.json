@@ -1,0 +1,42 @@
+{
+  "_leia": "Padrões da página Planejamento (Prazo da Obra). Mudar aqui muda a página, sem mexer no código. Nomes comparados sem acento, sem pontuação e sem diferença de maiúsculas.",
+  "titulo_relatorio": "Prazo da Obra",
+  "grupo_aprovacoes": {
+    "nome_padrao": "Aprovações · TVO e Habite-se",
+    "nomes_aceitos": [
+      "Aprovações · TVO e Habite-se",
+      "Aprovações TVO e Habite-se",
+      "TVO e Habite-se",
+      "TVOs e Habite-se",
+      "TVO & Habite-se",
+      "TVO"
+    ],
+    "aceitar_nomes_comecando_com": ["TVO", "Aprovações TVO"]
+  },
+  "farol": { "atencao_ate_dias": 30 },
+  "defasagem": { "atencao_acima_dias": 31, "alerta_acima_dias": 45 },
+  "contrato": {
+    "_leia": "Data de contrato do cliente: vem do Cadastro de Obras (aba dCRI, coluna Tvo Contrato Cliente), a mesma do Painel. nomes_no_cadastro liga o nome do cronograma ao do cadastro quando a página não acha sozinha (ex.: \"Five\": \"Five Funada\"). datas_manuais (aaaa-mm-dd) vale por cima do cadastro, para obra que não está lá.",
+    "tolerancia_dias": 180,
+    "pasta": "Dashboard Gestão de Obras",
+    "arquivo": "Cadastro de Obras.xlsx",
+    "aba": "dCRI",
+    "coluna_obra": "Empreendimento",
+    "coluna_data": "Tvo Contrato Cliente",
+    "nomes_no_cadastro": {},
+    "datas_manuais": {}
+  },
+  "ocultar_obras": {
+    "_leia": "Pastas que NÃO aparecem em Todas as obras. comecando_com: nome (da pasta ou da obra) que começa com isso, ex. EAP. nomes: nome exato. juntar_copias_com_data: se existirem 'Obra' e 'Obra - 20261117', mostra só a de status mais recente.",
+    "comecando_com": ["EAP"],
+    "nomes": [],
+    "juntar_copias_com_data": true
+  },
+  "pdf": { "linhas_caminho_critico": 10, "linhas_atrasos": 10, "linhas_documentos": 14 },
+  "amp": {
+    "_leia": "AMP: Dashboard Gestão de Obras › Curva das Obras › ano mais recente › arquivo do mês mais recente › esta aba. meses_ritmo = quantos meses entram na conta do ritmo real.",
+    "aba": "1. AMP (BI)",
+    "linha_cabecalho": 2,
+    "meses_ritmo": 3
+  }
+}
