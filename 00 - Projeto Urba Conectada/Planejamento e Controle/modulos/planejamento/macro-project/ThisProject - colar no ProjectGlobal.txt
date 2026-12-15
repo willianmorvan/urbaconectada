@@ -1,6 +1,0 @@
-' Cole estas 3 linhas no "ThisProject" do ProjectGlobal (Global.MPT).
-' Elas ligam a publicação automática sempre que o Project abrir.
-
-Private Sub Project_Open(ByVal pj As Project)
-    Iniciar_Publicador
-End Sub

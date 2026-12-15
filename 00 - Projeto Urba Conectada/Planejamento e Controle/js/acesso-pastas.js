@@ -499,3 +499,17 @@
     "Quando o Edge for fechado e aberto novamente, ele pede só um clique em \"Permitir\". Esse mesmo clique libera também a Pasta Pública e a Base de conhecimento, se você tiver conectado (o Edge mostra uma janela para cada pasta: clique no botão branco \"Permitir\" em todas)."
   ].join("\n");
 })();
+
+/* Exclusivo da cópia de demonstração. */
+(function(){
+ const P=window.UCPastas,D=window.UCDEMO;if(!P||!D)return;
+ P.temNavegador=true;P.situacao=async()=>{await D.ready;return 'ok';};
+ P.nomeGuardado=async()=> 'Base fictícia da demonstração';
+ P.conectar=async()=>{try{await D.ready;P.avisar();return '';}catch(e){return e.message;}};
+ P.permitir=async()=>{await D.ready;return 'ok';};
+ P.pasta=async chave=>{const cam=Array.isArray(chave)?chave:P.CAMINHOS[chave];return cam?D.folder(await D.ready,cam):null;};
+ P.situacaoX=async()=> 'nada';P.conectarX=async()=> 'Pastas externas desativadas na demonstração.';
+ P.permitirX=async()=> 'nada';P.pastaFora=async()=>null;
+ P.tutorial=()=>'<p style="font-weight:600;color:#195042">Demonstração: banco fictício no navegador, sem conexão ao OneDrive.</p>';
+ P.instrucoes=()=> 'Ambiente de demonstração. Nenhuma pasta corporativa deve ser conectada.';
+})();
