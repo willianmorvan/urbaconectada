@@ -41,7 +41,7 @@ RF.confirmar = (titulo, html, ok, opc) => new Promise(res => {
    fotos\obra_<obra>\<AAAA-MM>\<id>.<ext>  foto original, como foi enviada · <id>.json = dados da foto e miniatura
    parametros.json                         prazo, áreas revisoras e dispensas (aba Ajustes)
    ?teste=1 no endereço → tudo vai para a subpasta _teste (para o teste guiado não misturar com os relatórios de verdade). */
-const ARM = RF.arm = { raiz: null, teste: /[?&]teste=1/.test(location.search) };
+const ARM = RF.arm = { raiz: null, teste: !!window.UCDEMO || /[?&]teste=1/.test(location.search) };
 const dirDe = async (partes, criar) => { let h = ARM.raiz; for (const p of partes) h = await h.getDirectoryHandle(p, { create: !!criar }); return h; };
 const naoAchou = e => e && (e.name === 'NotFoundError' || e.name === 'TypeError' || e.name === 'NotFoundErr');
 async function lerArq(partes, nome) { try { const d = await dirDe(partes); return await (await d.getFileHandle(nome)).getFile(); } catch (e) { if (naoAchou(e)) return null; throw e; } }
@@ -335,7 +335,7 @@ async function passo1(A) {
     <div class="comp__meses" role="radiogroup" aria-label="Mês">${MESES.map((m, i) => `<button type="button" role="radio" data-mes="${i + 1}" title="${m}">${m.slice(0, 3)}</button>`).join('')}</div></div>
     <select id="selMes" hidden tabindex="-1">${MESES.map((m, i) => `<option value="${i + 1}" ${i + 1 === RF.s.mes ? 'selected' : ''}>${m}</option>`).join('')}</select><select id="selAno" hidden tabindex="-1">${[anoAt - 2, anoAt - 1, anoAt].map(a => `<option ${a === RF.s.ano ? 'selected' : ''}>${a}</option>`).join('')}</select></div></div>
   <div id="estado1"></div><div class="centro" id="acoes1"></div>
-  ${ARM.teste && ['engenheiro', 'gestor'].includes(RF.perfil()) ? `<div class="estado" style="margin-top:26px;border-style:dashed"><b>🧪 Atalho de teste</b> <small>(só no modo de teste, pasta _teste)</small><br><span style="font-size:13px">Cria o relatório do mês escolhido com chuva, notas e fotos de exemplo e abre direto na etapa que você quer testar:</span><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${[4, 5, 6, 7, 8].map(n => `<button class="btn peq" data-atalho="${n}">Preparar até a etapa ${n}</button>`).join('')}<button class="btn peq" data-atalho="9">Preparar relatório já enviado para análise</button></div></div>` : ''}
+  ${ARM.teste && ['engenheiro', 'gestor'].includes(RF.perfil()) ? `<div class="estado" style="margin-top:26px;border-style:dashed"><b>🧪 Atalho de teste</b> <small>(só no modo de teste, pasta _teste)</small><br><span style="font-size:13px">Cria o relatório do mês escolhido com chuva, notas e fotos de exemplo e abre direto na etapa que você quer testar:</span><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${[4, 5, 6, 7, 8].map(n => `<button class="btn peq" data-atalho="${n}">Preparar até a etapa ${n}</button>`).join('')}${window.UCDEMO ? '' : '<button class="btn peq" data-atalho="9">Preparar relatório já enviado para análise</button>'}</div></div>` : ''}
   <div class="rodape"><button class="btn" disabled data-nav>← Voltar</button><span class="salvo" id="salvo"></span><button class="btn pri" id="prox1" data-nav disabled>Próximo →</button></div></div>`;
   montarEscolha1();
   await atualizar1();
@@ -689,5 +689,5 @@ RF.iniciar = async function () {
   if (c !== 'ok') { $('#app').innerHTML = '<div class="cartao"><h2 class="tit">Não foi possível abrir a pasta dos relatórios</h2><p class="sub">Conecte a pasta da equipe na tela inicial da Produção Conectada e abra esta página novamente. (' + esc(String(c)) + ')</p></div>'; return; }
   await RF.carregarCfg(); RF.ajustarPerfis(); RF.s.aba = RF.casa(); await RF.carregarCadastro(); await render();
 };
-RF.iniciar();
+RF.iniciar().catch(e=>{ const a=$('#app'); if(a){a.style.display='';a.textContent='Não foi possível iniciar o relatório de demonstração: '+(e.message||e);} console.error(e); });
 })();

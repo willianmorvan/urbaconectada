@@ -250,19 +250,19 @@ RF.gestao.ajustes = async A => {
 };
 
 /* ---------- ATALHO DE TESTE (só na cópia de teste; sai antes de publicar) ---------- */
-RF.atalho = async n => { if (RF.preparando) return; RF.preparando = true; try { await atalho(n); if (n >= 9 && RF.s.rel) await RF.enviar(RF.s.rel, true); } finally { RF.preparando = false; } };
+RF.atalho = async n => { if (RF.preparando) return; RF.preparando = true; try { await atalho(n); if (n >= 9 && RF.s.rel && RF.s.rel.status === 'rascunho') await RF.enviar(RF.s.rel, true); } finally { RF.preparando = false; } };
 async function atalho(n) {
   const obraId = RF.s.obraId, comp = RF.s.ano + '-' + pad(RF.s.mes), obra = RF.obra(obraId);
   if (comp > RF.compHoje()) return RF.msg('Escolha o mês atual ou um mês anterior.', 'aviso');
   let rel = await RF.carregarRel(obraId, comp);
   // modo de teste: um relatório já enviado/aprovado desta obra e mês é trocado por um novo (o teste pode ser repetido)
-  if (rel && rel.status !== 'rascunho') rel = null;
+  if (rel && rel.status !== 'rascunho') { if(window.UCDEMO) { RF.msg('Já existe um relatório enviado para esta obra e mês. Escolha outra competência para criar um exemplo.', 'aviso'); return; } rel = null; }
   if (!rel) rel = RF.novoRel(obra, comp);
   const mk = (txt, cor) => new Promise(ok => { const c = document.createElement('canvas'); c.width = 960; c.height = 720; const x = c.getContext('2d'); x.fillStyle = cor; x.fillRect(0, 0, 960, 720); x.fillStyle = 'rgba(255,255,255,.9)'; x.font = 'bold 54px sans-serif'; x.fillText(txt, 50, 330); x.font = '30px sans-serif'; x.fillText(obra.nome + ' · ' + comp, 50, 390); c.toBlob(b => ok(new File([b], safe(txt) + '.jpg', { type: 'image/jpeg', lastModified: Date.now() })), 'image/jpeg', .8); });
   const cores = ['#2F6E5A', '#a0522d', '#3a6ea5', '#7a5c99', '#b8730e', '#5c7f3a'];
   RF.msg('Preparando o relatório de exemplo…');
   if (n >= 4) { rel.chuva = {}; for (let d = 1; d <= diasMes(comp); d++) { if (RF.diaFuturo(comp, d)) continue; rel.chuva[d] = d === 3 ? { m: 'f', t: 'm', n: 'b', mm: 18.5, just: '' } : { m: 'b', t: 'b', n: 'b', mm: 0, just: '' }; } }
-  if (n >= 5) { for (let i = 0; i < rel.disciplinas.length; i++) { const d = rel.disciplinas[i]; d.na = false; d.sem_atividade = false; d.pct = Math.min(100, 12 + i * 8); d.fotos = []; const q = i === 0 ? 2 : 1, fs = []; for (let k = 0; k < q; k++) fs.push(await mk(d.nome + ' ' + (k + 1), cores[(i + k) % cores.length])); const r = await RF.addFotos(rel, fs); r.ok.forEach((m, k) => d.fotos.push({ id: m.id, desc: 'Serviço de exemplo de ' + d.nome.toLowerCase() + ' (foto ' + (k + 1) + ')' })); } }
+  if (n >= 5) { rel.pct_obra = 42; for (let i = 0; i < rel.disciplinas.length; i++) { const d = rel.disciplinas[i]; d.na = false; d.sem_atividade = false; d.pct = Math.min(100, 12 + i * 8); d.fotos = []; const q = i === 0 ? 2 : 1, fs = []; for (let k = 0; k < q; k++) fs.push(await mk(d.nome + ' ' + (k + 1), cores[(i + k) % cores.length])); const r = await RF.addFotos(rel, fs); r.ok.forEach((m, k) => d.fotos.push({ id: m.id, desc: 'Serviço de exemplo de ' + d.nome.toLowerCase() + ' (foto ' + (k + 1) + ')' })); } }
   if (n >= 6) { const r = await RF.addFotos(rel, [await mk('Visão aérea', '#3a6ea5')]); rel.visao = r.ok.map(m => ({ id: m.id, desc: 'Visão geral da obra neste mês' })); }
   if (n >= 7) { const r = await RF.addFotos(rel, [await mk('Avulsa 1', '#555'), await mk('Avulsa 2', '#777')]); rel.avulsas = r.ok.map(m => ({ id: m.id })); rel.avulsas_ok = true; rel.sem_avulsas = false; }
   if (n >= 8) rel.conferido = { por: RF.quem(), em: iso(), sig: RF.assin(rel) };
