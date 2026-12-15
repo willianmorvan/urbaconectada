@@ -88,6 +88,19 @@
 .rf-acervo-drop{min-height:165px;padding:20px 16px;gap:8px}.rf-acervo-drop>span{max-width:530px;line-height:1.5}.rf-acervo-drop #rfAcervoEnvio{font-size:12px;color:#195042}.rf-acervo-drop #rfAcervoEnvio:empty{display:none}.rf-acervo-note{display:flex;align-items:center;gap:8px;font-size:12px;color:#687970;margin:12px 0}.rf-acervo-note svg{flex:none;color:#2c805f}
 .rf-acervo-galeria-top{display:flex;align-items:center;justify-content:space-between;margin:20px 0 10px;color:#195042}.rf-acervo-galeria-top small{color:#748379;font-size:12px}.rf-acervo-galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}.rf-acervo-foto{border:1px solid #e0e8e1;border-radius:9px;padding:5px;min-width:0;background:#fff}.rf-acervo-thumb{position:relative;background:#eff3ef;border-radius:6px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center}.rf-acervo-thumb img{width:100%;height:100%;object-fit:cover}.rf-acervo-thumb>span:not(.rf-acervo-pdf){font-size:11px;color:#748379}.rf-acervo-thumb button{position:absolute;right:5px;top:5px;border:0;border-radius:50%;width:25px;height:25px;background:#fff;color:#195042;font-size:18px;line-height:1;cursor:pointer}.rf-acervo-pdf{position:absolute;left:5px;bottom:5px;border-radius:5px;background:#195042;color:#fff;font-size:10px;padding:3px 5px}.rf-acervo-nome{padding:6px 2px 2px;font-size:11px;color:#52645a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rf-acervo-mais{text-align:center;margin:12px 0}.rf-acervo-foot{font-size:12px;color:#748379;margin:16px 0 0}
 @media(max-width:780px){.rf-acervo-resumo{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rf-acervo-kpi{padding:12px}.rf-acervo-kpi strong{font-size:24px}.rf-acervo-drop{min-height:145px}.rf-acervo-galeria{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}}
+
+.rf-envio-modal{box-sizing:border-box;width:min(410px,calc(100% - 32px));max-width:410px;border:1px solid #dbe5de;border-radius:16px;padding:30px 28px 24px;background:#fff;color:#195042;text-align:center;box-shadow:0 20px 65px #102c2350;margin:auto;overflow:hidden}
+.rf-envio-modal::backdrop{background:rgba(14,40,31,.52);backdrop-filter:blur(2px)}
+.rf-envio-spinner{width:38px;height:38px;margin:0 auto 16px;border:4px solid #e2ebe5;border-top-color:#F0A202;border-radius:50%;animation:rf-envio-spin .85s linear infinite;box-sizing:border-box}
+@keyframes rf-envio-spin{to{transform:rotate(360deg)}}
+.rf-envio-modal h3{font-size:21px;font-weight:700;margin:0 0 8px;color:#195042}
+#rfEnvioStatus{font-size:13px;min-height:20px;color:#66796e;margin:0 0 20px}
+.rf-envio-linha{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#66796e;margin-bottom:7px}
+.rf-envio-linha b{font-size:14px;color:#195042;font-variant-numeric:tabular-nums}
+.rf-envio-modal progress{display:block;width:100%;height:10px;border:0;border-radius:10px;overflow:hidden;appearance:none;background:#e6ede8;accent-color:#2c805f}
+.rf-envio-modal progress::-webkit-progress-bar{background:#e6ede8;border-radius:10px}.rf-envio-modal progress::-webkit-progress-value{background:#2c805f;border-radius:10px;transition:width .12s}.rf-envio-modal progress::-moz-progress-bar{background:#2c805f;border-radius:10px}
+#rfEnvioAviso{font-size:11px;color:#748379;margin:17px 0 0;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.rf-envio-spinner{animation:none}.rf-envio-modal progress::-webkit-progress-value{transition:none}}
 </style>
 </head>
 <body>
@@ -112,7 +125,7 @@
 <footer class="rodape-u"><span>PRODUÇÃO CONECTADA · Produção · Relatório Fotográfico de Obra · Uso interno</span><a class="mrv" href="https://www.mrv.com.br" target="_blank" rel="noopener" title="Site da MRV"><img src="../../../Planejamento%20e%20Controle/assets/mrv-co-branco.svg" alt="MRV&amp;CO"></a></footer>
 <script src="../../../Planejamento%20e%20Controle/js/acesso-pastas-demo-v2.js"></script><script src="../../../Planejamento%20e%20Controle/js/acesso-login.js"></script>
 <script src="../../../Planejamento%20e%20Controle/js/pre-carregar.js"></script>
-<script src="js/rf-demonstracao-v24.js"></script>
+<script src="js/rf-demonstracao-v25.js"></script>
 <script src="js/rf-gestao-demonstracao-v24.js"></script>
 </body>
 </html>
