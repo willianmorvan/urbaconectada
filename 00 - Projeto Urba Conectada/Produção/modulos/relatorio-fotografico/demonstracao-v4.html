@@ -31,6 +31,15 @@
 .rf-chuva-leitura input:disabled{border-color:transparent;cursor:default;background:transparent}
 .rf-chuva-chave i{display:inline-block!important;box-sizing:border-box;width:10px!important;height:10px!important;min-width:10px!important;min-height:10px!important;padding:0!important;margin:0!important;flex:0 0 10px}
 @media(max-width:540px){.rf-chuva-leitura input{padding:4px 1px;min-height:30px}.rf-chuva-leitura input::placeholder{font-size:9px}}
+
+/* Calendário de chuvas compacto, com gráfico sempre aberto. */
+.rf-chuva-cab{margin-bottom:9px}.rf-chuva-cab .sub{margin:3px 0 0;font-size:13px}.rf-chuva-total strong{font-size:23px}.rf-chuva-total small{font-size:11px}
+.rf-chuva-grid{gap:4px}.rf-chuva-semana{padding:2px;font-size:11px}.rf-chuva-dia{min-height:40px;padding:4px 7px;gap:6px}.rf-chuva-leitura input{min-height:27px;padding:3px 4px;font-size:15px}.rf-chuva-leitura input::placeholder{font-size:10px}.rf-chuva-rod{margin:7px 0;gap:10px;font-size:11px}
+.rf-chuva-grafico{margin-top:8px;padding-top:7px}.rf-chuva-grafico-tit{font-size:12px;color:#195042;font-weight:600}.rf-chuva-grafico svg{width:100%;max-width:none;max-height:102px;display:block;margin:3px auto 0}
+.cartao:has(.rf-chuva-cab) .etapa-kicker{margin-top:10px}.cartao:has(.rf-chuva-cab) .rodape{margin-top:12px}
+@media(min-width:901px){.cartao:has(.rf-chuva-cab){padding-top:16px}.rf-chuva-dia{min-height:39px}}
+@media(max-width:900px){.rf-chuva-dia{min-height:44px;padding:3px 4px;gap:2px}.rf-chuva-leitura input{min-height:24px;padding:2px}.rf-chuva-grafico svg{max-height:none}}
+@media(max-width:540px){.rf-chuva-dia{min-height:42px;padding:3px 2px}.rf-chuva-leitura input{font-size:12px;padding:2px 0}.rf-chuva-leitura input::placeholder{font-size:9px}.rf-chuva-total strong{font-size:19px}}
 </style>
 </head>
 <body>
@@ -55,7 +64,7 @@
 <footer class="rodape-u"><span>PRODUÇÃO CONECTADA · Produção · Relatório Fotográfico de Obra · Uso interno</span><a class="mrv" href="https://www.mrv.com.br" target="_blank" rel="noopener" title="Site da MRV"><img src="../../../Planejamento%20e%20Controle/assets/mrv-co-branco.svg" alt="MRV&amp;CO"></a></footer>
 <script src="../../../Planejamento%20e%20Controle/js/acesso-pastas-demo-v2.js"></script><script src="../../../Planejamento%20e%20Controle/js/acesso-login.js"></script>
 <script src="../../../Planejamento%20e%20Controle/js/pre-carregar.js"></script>
-<script src="js/rf-demonstracao-v13.js"></script>
-<script src="js/rf-gestao-demonstracao-v12b.js"></script>
+<script src="js/rf-demonstracao-v14.js"></script>
+<script src="js/rf-gestao-demonstracao-v14.js"></script>
 </body>
 </html>
