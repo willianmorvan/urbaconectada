@@ -1,0 +1,14 @@
+.rf-git-barra{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:10px;color:#d5eee4;font-size:12px}
+.rf-git-barra .aviso{color:#ffe4b5}
+.rf-git-barra button{font:inherit;font-weight:600;border:1px solid #ffffff5e;border-radius:20px;padding:4px 11px;color:white;background:#ffffff0e;cursor:pointer}
+.rf-git-barra button:is(:hover,:focus-visible){background:#ffffff23;border-color:#fff}
+.hero-rf.compacto .rf-git-barra{display:none}
+.rf-git-dialogo{box-sizing:border-box;color:#1a4c3e;max-width:min(490px,94vw);font:15px/1.45 "Segoe UI",sans-serif;border:0;border-top:4px solid #f39530;border-radius:15px;padding:22px 24px;box-shadow:0 8px 44px #08251d47}
+.rf-git-dialogo::backdrop{background:#0a372e69}
+.rf-git-dialogo h3{font-size:18px;margin:0}
+.rf-git-dialogo a{color:#1b624f;font-weight:600}
+.rf-git-dialogo label{display:block;font-weight:600}
+.rf-git-dialogo input{box-sizing:border-box;width:100%;margin-top:5px;padding:10px 12px;font:inherit;border:1px solid #99b2a8;border-radius:9px}
+.rf-git-dialogo .rf-git-dica,.rf-git-dialogo small{font-size:13px;color:#50665c}
+.rf-git-dialogo div{display:flex;gap:8px;justify-content:end}
+.rf-git-dialogo progress{display:block;width:100%;accent-color:#19614b;margin-bottom:8px}
