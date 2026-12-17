@@ -1,0 +1,448 @@
+{
+ "id": "900001_2026-11",
+ "rascunho_uid": "2b1d8cee-500e-46ae-b807-cc2596291f65",
+ "obra_id": 900001,
+ "obra_nome": "Obra Demonstração A",
+ "competencia": "2026-11",
+ "status": "rascunho",
+ "etapa": 9,
+ "etapa_max": 9,
+ "fluxo_etapas": 9,
+ "catalogo_disciplinas": 1,
+ "rev": 53,
+ "versao_atual": null,
+ "chuva": {
+  "1": {
+   "mm": 50,
+   "zero_automatico": false
+  },
+  "2": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "3": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "4": {
+   "mm": 200,
+   "zero_automatico": false
+  },
+  "5": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "6": {
+   "mm": 50,
+   "zero_automatico": false
+  },
+  "7": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "8": {
+   "mm": 30,
+   "zero_automatico": false
+  },
+  "9": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "10": {
+   "mm": 80,
+   "zero_automatico": false
+  },
+  "11": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "12": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "13": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "14": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "15": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "16": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "17": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "18": {
+   "mm": 120,
+   "zero_automatico": false
+  },
+  "19": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "20": {
+   "mm": 160,
+   "zero_automatico": false
+  },
+  "21": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "22": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "23": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "24": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "25": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "26": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "27": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "28": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "29": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "30": {
+   "mm": 66,
+   "zero_automatico": false
+  }
+ },
+ "disciplinas": [
+  {
+   "id": "d7",
+   "nome": "Canteiro de obras",
+   "extra": false,
+   "minimo": 1,
+   "pct": 100,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": [
+    {
+     "id": "f_900001_2026-11_mxs0an694clzj",
+     "desc": "ESCAVAÇÃO"
+    },
+    {
+     "id": "f_900001_2026-11_mxs0atynh6vdp",
+     "desc": "ESCAVAÇÃO"
+    },
+    {
+     "id": "f_900001_2026-11_mxs0au7xsi2g2",
+     "desc": "ESCAVAÇÃO"
+    }
+   ]
+  },
+  {
+   "id": "d1",
+   "nome": "Terraplenagem",
+   "extra": false,
+   "minimo": 1,
+   "pct": 60,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d2",
+   "nome": "Drenagem profunda",
+   "extra": false,
+   "minimo": 1,
+   "pct": 40,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d4",
+   "nome": "Abastecimento de água",
+   "extra": false,
+   "minimo": 1,
+   "pct": 40,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d3",
+   "nome": "Esgotamento sanitário",
+   "extra": false,
+   "minimo": 1,
+   "pct": 40,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": [
+    {
+     "id": "f_900001_2026-11_mxs0b9xfjd5ql",
+     "desc": "PV DE ESGOTO"
+    },
+    {
+     "id": "f_900001_2026-11_mxs0ba3gmu7b5",
+     "desc": "PV DE ESGOTO"
+    },
+    {
+     "id": "f_900001_2026-11_mxs0ba98p1a9f",
+     "desc": "PV DE ESGOTO"
+    },
+    {
+     "id": "f_900001_2026-11_mxs0baefh90ae",
+     "desc": "PV DE ESGOTO"
+    }
+   ]
+  },
+  {
+   "id": "d8",
+   "nome": "Drenagem superficial",
+   "extra": false,
+   "minimo": 1,
+   "pct": 35,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": [
+    {
+     "id": "f_900001_2026-11_mxs0c3okqruu7",
+     "desc": "BOCA DE LOBO"
+    },
+    {
+     "id": "f_900001_2026-11_mxs0c66aj9n4c",
+     "desc": "BOCA DE LOBO"
+    },
+    {
+     "id": "f_900001_2026-11_mxs0c7zf3soqn",
+     "desc": "BOCA DE LOBO"
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "nome": "Pavimentação",
+   "extra": false,
+   "minimo": 1,
+   "pct": 30,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d9",
+   "nome": "Obras complementares",
+   "extra": false,
+   "minimo": 1,
+   "pct": 60,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": [
+    {
+     "id": "f_900001_2026-11_mxs0dgjbrpei5",
+     "desc": "PASSEIOS"
+    },
+    {
+     "id": "f_900001_2026-11_mxs0dgr5fqzho",
+     "desc": "PASSEIOS"
+    },
+    {
+     "id": "f_900001_2026-11_mxs0dgwyjo7ui",
+     "desc": "PASSEIOS"
+    },
+    {
+     "id": "f_900001_2026-11_mxs0dh6ck4hv0",
+     "desc": "PASSEIOS"
+    }
+   ]
+  },
+  {
+   "id": "d10",
+   "nome": "Áreas edificáveis",
+   "extra": false,
+   "minimo": 1,
+   "pct": 5,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d6",
+   "nome": "Rede elétrica",
+   "extra": false,
+   "minimo": 1,
+   "pct": 0,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d11",
+   "nome": "Arborização urbana",
+   "extra": false,
+   "minimo": 1,
+   "pct": 0,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d12",
+   "nome": "Obra de lançamento",
+   "extra": false,
+   "minimo": 1,
+   "pct": 100,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": []
+  }
+ ],
+ "visao": [
+  {
+   "id": "f_900001_2026-11_mxs0dw2odgw6f",
+   "desc": "VISÃO GERAL DA OBRA"
+  },
+  {
+   "id": "f_900001_2026-11_mxs0e47y0z5ab",
+   "desc": "VISTA COMPLEMENTAR DA OBRA"
+  }
+ ],
+ "visao_excecao": "",
+ "avulsas": [
+  {
+   "id": "f_900001_2026-11_mxs0an694clzj"
+  },
+  {
+   "id": "f_900001_2026-11_mxs0au7xsi2g2"
+  },
+  {
+   "id": "f_900001_2026-11_mxs0eis0agupt"
+  },
+  {
+   "id": "f_900001_2026-11_mxs0ba98p1a9f"
+  },
+  {
+   "id": "f_900001_2026-11_mxs0baefh90ae"
+  },
+  {
+   "id": "f_900001_2026-11_mxs0c3okqruu7"
+  },
+  {
+   "id": "f_900001_2026-11_mxs0dgjbrpei5"
+  },
+  {
+   "id": "f_900001_2026-11_mxs0dgr5fqzho"
+  },
+  {
+   "id": "f_900001_2026-11_mxs0dgwyjo7ui"
+  },
+  {
+   "id": "f_900001_2026-11_mxs0dh6ck4hv0"
+  },
+  {
+   "id": "f_900001_2026-11_mxs0atynh6vdp"
+  },
+  {
+   "id": "f_900001_2026-11_mxs0ejnjzap7q"
+  },
+  {
+   "id": "f_900001_2026-11_mxs0ejxsurqtw"
+  },
+  {
+   "id": "f_900001_2026-11_mxs0e47y0z5ab"
+  },
+  {
+   "id": "f_900001_2026-11_mxs0ek7wjab6m"
+  }
+ ],
+ "avulsas_ok": false,
+ "sem_avulsas": false,
+ "conferido": {
+  "por": "Usuário Demonstração · Engenheiro da obra",
+  "em": "2026-12-17T17:26:04",
+  "sig": "[{\"1\":{\"mm\":50,\"zero_automatico\":false},\"2\":{\"mm\":0,\"zero_automatico\":true},\"3\":{\"mm\":0,\"zero_automatico\":true},\"4\":{\"mm\":200,\"zero_automatico\":false},\"5\":{\"mm\":0,\"zero_automatico\":true},\"6\":{\"mm\":50,\"zero_automatico\":false},\"7\":{\"mm\":0,\"zero_automatico\":true},\"8\":{\"mm\":30,\"zero_automatico\":false},\"9\":{\"mm\":0,\"zero_automatico\":true},\"10\":{\"mm\":80,\"zero_automatico\":false},\"11\":{\"mm\":0,\"zero_automatico\":true},\"12\":{\"mm\":0,\"zero_automatico\":true},\"13\":{\"mm\":0,\"zero_automatico\":true},\"14\":{\"mm\":0,\"zero_automatico\":true},\"15\":{\"mm\":0,\"zero_automatico\":true},\"16\":{\"mm\":0,\"zero_automatico\":true},\"17\":{\"mm\":0,\"zero_automatico\":true},\"18\":{\"mm\":120,\"zero_automatico\":false},\"19\":{\"mm\":0,\"zero_automatico\":true},\"20\":{\"mm\":160,\"zero_automatico\":false},\"21\":{\"mm\":0,\"zero_automatico\":true},\"22\":{\"mm\":0,\"zero_automatico\":true},\"23\":{\"mm\":0,\"zero_automatico\":true},\"24\":{\"mm\":0,\"zero_automatico\":true},\"25\":{\"mm\":0,\"zero_automatico\":true},\"26\":{\"mm\":0,\"zero_automatico\":true},\"27\":{\"mm\":0,\"zero_automatico\":true},\"28\":{\"mm\":0,\"zero_automatico\":true},\"29\":{\"mm\":0,\"zero_automatico\":true},\"30\":{\"mm\":66,\"zero_automatico\":false}},[{\"id\":\"d7\",\"nome\":\"Canteiro de obras\",\"extra\":false,\"minimo\":1,\"pct\":100,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[{\"id\":\"f_900001_2026-11_mxs0an694clzj\",\"desc\":\"ESCAVAÇÃO\"},{\"id\":\"f_900001_2026-11_mxs0atynh6vdp\",\"desc\":\"ESCAVAÇÃO\"},{\"id\":\"f_900001_2026-11_mxs0au7xsi2g2\",\"desc\":\"ESCAVAÇÃO\"}]},{\"id\":\"d1\",\"nome\":\"Terraplenagem\",\"extra\":false,\"minimo\":1,\"pct\":60,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d2\",\"nome\":\"Drenagem profunda\",\"extra\":false,\"minimo\":1,\"pct\":40,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d4\",\"nome\":\"Abastecimento de água\",\"extra\":false,\"minimo\":1,\"pct\":40,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d3\",\"nome\":\"Esgotamento sanitário\",\"extra\":false,\"minimo\":1,\"pct\":40,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[{\"id\":\"f_900001_2026-11_mxs0b9xfjd5ql\",\"desc\":\"PV DE ESGOTO\"},{\"id\":\"f_900001_2026-11_mxs0ba3gmu7b5\",\"desc\":\"PV DE ESGOTO\"},{\"id\":\"f_900001_2026-11_mxs0ba98p1a9f\",\"desc\":\"PV DE ESGOTO\"},{\"id\":\"f_900001_2026-11_mxs0baefh90ae\",\"desc\":\"PV DE ESGOTO\"}]},{\"id\":\"d8\",\"nome\":\"Drenagem superficial\",\"extra\":false,\"minimo\":1,\"pct\":35,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[{\"id\":\"f_900001_2026-11_mxs0c3okqruu7\",\"desc\":\"BOCA DE LOBO\"},{\"id\":\"f_900001_2026-11_mxs0c66aj9n4c\",\"desc\":\"BOCA DE LOBO\"},{\"id\":\"f_900001_2026-11_mxs0c7zf3soqn\",\"desc\":\"BOCA DE LOBO\"}]},{\"id\":\"d5\",\"nome\":\"Pavimentação\",\"extra\":false,\"minimo\":1,\"pct\":30,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d9\",\"nome\":\"Obras complementares\",\"extra\":false,\"minimo\":1,\"pct\":60,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[{\"id\":\"f_900001_2026-11_mxs0dgjbrpei5\",\"desc\":\"PASSEIOS\"},{\"id\":\"f_900001_2026-11_mxs0dgr5fqzho\",\"desc\":\"PASSEIOS\"},{\"id\":\"f_900001_2026-11_mxs0dgwyjo7ui\",\"desc\":\"PASSEIOS\"},{\"id\":\"f_900001_2026-11_mxs0dh6ck4hv0\",\"desc\":\"PASSEIOS\"}]},{\"id\":\"d10\",\"nome\":\"Áreas edificáveis\",\"extra\":false,\"minimo\":1,\"pct\":5,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d6\",\"nome\":\"Rede elétrica\",\"extra\":false,\"minimo\":1,\"pct\":0,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d11\",\"nome\":\"Arborização urbana\",\"extra\":false,\"minimo\":1,\"pct\":0,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d12\",\"nome\":\"Obra de lançamento\",\"extra\":false,\"minimo\":1,\"pct\":100,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]}],[{\"id\":\"f_900001_2026-11_mxs0dw2odgw6f\",\"desc\":\"VISÃO GERAL DA OBRA\"},{\"id\":\"f_900001_2026-11_mxs0e47y0z5ab\",\"desc\":\"VISTA COMPLEMENTAR DA OBRA\"}],\"\",[{\"id\":\"f_900001_2026-11_mxs0an694clzj\"},{\"id\":\"f_900001_2026-11_mxs0au7xsi2g2\"},{\"id\":\"f_900001_2026-11_mxs0eis0agupt\"},{\"id\":\"f_900001_2026-11_mxs0ba98p1a9f\"},{\"id\":\"f_900001_2026-11_mxs0baefh90ae\"},{\"id\":\"f_900001_2026-11_mxs0c3okqruu7\"},{\"id\":\"f_900001_2026-11_mxs0dgjbrpei5\"},{\"id\":\"f_900001_2026-11_mxs0dgr5fqzho\"},{\"id\":\"f_900001_2026-11_mxs0dgwyjo7ui\"},{\"id\":\"f_900001_2026-11_mxs0dh6ck4hv0\"},{\"id\":\"f_900001_2026-11_mxs0atynh6vdp\"},{\"id\":\"f_900001_2026-11_mxs0ejnjzap7q\"},{\"id\":\"f_900001_2026-11_mxs0ejxsurqtw\"},{\"id\":\"f_900001_2026-11_mxs0e47y0z5ab\"},{\"id\":\"f_900001_2026-11_mxs0ek7wjab6m\"}],false,false]"
+ },
+ "pdf": null,
+ "devolutiva": [],
+ "prazo_inicial": "2026-12-10",
+ "criado_em": "2026-12-14T23:35:34",
+ "alterado_em": "2026-12-17T17:26:06",
+ "alterado_por": "Usuário Demonstração · Engenheiro da obra",
+ "versao": "R00",
+ "enviado_em": "2026-12-17T17:29:34",
+ "enviado_por": "Usuário Demonstração · Engenheiro da obra",
+ "dados_fixos": [
+  {
+   "k": "Cidade / UF",
+   "v": "Uberaba / MG",
+   "ob": 1
+  },
+  {
+   "k": "Tipo",
+   "v": "Loteamento aberto",
+   "ob": 1
+  },
+  {
+   "k": "Quantidade de lotes",
+   "v": "320",
+   "ob": 1
+  },
+  {
+   "k": "Área total (m²)",
+   "v": "160.000",
+   "ob": 1
+  },
+  {
+   "k": "Área útil (m²)",
+   "v": "89.600",
+   "ob": 1
+  },
+  {
+   "k": "Extensão viária (m)",
+   "v": "3.520",
+   "ob": 0
+  }
+ ]
+}
