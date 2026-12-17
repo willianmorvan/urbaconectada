@@ -1,0 +1,359 @@
+{
+ "id": "900001_2026-12",
+ "rascunho_uid": "2f896911-db41-4c38-9474-c8950df57105",
+ "obra_id": 900001,
+ "obra_nome": "Obra Demonstração A",
+ "competencia": "2026-12",
+ "status": "rascunho",
+ "etapa": 9,
+ "etapa_max": 9,
+ "fluxo_etapas": 9,
+ "catalogo_disciplinas": 1,
+ "rev": 51,
+ "versao_atual": null,
+ "chuva": {
+  "1": {
+   "mm": 33,
+   "zero_automatico": false
+  },
+  "2": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "3": {
+   "mm": 55,
+   "zero_automatico": false
+  },
+  "4": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "5": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "6": {
+   "mm": 22,
+   "zero_automatico": false
+  },
+  "7": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "8": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "9": {
+   "mm": 99,
+   "zero_automatico": false
+  },
+  "10": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "11": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "12": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "13": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "14": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "15": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "16": {
+   "mm": 150,
+   "zero_automatico": false
+  },
+  "17": {
+   "mm": 80,
+   "zero_automatico": false
+  }
+ },
+ "disciplinas": [
+  {
+   "id": "d7",
+   "nome": "Canteiro de obras",
+   "extra": false,
+   "minimo": 1,
+   "pct": 100,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d1",
+   "nome": "Terraplenagem",
+   "extra": false,
+   "minimo": 1,
+   "pct": 65,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": [
+    {
+     "id": "f_900001_2026-12_mxs0srvpjieez",
+     "desc": "REGULARIZAÇÃO DAS QUADRAS"
+    },
+    {
+     "id": "f_900001_2026-12_mxs0srwimyfu1",
+     "desc": "REGULARIZAÇÃO DAS QUADRAS"
+    },
+    {
+     "id": "f_900001_2026-12_mxs0srxfdn2fg",
+     "desc": "REGULARIZAÇÃO DAS QUADRAS"
+    },
+    {
+     "id": "f_900001_2026-12_mxs0sry7qej7q",
+     "desc": "REGULARIZAÇÃO DAS QUADRAS"
+    },
+    {
+     "id": "f_900001_2026-12_mxs0sryxiv90m",
+     "desc": "REGULARIZAÇÃO DAS QUADRAS"
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "nome": "Drenagem profunda",
+   "extra": false,
+   "minimo": 1,
+   "pct": 50,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d4",
+   "nome": "Abastecimento de água",
+   "extra": false,
+   "minimo": 1,
+   "pct": 50,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d3",
+   "nome": "Esgotamento sanitário",
+   "extra": false,
+   "minimo": 1,
+   "pct": 50,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d8",
+   "nome": "Drenagem superficial",
+   "extra": false,
+   "minimo": 1,
+   "pct": 40,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d5",
+   "nome": "Pavimentação",
+   "extra": false,
+   "minimo": 1,
+   "pct": 35,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d9",
+   "nome": "Obras complementares",
+   "extra": false,
+   "minimo": 1,
+   "pct": 70,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": [
+    {
+     "id": "f_900001_2026-12_mxs0tayl7vf16",
+     "desc": "EXECUÇÃO DOS PASSEIOS"
+    },
+    {
+     "id": "f_900001_2026-12_mxs0tazdf1tys",
+     "desc": "EXECUÇÃO DOS PASSEIOS"
+    },
+    {
+     "id": "f_900001_2026-12_mxs0tb04qdciu",
+     "desc": "EXECUÇÃO DOS PASSEIOS"
+    },
+    {
+     "id": "f_900001_2026-12_mxs0tb0xyvi3n",
+     "desc": "EXECUÇÃO DOS PASSEIOS"
+    }
+   ]
+  },
+  {
+   "id": "d10",
+   "nome": "Áreas edificáveis",
+   "extra": false,
+   "minimo": 1,
+   "pct": 5,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d6",
+   "nome": "Rede elétrica",
+   "extra": false,
+   "minimo": 1,
+   "pct": 0,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d11",
+   "nome": "Arborização urbana",
+   "extra": false,
+   "minimo": 1,
+   "pct": 0,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d12",
+   "nome": "Obra de lançamento",
+   "extra": false,
+   "minimo": 1,
+   "pct": 100,
+   "sem_atividade": false,
+   "na": false,
+   "just_reducao": "",
+   "just_sem_evidencia": "",
+   "fotos": []
+  }
+ ],
+ "visao": [
+  {
+   "id": "f_900001_2026-12_mxs0u3f9hvle1",
+   "desc": "VISÃO GERAL DA OBRA"
+  },
+  {
+   "id": "f_900001_2026-12_mxs0u6ujbr8sm",
+   "desc": "VISTA COMPLEMENTAR DA OBRA"
+  }
+ ],
+ "visao_excecao": "",
+ "avulsas": [
+  {
+   "id": "f_900001_2026-12_mxs0udsx9a0dd"
+  },
+  {
+   "id": "f_900001_2026-12_mxs0udx3nd1l2"
+  },
+  {
+   "id": "f_900001_2026-12_mxs0ue1osju83"
+  },
+  {
+   "id": "f_900001_2026-12_mxs0u3f9hvle1"
+  },
+  {
+   "id": "f_900001_2026-12_mxs0srvpjieez"
+  },
+  {
+   "id": "f_900001_2026-12_mxs0srwimyfu1"
+  },
+  {
+   "id": "f_900001_2026-12_mxs0srxfdn2fg"
+  },
+  {
+   "id": "f_900001_2026-12_mxs0sry7qej7q"
+  },
+  {
+   "id": "f_900001_2026-12_mxs0sryxiv90m"
+  },
+  {
+   "id": "f_900001_2026-12_mxs0ue67l9hik"
+  }
+ ],
+ "avulsas_ok": false,
+ "sem_avulsas": false,
+ "conferido": {
+  "por": "Usuário Demonstração · Engenheiro da obra",
+  "em": "2026-12-17T17:38:22",
+  "sig": "[{\"1\":{\"mm\":33,\"zero_automatico\":false},\"2\":{\"mm\":0,\"zero_automatico\":true},\"3\":{\"mm\":55,\"zero_automatico\":false},\"4\":{\"mm\":0,\"zero_automatico\":true},\"5\":{\"mm\":0,\"zero_automatico\":true},\"6\":{\"mm\":22,\"zero_automatico\":false},\"7\":{\"mm\":0,\"zero_automatico\":true},\"8\":{\"mm\":0,\"zero_automatico\":true},\"9\":{\"mm\":99,\"zero_automatico\":false},\"10\":{\"mm\":0,\"zero_automatico\":true},\"11\":{\"mm\":0,\"zero_automatico\":true},\"12\":{\"mm\":0,\"zero_automatico\":true},\"13\":{\"mm\":0,\"zero_automatico\":true},\"14\":{\"mm\":0,\"zero_automatico\":true},\"15\":{\"mm\":0,\"zero_automatico\":true},\"16\":{\"mm\":150,\"zero_automatico\":false},\"17\":{\"mm\":80,\"zero_automatico\":false}},[{\"id\":\"d7\",\"nome\":\"Canteiro de obras\",\"extra\":false,\"minimo\":1,\"pct\":100,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d1\",\"nome\":\"Terraplenagem\",\"extra\":false,\"minimo\":1,\"pct\":65,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[{\"id\":\"f_900001_2026-12_mxs0srvpjieez\",\"desc\":\"REGULARIZAÇÃO DAS QUADRAS\"},{\"id\":\"f_900001_2026-12_mxs0srwimyfu1\",\"desc\":\"REGULARIZAÇÃO DAS QUADRAS\"},{\"id\":\"f_900001_2026-12_mxs0srxfdn2fg\",\"desc\":\"REGULARIZAÇÃO DAS QUADRAS\"},{\"id\":\"f_900001_2026-12_mxs0sry7qej7q\",\"desc\":\"REGULARIZAÇÃO DAS QUADRAS\"},{\"id\":\"f_900001_2026-12_mxs0sryxiv90m\",\"desc\":\"REGULARIZAÇÃO DAS QUADRAS\"}]},{\"id\":\"d2\",\"nome\":\"Drenagem profunda\",\"extra\":false,\"minimo\":1,\"pct\":50,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d4\",\"nome\":\"Abastecimento de água\",\"extra\":false,\"minimo\":1,\"pct\":50,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d3\",\"nome\":\"Esgotamento sanitário\",\"extra\":false,\"minimo\":1,\"pct\":50,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d8\",\"nome\":\"Drenagem superficial\",\"extra\":false,\"minimo\":1,\"pct\":40,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d5\",\"nome\":\"Pavimentação\",\"extra\":false,\"minimo\":1,\"pct\":35,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d9\",\"nome\":\"Obras complementares\",\"extra\":false,\"minimo\":1,\"pct\":70,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[{\"id\":\"f_900001_2026-12_mxs0tayl7vf16\",\"desc\":\"EXECUÇÃO DOS PASSEIOS\"},{\"id\":\"f_900001_2026-12_mxs0tazdf1tys\",\"desc\":\"EXECUÇÃO DOS PASSEIOS\"},{\"id\":\"f_900001_2026-12_mxs0tb04qdciu\",\"desc\":\"EXECUÇÃO DOS PASSEIOS\"},{\"id\":\"f_900001_2026-12_mxs0tb0xyvi3n\",\"desc\":\"EXECUÇÃO DOS PASSEIOS\"}]},{\"id\":\"d10\",\"nome\":\"Áreas edificáveis\",\"extra\":false,\"minimo\":1,\"pct\":5,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d6\",\"nome\":\"Rede elétrica\",\"extra\":false,\"minimo\":1,\"pct\":0,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d11\",\"nome\":\"Arborização urbana\",\"extra\":false,\"minimo\":1,\"pct\":0,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d12\",\"nome\":\"Obra de lançamento\",\"extra\":false,\"minimo\":1,\"pct\":100,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]}],[{\"id\":\"f_900001_2026-12_mxs0u3f9hvle1\",\"desc\":\"VISÃO GERAL DA OBRA\"},{\"id\":\"f_900001_2026-12_mxs0u6ujbr8sm\",\"desc\":\"VISTA COMPLEMENTAR DA OBRA\"}],\"\",[{\"id\":\"f_900001_2026-12_mxs0udsx9a0dd\"},{\"id\":\"f_900001_2026-12_mxs0udx3nd1l2\"},{\"id\":\"f_900001_2026-12_mxs0ue1osju83\"},{\"id\":\"f_900001_2026-12_mxs0u3f9hvle1\"},{\"id\":\"f_900001_2026-12_mxs0srvpjieez\"},{\"id\":\"f_900001_2026-12_mxs0srwimyfu1\"},{\"id\":\"f_900001_2026-12_mxs0srxfdn2fg\"},{\"id\":\"f_900001_2026-12_mxs0sry7qej7q\"},{\"id\":\"f_900001_2026-12_mxs0sryxiv90m\"},{\"id\":\"f_900001_2026-12_mxs0ue67l9hik\"}],false,false]"
+ },
+ "pdf": null,
+ "devolutiva": [],
+ "prazo_inicial": "2027-01-10",
+ "criado_em": "2026-12-17T17:35:20",
+ "alterado_em": "2026-12-17T17:38:23",
+ "alterado_por": "Usuário Demonstração · Engenheiro da obra",
+ "versao": "R00",
+ "enviado_em": "2026-12-17T17:38:25",
+ "enviado_por": "Usuário Demonstração · Engenheiro da obra",
+ "dados_fixos": [
+  {
+   "k": "Cidade / UF",
+   "v": "Uberaba / MG",
+   "ob": 1
+  },
+  {
+   "k": "Tipo",
+   "v": "Loteamento aberto",
+   "ob": 1
+  },
+  {
+   "k": "Quantidade de lotes",
+   "v": "320",
+   "ob": 1
+  },
+  {
+   "k": "Área total (m²)",
+   "v": "160.000",
+   "ob": 1
+  },
+  {
+   "k": "Área útil (m²)",
+   "v": "89.600",
+   "ob": 1
+  },
+  {
+   "k": "Extensão viária (m)",
+   "v": "3.520",
+   "ob": 0
+  }
+ ]
+}

@@ -1,0 +1,950 @@
+{
+ "revisoes": {
+  "R00": {
+   "id": "900001_2026-12",
+   "rascunho_uid": "2f896911-db41-4c38-9474-c8950df57105",
+   "obra_id": 900001,
+   "obra_nome": "Obra Demonstração A",
+   "competencia": "2026-12",
+   "status": "rascunho",
+   "etapa": 9,
+   "etapa_max": 9,
+   "fluxo_etapas": 9,
+   "catalogo_disciplinas": 1,
+   "rev": 51,
+   "versao_atual": null,
+   "chuva": {
+    "1": {
+     "mm": 33,
+     "zero_automatico": false
+    },
+    "2": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "3": {
+     "mm": 55,
+     "zero_automatico": false
+    },
+    "4": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "5": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "6": {
+     "mm": 22,
+     "zero_automatico": false
+    },
+    "7": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "8": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "9": {
+     "mm": 99,
+     "zero_automatico": false
+    },
+    "10": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "11": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "12": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "13": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "14": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "15": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "16": {
+     "mm": 150,
+     "zero_automatico": false
+    },
+    "17": {
+     "mm": 80,
+     "zero_automatico": false
+    }
+   },
+   "disciplinas": [
+    {
+     "id": "d7",
+     "nome": "Canteiro de obras",
+     "extra": false,
+     "minimo": 1,
+     "pct": 100,
+     "sem_atividade": false,
+     "na": false,
+     "just_reducao": "",
+     "just_sem_evidencia": "",
+     "fotos": []
+    },
+    {
+     "id": "d1",
+     "nome": "Terraplenagem",
+     "extra": false,
+     "minimo": 1,
+     "pct": 65,
+     "sem_atividade": false,
+     "na": false,
+     "just_reducao": "",
+     "just_sem_evidencia": "",
+     "fotos": [
+      {
+       "id": "f_900001_2026-12_mxs0srvpjieez",
+       "desc": "REGULARIZAÇÃO DAS QUADRAS"
+      },
+      {
+       "id": "f_900001_2026-12_mxs0srwimyfu1",
+       "desc": "REGULARIZAÇÃO DAS QUADRAS"
+      },
+      {
+       "id": "f_900001_2026-12_mxs0srxfdn2fg",
+       "desc": "REGULARIZAÇÃO DAS QUADRAS"
+      },
+      {
+       "id": "f_900001_2026-12_mxs0sry7qej7q",
+       "desc": "REGULARIZAÇÃO DAS QUADRAS"
+      },
+      {
+       "id": "f_900001_2026-12_mxs0sryxiv90m",
+       "desc": "REGULARIZAÇÃO DAS QUADRAS"
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "nome": "Drenagem profunda",
+     "extra": false,
+     "minimo": 1,
+     "pct": 50,
+     "sem_atividade": false,
+     "na": false,
+     "just_reducao": "",
+     "just_sem_evidencia": "",
+     "fotos": []
+    },
+    {
+     "id": "d4",
+     "nome": "Abastecimento de água",
+     "extra": false,
+     "minimo": 1,
+     "pct": 50,
+     "sem_atividade": false,
+     "na": false,
+     "just_reducao": "",
+     "just_sem_evidencia": "",
+     "fotos": []
+    },
+    {
+     "id": "d3",
+     "nome": "Esgotamento sanitário",
+     "extra": false,
+     "minimo": 1,
+     "pct": 50,
+     "sem_atividade": false,
+     "na": false,
+     "just_reducao": "",
+     "just_sem_evidencia": "",
+     "fotos": []
+    },
+    {
+     "id": "d8",
+     "nome": "Drenagem superficial",
+     "extra": false,
+     "minimo": 1,
+     "pct": 40,
+     "sem_atividade": false,
+     "na": false,
+     "just_reducao": "",
+     "just_sem_evidencia": "",
+     "fotos": []
+    },
+    {
+     "id": "d5",
+     "nome": "Pavimentação",
+     "extra": false,
+     "minimo": 1,
+     "pct": 35,
+     "sem_atividade": false,
+     "na": false,
+     "just_reducao": "",
+     "just_sem_evidencia": "",
+     "fotos": []
+    },
+    {
+     "id": "d9",
+     "nome": "Obras complementares",
+     "extra": false,
+     "minimo": 1,
+     "pct": 70,
+     "sem_atividade": false,
+     "na": false,
+     "just_reducao": "",
+     "just_sem_evidencia": "",
+     "fotos": [
+      {
+       "id": "f_900001_2026-12_mxs0tayl7vf16",
+       "desc": "EXECUÇÃO DOS PASSEIOS"
+      },
+      {
+       "id": "f_900001_2026-12_mxs0tazdf1tys",
+       "desc": "EXECUÇÃO DOS PASSEIOS"
+      },
+      {
+       "id": "f_900001_2026-12_mxs0tb04qdciu",
+       "desc": "EXECUÇÃO DOS PASSEIOS"
+      },
+      {
+       "id": "f_900001_2026-12_mxs0tb0xyvi3n",
+       "desc": "EXECUÇÃO DOS PASSEIOS"
+      }
+     ]
+    },
+    {
+     "id": "d10",
+     "nome": "Áreas edificáveis",
+     "extra": false,
+     "minimo": 1,
+     "pct": 5,
+     "sem_atividade": false,
+     "na": false,
+     "just_reducao": "",
+     "just_sem_evidencia": "",
+     "fotos": []
+    },
+    {
+     "id": "d6",
+     "nome": "Rede elétrica",
+     "extra": false,
+     "minimo": 1,
+     "pct": 0,
+     "sem_atividade": false,
+     "na": false,
+     "just_reducao": "",
+     "just_sem_evidencia": "",
+     "fotos": []
+    },
+    {
+     "id": "d11",
+     "nome": "Arborização urbana",
+     "extra": false,
+     "minimo": 1,
+     "pct": 0,
+     "sem_atividade": false,
+     "na": false,
+     "just_reducao": "",
+     "just_sem_evidencia": "",
+     "fotos": []
+    },
+    {
+     "id": "d12",
+     "nome": "Obra de lançamento",
+     "extra": false,
+     "minimo": 1,
+     "pct": 100,
+     "sem_atividade": false,
+     "na": false,
+     "just_reducao": "",
+     "just_sem_evidencia": "",
+     "fotos": []
+    }
+   ],
+   "visao": [
+    {
+     "id": "f_900001_2026-12_mxs0u3f9hvle1",
+     "desc": "VISÃO GERAL DA OBRA"
+    },
+    {
+     "id": "f_900001_2026-12_mxs0u6ujbr8sm",
+     "desc": "VISTA COMPLEMENTAR DA OBRA"
+    }
+   ],
+   "visao_excecao": "",
+   "avulsas": [
+    {
+     "id": "f_900001_2026-12_mxs0udsx9a0dd"
+    },
+    {
+     "id": "f_900001_2026-12_mxs0udx3nd1l2"
+    },
+    {
+     "id": "f_900001_2026-12_mxs0ue1osju83"
+    },
+    {
+     "id": "f_900001_2026-12_mxs0u3f9hvle1"
+    },
+    {
+     "id": "f_900001_2026-12_mxs0srvpjieez"
+    },
+    {
+     "id": "f_900001_2026-12_mxs0srwimyfu1"
+    },
+    {
+     "id": "f_900001_2026-12_mxs0srxfdn2fg"
+    },
+    {
+     "id": "f_900001_2026-12_mxs0sry7qej7q"
+    },
+    {
+     "id": "f_900001_2026-12_mxs0sryxiv90m"
+    },
+    {
+     "id": "f_900001_2026-12_mxs0ue67l9hik"
+    }
+   ],
+   "avulsas_ok": false,
+   "sem_avulsas": false,
+   "conferido": {
+    "por": "Usuário Demonstração · Engenheiro da obra",
+    "em": "2026-12-17T17:38:22",
+    "sig": "[{\"1\":{\"mm\":33,\"zero_automatico\":false},\"2\":{\"mm\":0,\"zero_automatico\":true},\"3\":{\"mm\":55,\"zero_automatico\":false},\"4\":{\"mm\":0,\"zero_automatico\":true},\"5\":{\"mm\":0,\"zero_automatico\":true},\"6\":{\"mm\":22,\"zero_automatico\":false},\"7\":{\"mm\":0,\"zero_automatico\":true},\"8\":{\"mm\":0,\"zero_automatico\":true},\"9\":{\"mm\":99,\"zero_automatico\":false},\"10\":{\"mm\":0,\"zero_automatico\":true},\"11\":{\"mm\":0,\"zero_automatico\":true},\"12\":{\"mm\":0,\"zero_automatico\":true},\"13\":{\"mm\":0,\"zero_automatico\":true},\"14\":{\"mm\":0,\"zero_automatico\":true},\"15\":{\"mm\":0,\"zero_automatico\":true},\"16\":{\"mm\":150,\"zero_automatico\":false},\"17\":{\"mm\":80,\"zero_automatico\":false}},[{\"id\":\"d7\",\"nome\":\"Canteiro de obras\",\"extra\":false,\"minimo\":1,\"pct\":100,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d1\",\"nome\":\"Terraplenagem\",\"extra\":false,\"minimo\":1,\"pct\":65,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[{\"id\":\"f_900001_2026-12_mxs0srvpjieez\",\"desc\":\"REGULARIZAÇÃO DAS QUADRAS\"},{\"id\":\"f_900001_2026-12_mxs0srwimyfu1\",\"desc\":\"REGULARIZAÇÃO DAS QUADRAS\"},{\"id\":\"f_900001_2026-12_mxs0srxfdn2fg\",\"desc\":\"REGULARIZAÇÃO DAS QUADRAS\"},{\"id\":\"f_900001_2026-12_mxs0sry7qej7q\",\"desc\":\"REGULARIZAÇÃO DAS QUADRAS\"},{\"id\":\"f_900001_2026-12_mxs0sryxiv90m\",\"desc\":\"REGULARIZAÇÃO DAS QUADRAS\"}]},{\"id\":\"d2\",\"nome\":\"Drenagem profunda\",\"extra\":false,\"minimo\":1,\"pct\":50,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d4\",\"nome\":\"Abastecimento de água\",\"extra\":false,\"minimo\":1,\"pct\":50,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d3\",\"nome\":\"Esgotamento sanitário\",\"extra\":false,\"minimo\":1,\"pct\":50,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d8\",\"nome\":\"Drenagem superficial\",\"extra\":false,\"minimo\":1,\"pct\":40,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d5\",\"nome\":\"Pavimentação\",\"extra\":false,\"minimo\":1,\"pct\":35,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d9\",\"nome\":\"Obras complementares\",\"extra\":false,\"minimo\":1,\"pct\":70,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[{\"id\":\"f_900001_2026-12_mxs0tayl7vf16\",\"desc\":\"EXECUÇÃO DOS PASSEIOS\"},{\"id\":\"f_900001_2026-12_mxs0tazdf1tys\",\"desc\":\"EXECUÇÃO DOS PASSEIOS\"},{\"id\":\"f_900001_2026-12_mxs0tb04qdciu\",\"desc\":\"EXECUÇÃO DOS PASSEIOS\"},{\"id\":\"f_900001_2026-12_mxs0tb0xyvi3n\",\"desc\":\"EXECUÇÃO DOS PASSEIOS\"}]},{\"id\":\"d10\",\"nome\":\"Áreas edificáveis\",\"extra\":false,\"minimo\":1,\"pct\":5,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d6\",\"nome\":\"Rede elétrica\",\"extra\":false,\"minimo\":1,\"pct\":0,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d11\",\"nome\":\"Arborização urbana\",\"extra\":false,\"minimo\":1,\"pct\":0,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d12\",\"nome\":\"Obra de lançamento\",\"extra\":false,\"minimo\":1,\"pct\":100,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]}],[{\"id\":\"f_900001_2026-12_mxs0u3f9hvle1\",\"desc\":\"VISÃO GERAL DA OBRA\"},{\"id\":\"f_900001_2026-12_mxs0u6ujbr8sm\",\"desc\":\"VISTA COMPLEMENTAR DA OBRA\"}],\"\",[{\"id\":\"f_900001_2026-12_mxs0udsx9a0dd\"},{\"id\":\"f_900001_2026-12_mxs0udx3nd1l2\"},{\"id\":\"f_900001_2026-12_mxs0ue1osju83\"},{\"id\":\"f_900001_2026-12_mxs0u3f9hvle1\"},{\"id\":\"f_900001_2026-12_mxs0srvpjieez\"},{\"id\":\"f_900001_2026-12_mxs0srwimyfu1\"},{\"id\":\"f_900001_2026-12_mxs0srxfdn2fg\"},{\"id\":\"f_900001_2026-12_mxs0sry7qej7q\"},{\"id\":\"f_900001_2026-12_mxs0sryxiv90m\"},{\"id\":\"f_900001_2026-12_mxs0ue67l9hik\"}],false,false]"
+   },
+   "pdf": null,
+   "devolutiva": [],
+   "prazo_inicial": "2027-01-10",
+   "criado_em": "2026-12-17T17:35:20",
+   "alterado_em": "2026-12-17T17:38:23",
+   "alterado_por": "Usuário Demonstração · Engenheiro da obra",
+   "versao": "R00",
+   "enviado_em": "2026-12-17T17:38:25",
+   "enviado_por": "Usuário Demonstração · Engenheiro da obra",
+   "dados_fixos": [
+    {
+     "k": "Cidade / UF",
+     "v": "Uberaba / MG",
+     "ob": 1
+    },
+    {
+     "k": "Tipo",
+     "v": "Loteamento aberto",
+     "ob": 1
+    },
+    {
+     "k": "Quantidade de lotes",
+     "v": "320",
+     "ob": 1
+    },
+    {
+     "k": "Área total (m²)",
+     "v": "160.000",
+     "ob": 1
+    },
+    {
+     "k": "Área útil (m²)",
+     "v": "89.600",
+     "ob": 1
+    },
+    {
+     "k": "Extensão viária (m)",
+     "v": "3.520",
+     "ob": 0
+    }
+   ]
+  }
+ },
+ "fotos": {
+  "f_900001_2026-12_mxs0srvpjieez": {
+   "id": "f_900001_2026-12_mxs0srvpjieez",
+   "ext": "jpg",
+   "rel_id": "900001_2026-12",
+   "nome": "WhatsApp Image 2026-10-14 at 10.17.57 (1).jpeg",
+   "tipo": "image/jpeg",
+   "tam": 241640,
+   "mod": 1797297848000,
+   "hash": "03344aba4d6bd584fcdcef059f08c47f363e8ed86bb0b47a5eeda6d9f305c1d5",
+   "w": 1600,
+   "h": 1200,
+   "em": "2026-12-17T17:37:02",
+   "origem": "R00",
+   "sha": "540695a33e63365de9931e139cca30a7fa7520e3"
+  },
+  "f_900001_2026-12_mxs0srwimyfu1": {
+   "id": "f_900001_2026-12_mxs0srwimyfu1",
+   "ext": "jpg",
+   "rel_id": "900001_2026-12",
+   "nome": "WhatsApp Image 2026-10-14 at 10.17.57.jpeg",
+   "tipo": "image/jpeg",
+   "tam": 240717,
+   "mod": 1797297848000,
+   "hash": "97856718096726cfbd312ed3245c8c5cb2fd744e29b85823057d04ddc8add12d",
+   "w": 1600,
+   "h": 1200,
+   "em": "2026-12-17T17:37:02",
+   "origem": "R00",
+   "sha": "7d28b83201a8cf7615eb5df970c86bfbf2727589"
+  },
+  "f_900001_2026-12_mxs0srxfdn2fg": {
+   "id": "f_900001_2026-12_mxs0srxfdn2fg",
+   "ext": "jpg",
+   "rel_id": "900001_2026-12",
+   "nome": "WhatsApp Image 2026-10-14 at 10.18.00.jpeg",
+   "tipo": "image/jpeg",
+   "tam": 221871,
+   "mod": 1797297848000,
+   "hash": "9806f1a29fd8c4f4e9c29b926c566dcb58c63611d9c1da645bd987af815edf29",
+   "w": 1600,
+   "h": 1200,
+   "em": "2026-12-17T17:37:02",
+   "origem": "R00",
+   "sha": "ded2b3234268b63bdfb541919c5c271e1775c861"
+  },
+  "f_900001_2026-12_mxs0sry7qej7q": {
+   "id": "f_900001_2026-12_mxs0sry7qej7q",
+   "ext": "jpg",
+   "rel_id": "900001_2026-12",
+   "nome": "WhatsApp Image 2026-10-14 at 10.18.01 (1).jpeg",
+   "tipo": "image/jpeg",
+   "tam": 184665,
+   "mod": 1797297848000,
+   "hash": "eafbdb8d93229aee530b9bc0a0c57b1f1df4d496240f139b64522e2956814351",
+   "w": 1600,
+   "h": 1200,
+   "em": "2026-12-17T17:37:02",
+   "origem": "R00",
+   "sha": "3c98bccd05ec09c55fef564fb8d47582e4037dbd"
+  },
+  "f_900001_2026-12_mxs0sryxiv90m": {
+   "id": "f_900001_2026-12_mxs0sryxiv90m",
+   "ext": "jpg",
+   "rel_id": "900001_2026-12",
+   "nome": "WhatsApp Image 2026-10-14 at 10.18.01.jpeg",
+   "tipo": "image/jpeg",
+   "tam": 181864,
+   "mod": 1797297848000,
+   "hash": "9f9bcea15ab6974d3bcf683acdc8bf4a6a6bfdb0adc2bac13daf27af2ecd75d6",
+   "w": 1600,
+   "h": 1200,
+   "em": "2026-12-17T17:37:02",
+   "origem": "R00",
+   "sha": "35b53d6f869f56f154a31bfc9df44153fee58827"
+  },
+  "f_900001_2026-12_mxs0tayl7vf16": {
+   "id": "f_900001_2026-12_mxs0tayl7vf16",
+   "ext": "jpg",
+   "rel_id": "900001_2026-12",
+   "nome": "WhatsApp Image 2026-12-11 at 14.54.55 (1).jpeg",
+   "tipo": "image/jpeg",
+   "tam": 160321,
+   "mod": 1797297816000,
+   "hash": "da110b66775874b9a53feddc99393fce82cf14c5e3891cfd76036fd02cd00e22",
+   "w": 1600,
+   "h": 900,
+   "em": "2026-12-17T17:37:27",
+   "origem": "R00",
+   "sha": "590ddd3990eeb83db4be105504638a0866286b66"
+  },
+  "f_900001_2026-12_mxs0tazdf1tys": {
+   "id": "f_900001_2026-12_mxs0tazdf1tys",
+   "ext": "jpg",
+   "rel_id": "900001_2026-12",
+   "nome": "WhatsApp Image 2026-12-08 at 11.12.28 (1).jpeg",
+   "tipo": "image/jpeg",
+   "tam": 236104,
+   "mod": 1797297824000,
+   "hash": "524bda8554a26e5b68303fffca65c42706313da179b704dce5ee5a44493d70e4",
+   "w": 960,
+   "h": 1280,
+   "em": "2026-12-17T17:37:27",
+   "origem": "R00",
+   "sha": "b2be314b1816740d92eb70c675cde22625039e3e"
+  },
+  "f_900001_2026-12_mxs0tb04qdciu": {
+   "id": "f_900001_2026-12_mxs0tb04qdciu",
+   "ext": "jpg",
+   "rel_id": "900001_2026-12",
+   "nome": "WhatsApp Image 2026-12-08 at 11.12.28 (2).jpeg",
+   "tipo": "image/jpeg",
+   "tam": 236129,
+   "mod": 1797297824000,
+   "hash": "e5501bff00bbeaa23b2ae8063c0fe31d634ffada1ed71f7626976914afafc47c",
+   "w": 960,
+   "h": 1280,
+   "em": "2026-12-17T17:37:27",
+   "origem": "R00",
+   "sha": "2d6977588cf5ef7b9269f436d7e748de26f20a1d"
+  },
+  "f_900001_2026-12_mxs0tb0xyvi3n": {
+   "id": "f_900001_2026-12_mxs0tb0xyvi3n",
+   "ext": "jpg",
+   "rel_id": "900001_2026-12",
+   "nome": "WhatsApp Image 2026-12-08 at 11.12.28.jpeg",
+   "tipo": "image/jpeg",
+   "tam": 237885,
+   "mod": 1797297824000,
+   "hash": "f5134f92602b67e85829594d7d674c408ecf21416283bb23ce44444bdd7a1277",
+   "w": 1280,
+   "h": 960,
+   "em": "2026-12-17T17:37:27",
+   "origem": "R00",
+   "sha": "cff1fbc99207f5c9192be876477a243dbb06c791"
+  },
+  "f_900001_2026-12_mxs0u3f9hvle1": {
+   "id": "f_900001_2026-12_mxs0u3f9hvle1",
+   "ext": "jpg",
+   "rel_id": "900001_2026-12",
+   "nome": "WhatsApp Image 2026-11-25 at 14.05.10.jpeg",
+   "tipo": "image/jpeg",
+   "tam": 1583441,
+   "mod": 1797297834000,
+   "hash": "cd851a13607aed15f00e2f1a886ab6f09960dfb402f3b3238884f24c52f4ea90",
+   "w": 4160,
+   "h": 2340,
+   "em": "2026-12-17T17:38:04",
+   "origem": "R00",
+   "sha": "97429a1f1c9cbc67265a1382aafbbaaa82719947"
+  },
+  "f_900001_2026-12_mxs0u6ujbr8sm": {
+   "id": "f_900001_2026-12_mxs0u6ujbr8sm",
+   "ext": "jpg",
+   "rel_id": "900001_2026-12",
+   "nome": "WhatsApp Image 2026-11-25 at 14.05.11 (4).jpeg",
+   "tipo": "image/jpeg",
+   "tam": 1613183,
+   "mod": 1797297834000,
+   "hash": "6cfdfacc25ad0d25dd7e76d793025f840d615e74371a48a2f0b3b7396ffc63d1",
+   "w": 4160,
+   "h": 2340,
+   "em": "2026-12-17T17:38:08",
+   "origem": "R00",
+   "sha": "23ecf89710e344c9bd34ae1c3524f1dccbb4a20d"
+  },
+  "f_900001_2026-12_mxs0udsx9a0dd": {
+   "id": "f_900001_2026-12_mxs0udsx9a0dd",
+   "ext": "jpg",
+   "rel_id": "900001_2026-12",
+   "nome": "WhatsApp Image 2026-11-25 at 14.05.06.jpeg",
+   "tipo": "image/jpeg",
+   "tam": 1671738,
+   "mod": 1797297834000,
+   "hash": "5c34756efe0f0c885249e24f29c1e9dfefc823b3656fb4440c997bd71f9d0475",
+   "w": 4160,
+   "h": 2340,
+   "em": "2026-12-17T17:38:17",
+   "origem": "R00",
+   "sha": "d21903705b8b027224ca938fcd00ef14926652cb"
+  },
+  "f_900001_2026-12_mxs0udx3nd1l2": {
+   "id": "f_900001_2026-12_mxs0udx3nd1l2",
+   "ext": "jpg",
+   "rel_id": "900001_2026-12",
+   "nome": "WhatsApp Image 2026-11-25 at 14.05.10 (1).jpeg",
+   "tipo": "image/jpeg",
+   "tam": 1734934,
+   "mod": 1797297834000,
+   "hash": "ffd2f16b2b092c2c6c647bcafd5d4917789e621e62caa4b06725dc3a0b001b72",
+   "w": 4160,
+   "h": 2340,
+   "em": "2026-12-17T17:38:17",
+   "origem": "R00",
+   "sha": "70a5547454bb52064943f51345170dd3e5d4709b"
+  },
+  "f_900001_2026-12_mxs0ue1osju83": {
+   "id": "f_900001_2026-12_mxs0ue1osju83",
+   "ext": "jpg",
+   "rel_id": "900001_2026-12",
+   "nome": "WhatsApp Image 2026-11-25 at 14.05.10 (2).jpeg",
+   "tipo": "image/jpeg",
+   "tam": 1627940,
+   "mod": 1797297834000,
+   "hash": "a3a01c20c16b8cef0ac7eeb2af7992d1aa261b6f81825bc8075bf18e078f8805",
+   "w": 4160,
+   "h": 2340,
+   "em": "2026-12-17T17:38:18",
+   "origem": "R00",
+   "sha": "61229e1ccfdb5ec81751216d5490e86c2a74ad4d"
+  },
+  "f_900001_2026-12_mxs0ue67l9hik": {
+   "id": "f_900001_2026-12_mxs0ue67l9hik",
+   "ext": "jpg",
+   "rel_id": "900001_2026-12",
+   "nome": "WhatsApp Image 2026-11-25 at 14.05.06 (1).jpeg",
+   "tipo": "image/jpeg",
+   "tam": 1705442,
+   "mod": 1797297834000,
+   "hash": "61f7f64871d8523c1f0fd1712a7babc6d27fa0642333ba949bee5f73913e5192",
+   "w": 4160,
+   "h": 2340,
+   "em": "2026-12-17T17:38:18",
+   "origem": "R00",
+   "sha": "2d69adec6adaa6ae8efb61b8a7e500713b6b3387"
+  }
+ },
+ "seq": 3,
+ "rel": {
+  "id": "900001_2026-12",
+  "rascunho_uid": "2f896911-db41-4c38-9474-c8950df57105",
+  "obra_id": 900001,
+  "obra_nome": "Obra Demonstração A",
+  "competencia": "2026-12",
+  "status": "em_analise",
+  "etapa": 9,
+  "etapa_max": 9,
+  "fluxo_etapas": 9,
+  "catalogo_disciplinas": 1,
+  "rev": 52,
+  "versao_atual": "R00",
+  "versoes": [
+   {
+    "v": "R00",
+    "enviado_em": "2026-12-17T17:38:25",
+    "enviado_por": "Usuário Demonstração · Engenheiro da obra",
+    "aprovacoes": {},
+    "decisoes": [],
+    "areas": [
+     "Qualidade",
+     "Planejamento e Controle"
+    ],
+    "motivo": null
+   }
+  ],
+  "chuva": {
+   "1": {
+    "mm": 33,
+    "zero_automatico": false
+   },
+   "2": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "3": {
+    "mm": 55,
+    "zero_automatico": false
+   },
+   "4": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "5": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "6": {
+    "mm": 22,
+    "zero_automatico": false
+   },
+   "7": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "8": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "9": {
+    "mm": 99,
+    "zero_automatico": false
+   },
+   "10": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "11": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "12": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "13": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "14": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "15": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "16": {
+    "mm": 150,
+    "zero_automatico": false
+   },
+   "17": {
+    "mm": 80,
+    "zero_automatico": false
+   }
+  },
+  "disciplinas": [
+   {
+    "id": "d7",
+    "nome": "Canteiro de obras",
+    "extra": false,
+    "minimo": 1,
+    "pct": 100,
+    "sem_atividade": false,
+    "na": false,
+    "just_reducao": "",
+    "just_sem_evidencia": "",
+    "fotos": []
+   },
+   {
+    "id": "d1",
+    "nome": "Terraplenagem",
+    "extra": false,
+    "minimo": 1,
+    "pct": 65,
+    "sem_atividade": false,
+    "na": false,
+    "just_reducao": "",
+    "just_sem_evidencia": "",
+    "fotos": [
+     {
+      "id": "f_900001_2026-12_mxs0srvpjieez",
+      "desc": "REGULARIZAÇÃO DAS QUADRAS"
+     },
+     {
+      "id": "f_900001_2026-12_mxs0srwimyfu1",
+      "desc": "REGULARIZAÇÃO DAS QUADRAS"
+     },
+     {
+      "id": "f_900001_2026-12_mxs0srxfdn2fg",
+      "desc": "REGULARIZAÇÃO DAS QUADRAS"
+     },
+     {
+      "id": "f_900001_2026-12_mxs0sry7qej7q",
+      "desc": "REGULARIZAÇÃO DAS QUADRAS"
+     },
+     {
+      "id": "f_900001_2026-12_mxs0sryxiv90m",
+      "desc": "REGULARIZAÇÃO DAS QUADRAS"
+     }
+    ]
+   },
+   {
+    "id": "d2",
+    "nome": "Drenagem profunda",
+    "extra": false,
+    "minimo": 1,
+    "pct": 50,
+    "sem_atividade": false,
+    "na": false,
+    "just_reducao": "",
+    "just_sem_evidencia": "",
+    "fotos": []
+   },
+   {
+    "id": "d4",
+    "nome": "Abastecimento de água",
+    "extra": false,
+    "minimo": 1,
+    "pct": 50,
+    "sem_atividade": false,
+    "na": false,
+    "just_reducao": "",
+    "just_sem_evidencia": "",
+    "fotos": []
+   },
+   {
+    "id": "d3",
+    "nome": "Esgotamento sanitário",
+    "extra": false,
+    "minimo": 1,
+    "pct": 50,
+    "sem_atividade": false,
+    "na": false,
+    "just_reducao": "",
+    "just_sem_evidencia": "",
+    "fotos": []
+   },
+   {
+    "id": "d8",
+    "nome": "Drenagem superficial",
+    "extra": false,
+    "minimo": 1,
+    "pct": 40,
+    "sem_atividade": false,
+    "na": false,
+    "just_reducao": "",
+    "just_sem_evidencia": "",
+    "fotos": []
+   },
+   {
+    "id": "d5",
+    "nome": "Pavimentação",
+    "extra": false,
+    "minimo": 1,
+    "pct": 35,
+    "sem_atividade": false,
+    "na": false,
+    "just_reducao": "",
+    "just_sem_evidencia": "",
+    "fotos": []
+   },
+   {
+    "id": "d9",
+    "nome": "Obras complementares",
+    "extra": false,
+    "minimo": 1,
+    "pct": 70,
+    "sem_atividade": false,
+    "na": false,
+    "just_reducao": "",
+    "just_sem_evidencia": "",
+    "fotos": [
+     {
+      "id": "f_900001_2026-12_mxs0tayl7vf16",
+      "desc": "EXECUÇÃO DOS PASSEIOS"
+     },
+     {
+      "id": "f_900001_2026-12_mxs0tazdf1tys",
+      "desc": "EXECUÇÃO DOS PASSEIOS"
+     },
+     {
+      "id": "f_900001_2026-12_mxs0tb04qdciu",
+      "desc": "EXECUÇÃO DOS PASSEIOS"
+     },
+     {
+      "id": "f_900001_2026-12_mxs0tb0xyvi3n",
+      "desc": "EXECUÇÃO DOS PASSEIOS"
+     }
+    ]
+   },
+   {
+    "id": "d10",
+    "nome": "Áreas edificáveis",
+    "extra": false,
+    "minimo": 1,
+    "pct": 5,
+    "sem_atividade": false,
+    "na": false,
+    "just_reducao": "",
+    "just_sem_evidencia": "",
+    "fotos": []
+   },
+   {
+    "id": "d6",
+    "nome": "Rede elétrica",
+    "extra": false,
+    "minimo": 1,
+    "pct": 0,
+    "sem_atividade": false,
+    "na": false,
+    "just_reducao": "",
+    "just_sem_evidencia": "",
+    "fotos": []
+   },
+   {
+    "id": "d11",
+    "nome": "Arborização urbana",
+    "extra": false,
+    "minimo": 1,
+    "pct": 0,
+    "sem_atividade": false,
+    "na": false,
+    "just_reducao": "",
+    "just_sem_evidencia": "",
+    "fotos": []
+   },
+   {
+    "id": "d12",
+    "nome": "Obra de lançamento",
+    "extra": false,
+    "minimo": 1,
+    "pct": 100,
+    "sem_atividade": false,
+    "na": false,
+    "just_reducao": "",
+    "just_sem_evidencia": "",
+    "fotos": []
+   }
+  ],
+  "visao": [
+   {
+    "id": "f_900001_2026-12_mxs0u3f9hvle1",
+    "desc": "VISÃO GERAL DA OBRA"
+   },
+   {
+    "id": "f_900001_2026-12_mxs0u6ujbr8sm",
+    "desc": "VISTA COMPLEMENTAR DA OBRA"
+   }
+  ],
+  "visao_excecao": "",
+  "avulsas": [
+   {
+    "id": "f_900001_2026-12_mxs0udsx9a0dd"
+   },
+   {
+    "id": "f_900001_2026-12_mxs0udx3nd1l2"
+   },
+   {
+    "id": "f_900001_2026-12_mxs0ue1osju83"
+   },
+   {
+    "id": "f_900001_2026-12_mxs0u3f9hvle1"
+   },
+   {
+    "id": "f_900001_2026-12_mxs0srvpjieez"
+   },
+   {
+    "id": "f_900001_2026-12_mxs0srwimyfu1"
+   },
+   {
+    "id": "f_900001_2026-12_mxs0srxfdn2fg"
+   },
+   {
+    "id": "f_900001_2026-12_mxs0sry7qej7q"
+   },
+   {
+    "id": "f_900001_2026-12_mxs0sryxiv90m"
+   },
+   {
+    "id": "f_900001_2026-12_mxs0ue67l9hik"
+   }
+  ],
+  "avulsas_ok": false,
+  "sem_avulsas": false,
+  "conferido": {
+   "por": "Usuário Demonstração · Engenheiro da obra",
+   "em": "2026-12-17T17:38:22",
+   "sig": "[{\"1\":{\"mm\":33,\"zero_automatico\":false},\"2\":{\"mm\":0,\"zero_automatico\":true},\"3\":{\"mm\":55,\"zero_automatico\":false},\"4\":{\"mm\":0,\"zero_automatico\":true},\"5\":{\"mm\":0,\"zero_automatico\":true},\"6\":{\"mm\":22,\"zero_automatico\":false},\"7\":{\"mm\":0,\"zero_automatico\":true},\"8\":{\"mm\":0,\"zero_automatico\":true},\"9\":{\"mm\":99,\"zero_automatico\":false},\"10\":{\"mm\":0,\"zero_automatico\":true},\"11\":{\"mm\":0,\"zero_automatico\":true},\"12\":{\"mm\":0,\"zero_automatico\":true},\"13\":{\"mm\":0,\"zero_automatico\":true},\"14\":{\"mm\":0,\"zero_automatico\":true},\"15\":{\"mm\":0,\"zero_automatico\":true},\"16\":{\"mm\":150,\"zero_automatico\":false},\"17\":{\"mm\":80,\"zero_automatico\":false}},[{\"id\":\"d7\",\"nome\":\"Canteiro de obras\",\"extra\":false,\"minimo\":1,\"pct\":100,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d1\",\"nome\":\"Terraplenagem\",\"extra\":false,\"minimo\":1,\"pct\":65,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[{\"id\":\"f_900001_2026-12_mxs0srvpjieez\",\"desc\":\"REGULARIZAÇÃO DAS QUADRAS\"},{\"id\":\"f_900001_2026-12_mxs0srwimyfu1\",\"desc\":\"REGULARIZAÇÃO DAS QUADRAS\"},{\"id\":\"f_900001_2026-12_mxs0srxfdn2fg\",\"desc\":\"REGULARIZAÇÃO DAS QUADRAS\"},{\"id\":\"f_900001_2026-12_mxs0sry7qej7q\",\"desc\":\"REGULARIZAÇÃO DAS QUADRAS\"},{\"id\":\"f_900001_2026-12_mxs0sryxiv90m\",\"desc\":\"REGULARIZAÇÃO DAS QUADRAS\"}]},{\"id\":\"d2\",\"nome\":\"Drenagem profunda\",\"extra\":false,\"minimo\":1,\"pct\":50,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d4\",\"nome\":\"Abastecimento de água\",\"extra\":false,\"minimo\":1,\"pct\":50,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d3\",\"nome\":\"Esgotamento sanitário\",\"extra\":false,\"minimo\":1,\"pct\":50,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d8\",\"nome\":\"Drenagem superficial\",\"extra\":false,\"minimo\":1,\"pct\":40,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d5\",\"nome\":\"Pavimentação\",\"extra\":false,\"minimo\":1,\"pct\":35,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d9\",\"nome\":\"Obras complementares\",\"extra\":false,\"minimo\":1,\"pct\":70,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[{\"id\":\"f_900001_2026-12_mxs0tayl7vf16\",\"desc\":\"EXECUÇÃO DOS PASSEIOS\"},{\"id\":\"f_900001_2026-12_mxs0tazdf1tys\",\"desc\":\"EXECUÇÃO DOS PASSEIOS\"},{\"id\":\"f_900001_2026-12_mxs0tb04qdciu\",\"desc\":\"EXECUÇÃO DOS PASSEIOS\"},{\"id\":\"f_900001_2026-12_mxs0tb0xyvi3n\",\"desc\":\"EXECUÇÃO DOS PASSEIOS\"}]},{\"id\":\"d10\",\"nome\":\"Áreas edificáveis\",\"extra\":false,\"minimo\":1,\"pct\":5,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d6\",\"nome\":\"Rede elétrica\",\"extra\":false,\"minimo\":1,\"pct\":0,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d11\",\"nome\":\"Arborização urbana\",\"extra\":false,\"minimo\":1,\"pct\":0,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]},{\"id\":\"d12\",\"nome\":\"Obra de lançamento\",\"extra\":false,\"minimo\":1,\"pct\":100,\"sem_atividade\":false,\"na\":false,\"just_reducao\":\"\",\"just_sem_evidencia\":\"\",\"fotos\":[]}],[{\"id\":\"f_900001_2026-12_mxs0u3f9hvle1\",\"desc\":\"VISÃO GERAL DA OBRA\"},{\"id\":\"f_900001_2026-12_mxs0u6ujbr8sm\",\"desc\":\"VISTA COMPLEMENTAR DA OBRA\"}],\"\",[{\"id\":\"f_900001_2026-12_mxs0udsx9a0dd\"},{\"id\":\"f_900001_2026-12_mxs0udx3nd1l2\"},{\"id\":\"f_900001_2026-12_mxs0ue1osju83\"},{\"id\":\"f_900001_2026-12_mxs0u3f9hvle1\"},{\"id\":\"f_900001_2026-12_mxs0srvpjieez\"},{\"id\":\"f_900001_2026-12_mxs0srwimyfu1\"},{\"id\":\"f_900001_2026-12_mxs0srxfdn2fg\"},{\"id\":\"f_900001_2026-12_mxs0sry7qej7q\"},{\"id\":\"f_900001_2026-12_mxs0sryxiv90m\"},{\"id\":\"f_900001_2026-12_mxs0ue67l9hik\"}],false,false]"
+  },
+  "pdf": null,
+  "devolutiva": [],
+  "historico": [
+   {
+    "quando": "2026-12-17T17:35:20",
+    "quem": "Usuário Demonstração · Engenheiro da obra",
+    "acao": "Relatório iniciado"
+   },
+   {
+    "quando": "2026-12-17T17:38:22",
+    "quem": "Usuário Demonstração · Engenheiro da obra",
+    "acao": "Relatório conferido"
+   },
+   {
+    "quando": "2026-12-17T17:38:25",
+    "quem": "Usuário Demonstração · Engenheiro da obra",
+    "acao": "Enviado para análise (R00)"
+   }
+  ],
+  "prazo_inicial": "2027-01-10",
+  "criado_em": "2026-12-17T17:35:20",
+  "alterado_em": "2026-12-17T17:38:25",
+  "alterado_por": "Usuário Demonstração · Engenheiro da obra",
+  "primeiro_envio": "2026-12-17T17:38:25",
+  "revisao_de": null,
+  "motivo_revisao": null,
+  "_git": "5ecdf3d6-20cf-4988-b82c-174dec9692fa"
+ }
+}
