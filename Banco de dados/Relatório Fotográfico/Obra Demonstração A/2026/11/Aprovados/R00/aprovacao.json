@@ -1,0 +1,172 @@
+{
+ "obra": "Obra Demonstração A",
+ "competencia": "2026-11",
+ "versao": "R00",
+ "aprovado_em": "2026-12-17T17:31:44",
+ "aprovacoes": {
+  "Qualidade": {
+   "por": "Usuário Demonstração · Revisor · Qualidade",
+   "em": "2026-12-17T17:31:44"
+  }
+ },
+ "pdf": "Relatório - 2026-11 - R00.pdf",
+ "fotos_avulsas": [
+  {
+   "arquivo": "Fotos avulsas/001 - WhatsApp Image 2026-12-14 at 08.31.43 (2).jpg",
+   "id": "f_900001_2026-11_mxs0an694clzj",
+   "hash": "352d8fa70570037189c154413ae3622103409d39651ce2b2cea49a3763f348ea"
+  },
+  {
+   "arquivo": "Fotos avulsas/002 - WhatsApp Image 2026-12-14 at 08.31.44 (1).jpg",
+   "id": "f_900001_2026-11_mxs0au7xsi2g2",
+   "hash": "45e49d823847d1623f0fee31abc6495cc4facf0fbd24f3bf889f5d1ea2bd3473"
+  },
+  {
+   "arquivo": "Fotos avulsas/003 - WhatsApp Image 2026-12-14 at 10.39.35.jpg",
+   "id": "f_900001_2026-11_mxs0eis0agupt",
+   "hash": "2fcbc585e59da17c819e7c2b8bafd9c81bff1e4a969ebb4a1afd28205f2150c2"
+  },
+  {
+   "arquivo": "Fotos avulsas/004 - WhatsApp Image 2026-12-14 at 10.39.38 (21).jpg",
+   "id": "f_900001_2026-11_mxs0ba98p1a9f",
+   "hash": "322237c4a9333683fe24791c34fa28a19a5b40ecf8c10652175303a7e6d885f5"
+  },
+  {
+   "arquivo": "Fotos avulsas/005 - WhatsApp Image 2026-12-14 at 10.39.38 (22).jpg",
+   "id": "f_900001_2026-11_mxs0baefh90ae",
+   "hash": "c8ea917f7001972788d5e5ab3b2c1c8a91e0be6570cf15ac86a9ca49b270e3e4"
+  },
+  {
+   "arquivo": "Fotos avulsas/006 - WhatsApp Image 2026-12-14 at 10.39.38 (23).jpg",
+   "id": "f_900001_2026-11_mxs0c3okqruu7",
+   "hash": "1674c0d9ee04720ed990a5b9be68969d23905e129d55cfdde06b26b7494c03dc"
+  },
+  {
+   "arquivo": "Fotos avulsas/007 - WhatsApp Image 2026-12-14 at 15.14.39 (2).jpg",
+   "id": "f_900001_2026-11_mxs0dgjbrpei5",
+   "hash": "c781520fd0ed6ecbc21c3b6156f6cf0731a7dd0b8018450eb863023ae570917b"
+  },
+  {
+   "arquivo": "Fotos avulsas/008 - WhatsApp Image 2026-12-14 at 15.14.39.jpg",
+   "id": "f_900001_2026-11_mxs0dgr5fqzho",
+   "hash": "915c42232634f4cf4aac7a71ce8a4f6e181b1bb5e5960f130141ebe762fdb93d"
+  },
+  {
+   "arquivo": "Fotos avulsas/009 - WhatsApp Image 2026-12-14 at 16.30.07 (1).jpg",
+   "id": "f_900001_2026-11_mxs0dgwyjo7ui",
+   "hash": "24a46762f4c0c9fd74afbfc5607c46be6bb7a1c4c1d6efd12cc5e92853126c76"
+  },
+  {
+   "arquivo": "Fotos avulsas/010 - WhatsApp Image 2026-12-14 at 16.30.07 (2).jpg",
+   "id": "f_900001_2026-11_mxs0dh6ck4hv0",
+   "hash": "8abad24cd502634da1efe1baa16211fe5f21194ab78b3868c1f623e2eafb3caa"
+  },
+  {
+   "arquivo": "Fotos avulsas/011 - WhatsApp Image 2026-11-25 at 14.24.01 (1).jpg",
+   "id": "f_900001_2026-11_mxs0atynh6vdp",
+   "hash": "1581881814c86b576d355fe2d50514397773f8a4597a7ac4532d1abe1a2fc5ce"
+  },
+  {
+   "arquivo": "Fotos avulsas/012 - WhatsApp Image 2026-11-25 at 14.24.01 (2).jpg",
+   "id": "f_900001_2026-11_mxs0ejnjzap7q",
+   "hash": "c516b42ea33af9dc248fbe52c14d1e0524ef73322ecc9df1b29dafe049983f6b"
+  },
+  {
+   "arquivo": "Fotos avulsas/013 - WhatsApp Image 2026-11-25 at 14.24.01 (3).jpg",
+   "id": "f_900001_2026-11_mxs0ejxsurqtw",
+   "hash": "4c641861009dda89fd5649cf6f2a9edb5c482ce3e967015f8516fd5f7b3bfd97"
+  },
+  {
+   "arquivo": "Fotos avulsas/014 - WhatsApp Image 2026-11-25 at 14.24.02 (1).jpg",
+   "id": "f_900001_2026-11_mxs0e47y0z5ab",
+   "hash": "6cfdfacc25ad0d25dd7e76d793025f840d615e74371a48a2f0b3b7396ffc63d1"
+  },
+  {
+   "arquivo": "Fotos avulsas/015 - WhatsApp Image 2026-11-25 at 14.24.02 (2).jpg",
+   "id": "f_900001_2026-11_mxs0ek7wjab6m",
+   "hash": "9be5c407483ead054aece5f8272e22a1f06732a6a6d3db2aea46931e612464f1"
+  }
+ ],
+ "fotos_relatorio": [
+  {
+   "arquivo": "Fotos do relatório/001 - WhatsApp Image 2026-12-14 at 08.31.43 (2).jpg",
+   "id": "f_900001_2026-11_mxs0an694clzj",
+   "hash": "352d8fa70570037189c154413ae3622103409d39651ce2b2cea49a3763f348ea"
+  },
+  {
+   "arquivo": "Fotos do relatório/002 - WhatsApp Image 2026-11-25 at 14.24.01 (1).jpg",
+   "id": "f_900001_2026-11_mxs0atynh6vdp",
+   "hash": "1581881814c86b576d355fe2d50514397773f8a4597a7ac4532d1abe1a2fc5ce"
+  },
+  {
+   "arquivo": "Fotos do relatório/003 - WhatsApp Image 2026-12-14 at 08.31.44 (1).jpg",
+   "id": "f_900001_2026-11_mxs0au7xsi2g2",
+   "hash": "45e49d823847d1623f0fee31abc6495cc4facf0fbd24f3bf889f5d1ea2bd3473"
+  },
+  {
+   "arquivo": "Fotos do relatório/004 - WhatsApp Image 2026-12-14 at 10.39.38 (12).jpg",
+   "id": "f_900001_2026-11_mxs0b9xfjd5ql",
+   "hash": "4da51892ff8235a2cc38b9836b019094c4f72183fdb7b0c352ccce044c1fd27f"
+  },
+  {
+   "arquivo": "Fotos do relatório/005 - WhatsApp Image 2026-12-14 at 10.39.38 (20).jpg",
+   "id": "f_900001_2026-11_mxs0ba3gmu7b5",
+   "hash": "9c2184f10b8f37ac3c8d47aa69a2109657f955f21c251899aa7e3d3bb3f34cc5"
+  },
+  {
+   "arquivo": "Fotos do relatório/006 - WhatsApp Image 2026-12-14 at 10.39.38 (21).jpg",
+   "id": "f_900001_2026-11_mxs0ba98p1a9f",
+   "hash": "322237c4a9333683fe24791c34fa28a19a5b40ecf8c10652175303a7e6d885f5"
+  },
+  {
+   "arquivo": "Fotos do relatório/007 - WhatsApp Image 2026-12-14 at 10.39.38 (22).jpg",
+   "id": "f_900001_2026-11_mxs0baefh90ae",
+   "hash": "c8ea917f7001972788d5e5ab3b2c1c8a91e0be6570cf15ac86a9ca49b270e3e4"
+  },
+  {
+   "arquivo": "Fotos do relatório/008 - WhatsApp Image 2026-12-14 at 10.39.38 (23).jpg",
+   "id": "f_900001_2026-11_mxs0c3okqruu7",
+   "hash": "1674c0d9ee04720ed990a5b9be68969d23905e129d55cfdde06b26b7494c03dc"
+  },
+  {
+   "arquivo": "Fotos do relatório/009 - WhatsApp Image 2026-12-14 at 10.39.39 (1).jpg",
+   "id": "f_900001_2026-11_mxs0c66aj9n4c",
+   "hash": "a7a38f0ca8a997d89b68538b33cea6d8767e88793fc027b06d95e7944adbf057"
+  },
+  {
+   "arquivo": "Fotos do relatório/010 - WhatsApp Image 2026-12-14 at 10.39.39.jpg",
+   "id": "f_900001_2026-11_mxs0c7zf3soqn",
+   "hash": "0dd5ef37e79e5a96ab6e2e808e43ac7ccc443360399a243b2b866787bed9575d"
+  },
+  {
+   "arquivo": "Fotos do relatório/011 - WhatsApp Image 2026-12-14 at 15.14.39 (2).jpg",
+   "id": "f_900001_2026-11_mxs0dgjbrpei5",
+   "hash": "c781520fd0ed6ecbc21c3b6156f6cf0731a7dd0b8018450eb863023ae570917b"
+  },
+  {
+   "arquivo": "Fotos do relatório/012 - WhatsApp Image 2026-12-14 at 15.14.39.jpg",
+   "id": "f_900001_2026-11_mxs0dgr5fqzho",
+   "hash": "915c42232634f4cf4aac7a71ce8a4f6e181b1bb5e5960f130141ebe762fdb93d"
+  },
+  {
+   "arquivo": "Fotos do relatório/013 - WhatsApp Image 2026-12-14 at 16.30.07 (1).jpg",
+   "id": "f_900001_2026-11_mxs0dgwyjo7ui",
+   "hash": "24a46762f4c0c9fd74afbfc5607c46be6bb7a1c4c1d6efd12cc5e92853126c76"
+  },
+  {
+   "arquivo": "Fotos do relatório/014 - WhatsApp Image 2026-12-14 at 16.30.07 (2).jpg",
+   "id": "f_900001_2026-11_mxs0dh6ck4hv0",
+   "hash": "8abad24cd502634da1efe1baa16211fe5f21194ab78b3868c1f623e2eafb3caa"
+  },
+  {
+   "arquivo": "Fotos do relatório/015 - WhatsApp Image 2026-11-25 at 14.23.59.jpg",
+   "id": "f_900001_2026-11_mxs0dw2odgw6f",
+   "hash": "5c34756efe0f0c885249e24f29c1e9dfefc823b3656fb4440c997bd71f9d0475"
+  },
+  {
+   "arquivo": "Fotos do relatório/016 - WhatsApp Image 2026-11-25 at 14.24.02 (1).jpg",
+   "id": "f_900001_2026-11_mxs0e47y0z5ab",
+   "hash": "6cfdfacc25ad0d25dd7e76d793025f840d615e74371a48a2f0b3b7396ffc63d1"
+  }
+ ]
+}

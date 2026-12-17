@@ -751,27 +751,39 @@
    "sha": "4ed0a9400ea5c8d5bb37399f619ff56494a1209b"
   }
  },
- "seq": 1,
+ "seq": 2,
  "rel": {
   "id": "900001_2026-11",
   "rascunho_uid": "2b1d8cee-500e-46ae-b807-cc2596291f65",
   "obra_id": 900001,
   "obra_nome": "Obra Demonstração A",
   "competencia": "2026-11",
-  "status": "em_analise",
+  "status": "aprovado",
   "etapa": 9,
   "etapa_max": 9,
   "fluxo_etapas": 9,
   "catalogo_disciplinas": 1,
-  "rev": 54,
+  "rev": 55,
   "versao_atual": "R00",
   "versoes": [
    {
     "v": "R00",
     "enviado_em": "2026-12-17T17:29:34",
     "enviado_por": "Usuário Demonstração · Engenheiro da obra",
-    "aprovacoes": {},
-    "decisoes": [],
+    "aprovacoes": {
+     "Qualidade": {
+      "por": "Usuário Demonstração · Revisor · Qualidade",
+      "em": "2026-12-17T17:31:44"
+     }
+    },
+    "decisoes": [
+     {
+      "area": "Qualidade",
+      "decisao": "Aprovado",
+      "por": "Usuário Demonstração · Revisor · Qualidade",
+      "em": "2026-12-17T17:31:44"
+     }
+    ],
     "areas": [
      "Qualidade"
     ],
@@ -1188,15 +1200,31 @@
     "quando": "2026-12-17T17:29:34",
     "quem": "Usuário Demonstração · Engenheiro da obra",
     "acao": "Enviado para análise (R00)"
+   },
+   {
+    "quando": "2026-12-17T17:31:44",
+    "quem": "Usuário Demonstração · Revisor · Qualidade",
+    "acao": "Aprovado pela área Qualidade (R00)"
+   },
+   {
+    "quando": "2026-12-17T17:31:44",
+    "quem": "Usuário Demonstração · Revisor · Qualidade",
+    "acao": "Relatório aprovado por todas as áreas (R00)"
    }
   ],
   "prazo_inicial": "2026-12-10",
   "criado_em": "2026-12-14T23:35:34",
-  "alterado_em": "2026-12-17T17:29:34",
-  "alterado_por": "Usuário Demonstração · Engenheiro da obra",
+  "alterado_em": "2026-12-17T17:31:44",
+  "alterado_por": "Usuário Demonstração · Revisor · Qualidade",
   "primeiro_envio": "2026-12-17T17:29:34",
   "revisao_de": null,
   "motivo_revisao": null,
-  "_git": "61b8a919-8ee3-418d-a96b-b93d89d4992c"
+  "_git": "f0dae222-d84b-4eb0-8167-276acf7bf410",
+  "aprovado_em": "2026-12-17T17:31:44",
+  "aprovada": {
+   "v": "R00",
+   "em": "2026-12-17T17:31:44"
+  },
+  "aprovada_v": "R00"
  }
 }
