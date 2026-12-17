@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "seq": 3,
+ "seq": 4,
  "relatorios": {
   "900001_2026-11": {
    "marca": "f0dae222-d84b-4eb0-8167-276acf7bf410",
@@ -8,7 +8,7 @@
    "status": "aprovado"
   },
   "900001_2026-12": {
-   "marca": "5ecdf3d6-20cf-4988-b82c-174dec9692fa",
+   "marca": "769fe6dd-9cdf-4ed6-8e0c-c50d725cc255",
    "versao": "R00",
    "status": "em_analise"
   }

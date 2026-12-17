@@ -587,7 +587,7 @@
    "sha": "2d69adec6adaa6ae8efb61b8a7e500713b6b3387"
   }
  },
- "seq": 3,
+ "seq": 4,
  "rel": {
   "id": "900001_2026-12",
   "rascunho_uid": "2f896911-db41-4c38-9474-c8950df57105",
@@ -599,15 +599,27 @@
   "etapa_max": 9,
   "fluxo_etapas": 9,
   "catalogo_disciplinas": 1,
-  "rev": 52,
+  "rev": 53,
   "versao_atual": "R00",
   "versoes": [
    {
     "v": "R00",
     "enviado_em": "2026-12-17T17:38:25",
     "enviado_por": "Usuário Demonstração · Engenheiro da obra",
-    "aprovacoes": {},
-    "decisoes": [],
+    "aprovacoes": {
+     "Qualidade": {
+      "por": "Usuário Demonstração · Revisor · Qualidade",
+      "em": "2026-12-17T17:41:56"
+     }
+    },
+    "decisoes": [
+     {
+      "area": "Qualidade",
+      "decisao": "Aprovado",
+      "por": "Usuário Demonstração · Revisor · Qualidade",
+      "em": "2026-12-17T17:41:56"
+     }
+    ],
     "areas": [
      "Qualidade",
      "Planejamento e Controle"
@@ -936,15 +948,20 @@
     "quando": "2026-12-17T17:38:25",
     "quem": "Usuário Demonstração · Engenheiro da obra",
     "acao": "Enviado para análise (R00)"
+   },
+   {
+    "quando": "2026-12-17T17:41:56",
+    "quem": "Usuário Demonstração · Revisor · Qualidade",
+    "acao": "Aprovado pela área Qualidade (R00)"
    }
   ],
   "prazo_inicial": "2027-01-10",
   "criado_em": "2026-12-17T17:35:20",
-  "alterado_em": "2026-12-17T17:38:25",
-  "alterado_por": "Usuário Demonstração · Engenheiro da obra",
+  "alterado_em": "2026-12-17T17:41:56",
+  "alterado_por": "Usuário Demonstração · Revisor · Qualidade",
   "primeiro_envio": "2026-12-17T17:38:25",
   "revisao_de": null,
   "motivo_revisao": null,
-  "_git": "5ecdf3d6-20cf-4988-b82c-174dec9692fa"
+  "_git": "769fe6dd-9cdf-4ed6-8e0c-c50d725cc255"
  }
 }
