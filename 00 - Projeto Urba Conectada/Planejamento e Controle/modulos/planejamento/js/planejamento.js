@@ -975,6 +975,7 @@ document.querySelectorAll("[data-fechar]").forEach(b => b.onclick = () => $(b.da
     if (window.UCAcesso) { await UCAcesso.exigir({ modulo: "planejamento_controle", sub: "planejamento" }); UCAcesso.mostrarUsuario(); }  // login (Governança de acesso, 17/11/2026)
   if ($("gitRef")) {
     if (!window.UCDEMO || !window.UCAcesso || !window.UCPastas || typeof CronogramasGit === "undefined") {
+      irPara("conexao");
       $("stPL").textContent = "Não foi possível iniciar a demonstração. Recarregue a página.";
       $("btnPL").disabled = true;
       return;

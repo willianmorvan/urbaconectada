@@ -6,6 +6,8 @@ const CronogramasGit = (() => {
   const API = "https://api.github.com/repos/" + REPO;
   const CAMINHO = "00 - Projeto Urba Conectada/Banco de dados/Cronograma";
   const BASE = CAMINHO.split("/").map(encodeURIComponent).join("/");
+  const PADRAO = "main";
+  const linkPasta = ref => "https://github.com/" + REPO + "/tree/" + encodeURIComponent(ref) + "/" + BASE;
   const CHAVE = "planejamento.git.branch.v1";
   const arvores = new Map();
   let ocupado = false, atual = "";
@@ -99,7 +101,7 @@ const CronogramasGit = (() => {
   function configurar(erro = "") {
     irPara("conexao");
     $("stPL").textContent = erro;
-    $("btnLibPL").hidden = !atual;
+    $("btnLibPL").hidden = $("gitRef").value === linkPasta(PADRAO);
     $("btnContinuar").hidden = !S.pasta;
     $("gitRef").focus();
   }
@@ -123,7 +125,7 @@ const CronogramasGit = (() => {
       if (obra && obra.retratos[0].cache) await abrirObra(obra.pasta, primeira === S.data ? null : S.data);
       else desenharGeral();
       atual = ref;
-      $("gitRef").value = ref;
+      $("gitRef").value = linkPasta(ref);
       $("btnPastas").title = "GitHub · " + ref + " · Banco de dados › Cronograma";
       try { localStorage.setItem(CHAVE, ref); }
       catch (_) { mensagem("aviso", "O navegador não conseguiu lembrar a pasta escolhida."); }
@@ -140,19 +142,21 @@ const CronogramasGit = (() => {
     const campo = $("gitRef");
     $("btnPL").onclick = () => carregar(campo.value);
     campo.onkeydown = e => { if (e.key === "Enter") carregar(campo.value); };
+    campo.oninput = () => { $("btnLibPL").hidden = campo.value === linkPasta(PADRAO); };
     $("btnLibPL").onclick = () => {
-      try { localStorage.removeItem(CHAVE); } catch (_) {}
-      location.replace(location.pathname + location.search);
+      campo.value = linkPasta(PADRAO);
+      return carregar(campo.value);
     };
     $("btnContinuar").onclick = () => irPara("pagina");
-    $("btnPastas").onclick = () => { campo.value = atual; configurar(); };
+    $("btnPastas").onclick = () => { campo.value = linkPasta(atual || PADRAO); configurar(); };
     $("btnAtualizar").onclick = () => carregar(atual, true);
     try { atual = localStorage.getItem(CHAVE) || ""; } catch (_) {}
     const ref = new URLSearchParams(location.hash.slice(1)).get("ref");
     if (ref) history.replaceState(null, "", location.pathname + location.search);
-    campo.value = ref || atual;
-    if (campo.value) return carregar(campo.value);
-    configurar();
+    // A primeira visita já abre a pasta da main. Respeita um atalho ou uma escolha anterior.
+    const escolhida = ref || atual || PADRAO;
+    campo.value = linkPasta(escolhida);
+    return carregar(campo.value);
   }
 
   document.addEventListener("DOMContentLoaded", () => {
