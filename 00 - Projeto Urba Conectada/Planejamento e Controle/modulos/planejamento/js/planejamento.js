@@ -353,7 +353,7 @@ async function lerIndice(){
     if (!retratos.length) return null;
     retratos.sort((a, b) => b.data.localeCompare(a.data));
     const antiga = S.obras.find(o => o.pasta === e.name);   // reaproveita o que já foi lido
-    if (antiga) retratos.forEach(r => { const v = antiga.retratos.find(x => x.data === r.data); if (v) r.cache = v.cache; });
+    if (antiga) retratos.forEach(r => { const v = antiga.retratos.find(x => x.data === r.data); if (v && (!r.h.git || v.h?.sha === r.h.sha)) r.cache = v.cache; });
     return { pasta: e.name, nome: e.name, retratos: retratos };
   })).filter(Boolean);
   obras.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
@@ -373,9 +373,12 @@ async function lerRetrato(r){
   const f = await r.h.getFile(), k = f.lastModified + "|" + f.size;
   if (r.cache && r.cache.k === k) return r.cache.d;
   // o texto fica guardado no navegador: reabrir a página não relê (nem baixa do OneDrive) o cronograma que não mudou
-  let txt = window.UC ? await UC.lerComCache(chaveTexto(r), f, a => a.text()) : await f.text();
+  // A demonstração guarda apenas a branch. O conteúdo do Git fica na memória da página.
+  let txt = window.UC && !r.h.git ? await UC.lerComCache(chaveTexto(r), f, a => a.text()) : await f.text();
   if (txt.charCodeAt(0) === 0xFEFF) txt = txt.slice(1);
   const d = JSON.parse(txt);
+  if (r.h.git && (!Array.isArray(d?.tarefas) || !d.projeto || d.dataStatus !== r.data))
+    throw new Error("Conteúdo ou data de status incompatível com " + r.h.name);
   preparar(d);
   d.marca = f.size + "|" + f.lastModified;
   r.cache = { k: k, d: d };
@@ -970,6 +973,14 @@ document.querySelectorAll("[data-fechar]").forEach(b => b.onclick = () => $(b.da
 
 (async function iniciar(){
     if (window.UCAcesso) { await UCAcesso.exigir({ modulo: "planejamento_controle", sub: "planejamento" }); UCAcesso.mostrarUsuario(); }  // login (Governança de acesso, 17/11/2026)
+  if ($("gitRef")) {
+    if (!window.UCDEMO || !window.UCAcesso || !window.UCPastas || typeof CronogramasGit === "undefined") {
+      $("stPL").textContent = "Não foi possível iniciar a demonstração. Recarregue a página.";
+      $("btnPL").disabled = true;
+      return;
+    }
+    return CronogramasGit.iniciar();
+  }
   statusPasta();
   if (!temPasta) return;
   // Abrir na hora (24/11/2026): pasta guardada e retrato lidos juntos; com retrato, "Todas as obras" aparece já com os dados
