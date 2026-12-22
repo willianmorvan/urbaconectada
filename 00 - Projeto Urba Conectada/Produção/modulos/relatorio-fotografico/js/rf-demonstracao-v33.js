@@ -554,6 +554,29 @@ async function carregarAnt(rel) {
 }
 
 /* ---------- etapa 1: obra e competência (RF-01) ---------- */
+const botaoGuiado = '<button type="button" class="rf-guiado" data-modo-guiado><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 2 2 4-4m-6 12 2 2 4-4M13 6h8m-8 10h8"/></svg>Modo guiado</button>';
+async function irParaGuiado(botao){
+  if(botao.disabled)return;
+  botao.disabled=true;
+  try{
+    const destino=new URL('guiado.html?v=2',location.href);
+    const atual=new URL(location.href);
+    if(atual.searchParams.has('somenteLocal'))destino.searchParams.set('somenteLocal','1');
+    const rel=RF.s.passo>1?RF.s.rel:null;
+    const obra=rel?.obra_id||$('#selObra')?.value, comp=rel?.competencia||$('#selMes')?.value;
+    if(obra)destino.searchParams.set('obra',obra);
+    if(comp)destino.searchParams.set('mes',comp);
+    if(rel){
+      if(RF.somenteLeitura(rel))return;
+      RF.pendenteSalvar=true;
+      if(!await RF.salvarAgora()||RF.s.rel!==rel)return;
+      if(RF.s.passo===5&&RF.s.discAt)localStorage.setItem('rfGuiado:'+rel.id,RF.s.discAt);
+      destino.searchParams.set('retomar','1');
+    }
+    location.assign(destino.href);
+  }finally{botao.disabled=false;}
+}
+
 async function passo1(A) {
   if(!RF.obras.length||!RF.disc.length){A.innerHTML='<div class="cartao"><h2 class="tit">Cadastro de obras ou disciplinas não encontrado</h2></div>';return;}
   let ult={};try{ult=JSON.parse(localStorage.getItem('rfUlt')||'{}')||{};}catch(e){}
@@ -578,7 +601,7 @@ async function passo1(A) {
   }
   const periodos = listarMeses(obra);
   const atalhos=ARM.teste&&['engenheiro','gestor'].includes(RF.perfil())?'<details class="rf-clean-teste"><summary>Ferramentas de teste</summary><div>'+[4,5,6,7,8].map(n=>'<button class="btn peq" data-atalho="'+n+'">Etapa '+n+'</button>').join('')+'</div></details>':'';
-  A.innerHTML='<div class="cartao rf-clean">'+trilhaEtapas(1,1,false)+'<div class="rf-clean-inner"><h2 class="tit">Obra e competência</h2>'+
+  A.innerHTML='<div class="cartao rf-clean">'+trilhaEtapas(1,1,false)+'<div class="rf-clean-inner"><div class="rf-inicio-titulo"><h2 class="tit">Obra e competência</h2>'+botaoGuiado+'</div>'+
     '<div class="rf-clean-fields"><label for="selObra">Obra<select id="selObra" '+(RF.obras.length===1?'disabled':'')+'>'+obras+'</select></label>'+
     '<label for="selMes">Mês e ano pendentes<select id="selMes">'+periodos+'</select></label></div>'+
     '<div id="estado1" class="rf-clean-status" role="status"></div><div id="acoes1" class="rf-clean-action"></div>'+atalhos+'</div></div>';
@@ -724,6 +747,7 @@ function controlesEdicao(rel,n) {
     <span class="rf-obra-edicao" title="${esc(rel.obra_nome)}">${esc(rel.obra_nome)}</span>
     <span>${mesCurto(rel.competencia)}</span>
     <span class="salvo" role="status" id="salvo"></span>
+    ${botaoGuiado}
     <button type="button" class="btn peq" data-nav id="btnSair">Salvar e sair</button>
   </div>${bannerObs(rel,n)}`;
 }
@@ -1160,6 +1184,7 @@ document.addEventListener('click', async e => {
   if ((RF.subindo || RF.preparando) && e.target.closest('button, [data-aba], a')) { e.preventDefault(); e.stopPropagation(); RF.msg(RF.preparando ? 'Aguarde: o relatório de exemplo ainda está sendo preparado.' : 'Aguarde: as fotos ainda estão sendo gravadas.', 'aviso'); return; }
   if(RF.enviando&&!e.target.closest('.modal,.rf-git-dialogo')&&e.target.closest('button,a,[data-aba]')){e.preventDefault();return;}
   const t = e.target; let b;
+  if ((b = t.closest('[data-modo-guiado]'))) return irParaGuiado(b);
   if ((b = t.closest('[data-aba]'))) { RF.s.rev = null; RF.s.aba = b.dataset.aba; RF.s.passo = RF.s.aba === 'rel' ? 1 : RF.s.passo; return render(); }
   if (t.closest('#btnInicio')) { if (RF.s.rel) await RF.salvarAgora(); RF.s.origem = null; RF.s.aba = RF.casa(); RF.s.passo = 1; RF.s.rel = null; return render(); }
   if (t.closest('#btnExcluirEtapa') && RF.s.rel) return RF.excluirRascunho(RF.s.rel);

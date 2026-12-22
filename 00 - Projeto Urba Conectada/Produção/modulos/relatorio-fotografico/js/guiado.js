@@ -29,6 +29,10 @@ window.criarRelatorioGuiado = function(RF, {limiteDe, avaliarReflexo}) {
   const erro = t => `<p role="alert" class="atencao">${esc(t)}</p>`;
   let escolha, versaoTela=0, navegando=false, rascunhoAtual, detalhe, servicoPos=0, diaEditado=0;
 
+  const origem=new URL(location.href).searchParams;
+  if(origem.has('obra'))escolha={obra:origem.get('obra'),comp:origem.get('mes')};
+  let retomar=origem.get('retomar')==='1';
+
   function focoTopo(){
     window.scrollTo(0,0);
     $('h1',app)?.focus({preventScroll:true});
@@ -68,6 +72,19 @@ window.criarRelatorioGuiado = function(RF, {limiteDe, avaliarReflexo}) {
     const cal=RF.calendario(lista);
     const obra=RF.obra(escolha?.obra)||RF.obra(s.obraId)||RF.obra(ult.obra)||RF.obras.find(o=>cal.opcoesPendentes(o.id).comp)||RF.obras[0];
     const sel=cal.opcoesPendentes(obra.id,escolha?.comp);
+    if(retomar){
+      retomar=false;
+      // Só retoma um rascunho existente da mesma obra e competência.
+      if(obra.id==escolha?.obra && sel.comp && sel.comp===escolha.comp){
+        const r=await RF.carregarRel(obra.id,sel.comp);
+        if(token!==versaoTela)return;
+        if(r&&!RF.somenteLeitura(r)){
+          s.aba='rel';
+          await RF.abrirRel(obra.id,sel.comp,Math.max(3,r.etapa||3));
+          if(s.rel){focoTopo();return;}
+        }
+      }
+    }
     const comp=sel.comp, rel=lista.find(r=>r.obra_id==obra.id && r.competencia===comp);
     escolha={obra:obra.id,comp};
     const campo=(id,icone,label,selecionada,opcoes,n)=>`<div class="seletor">${ic(icone)}<span>${label}
