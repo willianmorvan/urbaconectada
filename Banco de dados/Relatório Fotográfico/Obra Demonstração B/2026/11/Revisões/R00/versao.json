@@ -1,0 +1,362 @@
+{
+ "id": "900002_2026-11",
+ "rascunho_uid": "b4f47019-8b1b-4623-9d12-ebb132a450ed",
+ "obra_id": 900002,
+ "obra_nome": "Obra Demonstração B",
+ "competencia": "2026-11",
+ "status": "rascunho",
+ "etapa": 8,
+ "etapa_max": 8,
+ "fluxo_etapas": 8,
+ "sem_conferencia": true,
+ "catalogo_disciplinas": 1,
+ "rev": 43,
+ "versao_atual": null,
+ "chuva": {
+  "1": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "2": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "3": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "4": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "5": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "6": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "7": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "8": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "9": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "10": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "11": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "12": {
+   "mm": 50,
+   "condicao": "praticavel"
+  },
+  "13": {
+   "mm": 0,
+   "condicao": "reflexo"
+  },
+  "14": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "15": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "16": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "17": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "18": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "19": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "20": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "21": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "22": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "23": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "24": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "25": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "26": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "27": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "28": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "29": {
+   "mm": 0,
+   "zero_automatico": true
+  },
+  "30": {
+   "mm": 0,
+   "zero_automatico": true
+  }
+ },
+ "disciplinas": [
+  {
+   "id": "d7",
+   "nome": "Canteiro de obras",
+   "extra": false,
+   "minimo": 1,
+   "pct": 100,
+   "sem_atividade": false,
+   "na": false,
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d1",
+   "nome": "Terraplenagem",
+   "extra": false,
+   "minimo": 1,
+   "pct": 30,
+   "sem_atividade": false,
+   "na": false,
+   "just_sem_evidencia": "",
+   "fotos": [
+    {
+     "id": "f_900002_2026-11_mxyl9qlw75vlu",
+     "desc": "ESCAVAÇÃO"
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "nome": "Drenagem profunda",
+   "extra": false,
+   "minimo": 1,
+   "pct": null,
+   "sem_atividade": false,
+   "na": false,
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d4",
+   "nome": "Abastecimento de água",
+   "extra": false,
+   "minimo": 1,
+   "pct": null,
+   "sem_atividade": false,
+   "na": false,
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d3",
+   "nome": "Esgotamento sanitário",
+   "extra": false,
+   "minimo": 1,
+   "pct": null,
+   "sem_atividade": false,
+   "na": false,
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d8",
+   "nome": "Drenagem superficial",
+   "extra": false,
+   "minimo": 1,
+   "pct": null,
+   "sem_atividade": false,
+   "na": false,
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d5",
+   "nome": "Pavimentação",
+   "extra": false,
+   "minimo": 1,
+   "pct": 40,
+   "sem_atividade": false,
+   "na": false,
+   "just_sem_evidencia": "",
+   "fotos": [
+    {
+     "id": "f_900002_2026-11_mxylamr1rlknp",
+     "desc": "PAVIMENTAÇÃO"
+    },
+    {
+     "id": "f_900002_2026-11_mxylan7lcwxip",
+     "desc": "PAVIMENTAÇÃO"
+    },
+    {
+     "id": "f_900002_2026-11_mxylanycmeaqj",
+     "desc": "PAVIMENTAÇÃO"
+    },
+    {
+     "id": "f_900002_2026-11_mxylanmvgbud6",
+     "desc": "PAVIMENTAÇÃO"
+    },
+    {
+     "id": "f_900002_2026-11_mxylaoaml0sbk",
+     "desc": "PAVIMENTAÇÃO"
+    }
+   ]
+  },
+  {
+   "id": "d9",
+   "nome": "Obras complementares",
+   "extra": false,
+   "minimo": 1,
+   "pct": null,
+   "sem_atividade": false,
+   "na": false,
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d10",
+   "nome": "Áreas edificáveis",
+   "extra": false,
+   "minimo": 1,
+   "pct": null,
+   "sem_atividade": false,
+   "na": false,
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d6",
+   "nome": "Rede elétrica",
+   "extra": false,
+   "minimo": 1,
+   "pct": null,
+   "sem_atividade": false,
+   "na": false,
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d11",
+   "nome": "Arborização urbana",
+   "extra": false,
+   "minimo": 1,
+   "pct": null,
+   "sem_atividade": false,
+   "na": false,
+   "just_sem_evidencia": "",
+   "fotos": []
+  },
+  {
+   "id": "d12",
+   "nome": "Obra de lançamento",
+   "extra": false,
+   "minimo": 1,
+   "pct": 100,
+   "sem_atividade": false,
+   "na": false,
+   "just_sem_evidencia": "",
+   "fotos": []
+  }
+ ],
+ "visao": [
+  {
+   "id": "f_900002_2026-11_mxylbbv8qm7yg",
+   "desc": "VISÃO GERAL DA OBRA"
+  }
+ ],
+ "visao_excecao": "",
+ "avulsas": [
+  {
+   "id": "f_900002_2026-11_mxylbli6wp8gb"
+  },
+  {
+   "id": "f_900002_2026-11_mxylblts2rv3r"
+  },
+  {
+   "id": "f_900002_2026-11_mxylbm4sqp5mw"
+  },
+  {
+   "id": "f_900002_2026-11_mxylbmfonwxfi"
+  }
+ ],
+ "avulsas_ok": false,
+ "sem_avulsas": false,
+ "conferido": null,
+ "pdf": null,
+ "devolutiva": [],
+ "prazo_inicial": "2026-12-14",
+ "criado_em": "2026-12-22T07:49:06",
+ "alterado_em": "2026-12-22T07:59:06",
+ "alterado_por": "Usuário Demonstração · Engenheiro da obra",
+ "versao": "R00",
+ "enviado_em": "2026-12-22T08:23:16",
+ "enviado_por": "Usuário Demonstração · Engenheiro da obra",
+ "dados_fixos": [
+  {
+   "k": "Cidade / UF",
+   "v": "Ribeirão Preto / SP",
+   "ob": 1
+  },
+  {
+   "k": "Tipo",
+   "v": "Loteamento aberto",
+   "ob": 1
+  },
+  {
+   "k": "Quantidade de lotes",
+   "v": "240",
+   "ob": 1
+  },
+  {
+   "k": "Área total (m²)",
+   "v": "120.000",
+   "ob": 1
+  },
+  {
+   "k": "Área útil (m²)",
+   "v": "67.200",
+   "ob": 1
+  },
+  {
+   "k": "Extensão viária (m)",
+   "v": "2.640",
+   "ob": 0
+  }
+ ]
+}
