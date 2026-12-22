@@ -176,26 +176,24 @@ window.criarRelatorioGuiado = function(RF, {limiteDe, avaliarReflexo}) {
   function pendencia(d){
     if(RF.fotosSemServico(d.fotos))return 'Descreva a foto';
     if(d.na)return '';
-    if(d.pct==null||d.pct==='')return 'Informar %';
     return RF.stDisc(s.rel,d)[0]==='Pendente'?'Rever avanço':'';
   }
   function servicos(r){
-    const faltam=r.disciplinas.filter(d=>!d.na && d.pct==null && limiteDe(d).min===0);
     const lista=r.disciplinas.map((d,i)=>{
-      const falta=pendencia(d), valor=d.na?'Não se aplica':d.pct==null?'':pct(d.pct);
+      const falta=pendencia(d), valor=d.na?'Não se aplica':d.pct==null||d.pct===''?'':pct(d.pct);
       const mudou=!d.na && +d.pct>(d.base_fisica?.pct??0);
       return botao('servico',`<span class="linha-servico"><span>${esc(d.nome)}</span>
         ${falta?`<small>${falta}</small>`:d.sem_atividade?'<small>Sem atividade</small>':''}</span>
         ${d.fotos.length?ic('foto'):''}<strong>${valor}</strong>${ic('abrir')}`,'servico'+(falta?' falta':mudou?' mudou':''),`data-item="${i}"`);
     }).join('');
     return titulo('O que avançou na obra?',r.disciplinas.some(d=>d.base_fisica)?
-      'Mantivemos os percentuais anteriores. Toque em um serviço para atualizar o total ou incluir fotos.':
-      'Toque em um serviço para informar o total já feito e incluir fotos.')+
-      `<div class="servicos">${lista}</div>${faltam.length?botao('zerar','Marcar os serviços sem percentual como 0%','texto'):''}`;
+      'Os percentuais anteriores já estão preenchidos. Atualize apenas o que avançou ou inclua fotos.':
+      'Toque nos serviços que avançaram. Os demais podem ficar em branco.')+
+      `<div class="servicos">${lista}</div>`;
   }
   function numerico(d){
     const {min,max}=limiteDe(d);
-    const legenda=d.base_fisica?`Em ${mes(d.base_fisica.comp)}, a obra já tinha concluído <b>${pct(d.base_fisica.pct)}</b> deste serviço.`:'Informe o total desde o início da obra.';
+    const legenda=d.base_fisica?`Em ${mes(d.base_fisica.comp)}, a obra já tinha concluído <b>${pct(d.base_fisica.pct)}</b> deste serviço.`:'Se o serviço ainda não começou, deixe em branco.';
     return `<div class="percentual">
       <label class="campo">Quanto já foi feito? <span class="numero"><input id="total" inputmode="decimal" placeholder="0" value="${d.na||d.pct==null?'':String(d.pct).replace('.',',')}" aria-describedby="base erroTotal" ${d.na||d.sem_atividade||min===max?'disabled':''}><b>%</b></span></label>
       <p id="base">${legenda}</p><div role="alert" id="erroTotal"></div>
@@ -207,10 +205,11 @@ window.criarRelatorioGuiado = function(RF, {limiteDe, avaliarReflexo}) {
     if(!el||el.disabled)return true;
     const d=detalhe, {min,max}=limiteDe(d), raw=el.value.trim().replace(',','.');
     const valor=Number(raw), valido=/^\d+(\.\d*)?$/.test(raw)&&valor>=min&&valor<=max;
-    const vazio=!raw&&!min&&d.pct==null;
+    const vazio=!raw&&min===0;
     el.setAttribute('aria-invalid',String(!valido&&!vazio));
     $('#erroTotal').textContent=valido||vazio?'':`Informe um total entre ${pct(min)} e ${pct(max)}.`;
-    if(valido&&valor!==d.pct){d.pct=valor;RF.alterou();}
+    const novo=vazio?null:valor;
+    if((valido||vazio)&&novo!==d.pct){d.pct=novo;RF.alterou();}
     return valido||vazio;
   }
   function situacao(el){
@@ -378,7 +377,6 @@ window.criarRelatorioGuiado = function(RF, {limiteDe, avaliarReflexo}) {
   }
   async function avancar(r){
     if(detalhe){
-      if(!detalhe.na&&detalhe.pct==null){$('#total')?.focus();return mostrarErro('Informe o percentual ou marque “Sem atividade no mês”.');}
       if(RF.fotosSemServico(detalhe.fotos)){
         $$('[data-fdesc]',app).find(t=>!t.value.trim())?.focus();
         return mostrarErro('Descreva o serviço de cada foto.');
@@ -392,7 +390,7 @@ window.criarRelatorioGuiado = function(RF, {limiteDe, avaliarReflexo}) {
       if(falta){
         servicoPos=window.scrollY;
         await mudar(5,falta);
-        if(detalhe===falta)mostrarErro(pendencia(falta)==='Informar %'?'Falta informar o total deste serviço.':pendencia(falta));
+        if(detalhe===falta)mostrarErro(pendencia(falta));
         return;
       }
     }
@@ -428,12 +426,6 @@ window.criarRelatorioGuiado = function(RF, {limiteDe, avaliarReflexo}) {
       case 'proximo': return avancar(r);
       case 'dia': return editarDia(r,+b.dataset.dia);
       case 'servico': servicoPos=window.scrollY;return mudar(5,r.disciplinas[+b.dataset.item]);
-      case 'zerar': {
-        const vazios=r.disciplinas.filter(d=>!d.na&&d.pct==null&&limiteDe(d).min===0);
-        return perguntar(`<h2 id="perguntaTitulo">Marcar os serviços sem percentual como 0%?</h2><p>Os valores já preenchidos serão mantidos.</p>${botoesModal('Marcar 0%')}`,()=>{
-          vazios.forEach(d=>{d.pct=0;});RF.alterou();desenhar();
-        });
-      }
       case 'repetir': {
         const fonte=detalhe.fotos.find(f=>RF.servicoPreenchido(f));
         if(!fonte)return mostrarErro('Preencha a descrição de uma foto primeiro.');

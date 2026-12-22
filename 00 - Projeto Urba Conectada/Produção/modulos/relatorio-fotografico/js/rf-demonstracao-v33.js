@@ -319,7 +319,7 @@ function calcularLimites(d, comp, fontes) {
 }
 function erroFisico(d, limite=limiteDe(d)) {
   const {min,max,posterior}=limite, v=evoValor(d.pct);
-  if (d.na && min===0) return '';
+  if (min===0 && (d.na || d.pct==null || d.pct==='')) return '';
   if (d.na || (min>0 && (v===null || v<min)))
     return d.nome+' já atingiu '+pctTexto(min)+'. Mantenha esse valor ou informe um avanço.';
   if (v===null) return d.nome+' precisa de um percentual entre 0 e 100%.';
@@ -559,7 +559,7 @@ async function irParaGuiado(botao){
   if(botao.disabled)return;
   botao.disabled=true;
   try{
-    const destino=new URL('guiado.html?v=2',location.href);
+    const destino=new URL('guiado.html?v=3',location.href);
     const atual=new URL(location.href);
     if(atual.searchParams.has('somenteLocal'))destino.searchParams.set('somenteLocal','1');
     const rel=RF.s.passo>1?RF.s.rel:null;
@@ -992,7 +992,7 @@ function p4(rel) {
     </div>`;
   }).join('');
   const comBase=rel.disciplinas.some(d=>evoAnt(d)!=null);
-  return `<h2 class="tit">Evolução física da obra</h2><p class="sub">${comBase?'O acumulado anterior já está preenchido. Atualize apenas as disciplinas que avançaram.':'Informe o percentual acumulado de cada disciplina.'}</p>
+  return `<h2 class="tit">Evolução física da obra</h2><p class="sub">${comBase?'O acumulado anterior já está preenchido. Atualize apenas as disciplinas que avançaram.':'Preencha apenas as disciplinas iniciadas. As demais podem ficar em branco.'}</p>
     ${comBase?'<div class="rf-evo-leg"><span>Acumulado anterior</span><span>Avanço em pontos percentuais</span></div>':''}
     <div class="rf-evo-head"><span>Disciplina e referência</span><span>Acumulado</span><span>Progresso até 100%</span><span>Situação</span></div>
     <div id="rfEvoLinhas">${linhas}</div><div class="rf-evo-bottom"><span id="rfEvoResumo"></span></div>`;
@@ -1008,7 +1008,7 @@ function atualizarEvo(){
     row.classList.toggle('rf-evo-concluida',concluida);
     const sit=$('[data-evo-sit]',row);
     sit.disabled=ro||min===100;
-    sit.querySelector('option[value=normal]').textContent=concluida?'✓ Concluída':'Em atividade';
+    sit.querySelector('option[value=normal]').textContent=concluida?'✓ Concluída':evoValor(d.pct)===null?'Não iniciada':'Em atividade';
     sit.querySelector('option[value=sem]').textContent=concluida?'✓ Concluída · sem atividade':'Sem atividade';
     $('[data-evo-pct]',row).disabled=ro||d.na||min===100||(d.sem_atividade&&evoAnt(d)!=null);
   });
@@ -1021,7 +1021,7 @@ function digitarEvolucao(t,finalizar) {
   if (!d || t.disabled || RF.somenteLeitura(rel)) return;
   const {min,max,posterior}=limiteDe(d), v=evoValor(t.value);
   const aviso=$('.rf-evo-alerta',t.closest('[data-evo-row]'));
-  const vazio=t.value==='' && !t.validity.badInput && min===0 && evoAnt(d)==null;
+  const vazio=t.value==='' && !t.validity.badInput && min===0;
   // Permite digitar "7" antes de "75", sem gravar 7% sobre uma base de 60%.
   const invalido=!vazio && (v===null || v<min || v>max);
   t.setAttribute('aria-invalid',String(invalido&&!finalizar));
