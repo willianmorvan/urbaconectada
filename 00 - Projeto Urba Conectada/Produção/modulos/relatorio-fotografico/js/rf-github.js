@@ -327,10 +327,22 @@ window.iniciarGitRF=function (RF, local) {
       const tx=await git.iniciar(), anterior=pacotes.get(id), localMarca=rel._git||'';
       exigir((tx.indice.relatorios[id]?.marca||'')===localMarca && (anterior?.rel._git||'')===localMarca,
         'Já existe outra versão desta obra e competência no GitHub. Volte ao início e clique em Atualizar. Nada foi sobrescrito.');
+      if (['em_analise','aprovado'].includes(rel.status)) {
+        // O índice da transação pode ter mudado enquanto o assistente estava aberto.
+        const prefixo=rel.obra_id+'_';
+        const ids=new Set([...Object.keys(tx.indice.relatorios),...pacotes.keys()]);
+        for (const outro of ids) {
+          if (outro===id || !outro.startsWith(prefixo)) continue;
+          exigir(tx.indice.relatorios[outro]?.marca===pacotes.get(outro)?.rel._git,
+            'Outro mês desta obra mudou. Volte à lista, clique em Atualizar e confira a evolução física.');
+        }
+        await RF.validarEvolucao(rel);
+      }
       const marca=crypto.randomUUID(), p=anterior?clone(anterior):{revisoes:{},fotos:{}};
       p.seq=++tx.indice.seq;p.rel={...clone(rel),_git:marca};
       await anexarRevisoes(tx,p);
       validar(p,id,marca);
+      if (['em_analise','aprovado'].includes(rel.status)) await RF.validarEvolucao(p.revisoes[rel.versao_atual]);
       if(rel.status==='aprovado')await arquivar(tx,p);
       tx.json(dir+'/relatorio.json',p);
       tx.indice.relatorios[id]={marca,versao:rel.versao_atual,status:rel.status};

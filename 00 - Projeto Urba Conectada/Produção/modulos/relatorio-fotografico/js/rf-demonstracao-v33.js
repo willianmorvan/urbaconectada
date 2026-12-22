@@ -7,7 +7,7 @@
    ===================================================================== */
 (function(){
 'use strict';
-const RF = window.RF = { s: { aba: 'rel', passo: 1, discAt: null, selDias: new Set(), ant: {} }, fm: {}, cfg: null, obras: [], disc: [], demo: false };
+const RF = window.RF = { s: { aba: 'rel', passo: 1, discAt: null, selDias: new Set() }, fm: {}, cfg: null, obras: [], disc: [], demo: false };
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad = n => String(n).padStart(2, '0');
@@ -71,7 +71,7 @@ const normalDisc = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/
 const aliasesDisc = {'drenagem':'drenagem profunda','rede de agua':'abastecimento de agua','rede de esgoto':'esgotamento sanitario'};
 const nomeDisc = n => aliasesDisc[normalDisc(n)]||normalDisc(n);
 const catalogoDisc = () => DISC_PADRAO.map(([id,disciplina],i)=>({id,disciplina,ativa:true,ordem:i+1,minimo_fotos:1}));
-const novaDiscPadrao = d => ({id:'d'+d.id,nome:d.disciplina,extra:false,minimo:d.minimo_fotos,pct:null,sem_atividade:false,na:false,just_reducao:'',just_sem_evidencia:'',fotos:[]});
+const novaDiscPadrao = d => ({id:'d'+d.id,nome:d.disciplina,extra:false,minimo:d.minimo_fotos,pct:null,sem_atividade:false,na:false,just_sem_evidencia:'',fotos:[]});
 RF.migrarDisciplinas = r => {
  if(!r||r.catalogo_disciplinas===1||!['rascunho','a_corrigir'].includes(r.status))return r;
  const antigas=r.disciplinas||[],usadas=new Set(),idMap=new Map();
@@ -258,6 +258,106 @@ RF.aApagar = [];   // fotos tiradas do relatório: o arquivo só é apagado depo
 RF.apagarFotoSeLivre = async (rel, id) => { if (rel.versoes && rel.versoes.length) return; RF.aApagar.push({ rel: rel.id, id }); };
 async function limparFotos(rel) { const l = RF.aApagar.filter(x => x.rel === rel.id); RF.aApagar = RF.aApagar.filter(x => x.rel !== rel.id); const usadas = RF.idsFotos(rel); for (const x of l) { if (usadas.includes(x.id)) continue; try { await RF.db.del('foto', x.id); await RF.db.del('fmeta', x.id); delete RF.fm[x.id]; } catch (e) {} } }
 
+// Os limites pertencem à disciplina desta obra e competência. Não dependem da aba ativa.
+const limitesFisicos = new WeakMap();
+const limiteDe = d => limitesFisicos.get(d) || {min:d.base_fisica?.pct ?? 0, max:100, anterior:d.base_fisica || null};
+function evoAnt(d) { return limiteDe(d).anterior?.pct ?? null; }
+function evoValor(v) { return v!=='' && v!=null && Number.isFinite(+v) && +v>=0 && +v<=100 ? +v : null; }
+const pctTexto = v => fmtN(v, 4)+'%';
+const mesCurto = c => c.slice(5)+'/'+c.slice(0,4);
+function variacao(d) {
+  const n=evoValor(d.pct), a=evoAnt(d);
+  if (d.na || a==null || n==null) return '';
+  const delta = Math.round((n-a)*1e6)/1e6;
+  return delta===0 ? 'Sem avanço' : (delta>0?'+':'')+fmtN(delta,4)+' p.p.';
+}
+RF.variacaoFisica = variacao;
+
+async function fontesFisicas(rel) {
+  const fontes = [];
+  for (const r of await RF.db.todos('rel')) {
+    if (String(r.obra_id)!==String(rel.obra_id) || !r.competencia) continue;
+    // Um rascunho de revisão não substitui o que já foi aprovado.
+    const aprovada = r.aprovada?.v || r.aprovada_v;
+    if (r.status==='aprovado') fontes.push(r);
+    else if (aprovada) {
+      const snap = await RF.db.get('versao', r.id+'#'+aprovada);
+      if (!snap || snap.id!==r.id || !Array.isArray(snap.disciplinas))
+        throw new Error('Não foi possível conferir a versão aprovada de '+nomeComp(r.competencia)+'. Atualize os relatórios.');
+      fontes.push(snap);
+    }
+    if (r.status==='em_analise' && r.competencia!==rel.competencia) fontes.push(r);
+  }
+  return fontes.sort((a,b)=>b.competencia.localeCompare(a.competencia));
+}
+function calcularLimites(d, comp, fontes) {
+  let anterior=null, min=0, max=100, posterior=null;
+  for (const r of fontes) {
+    const ds = r.disciplinas || [];
+    const item = (r.catalogo_disciplinas===1 && ds.find(x=>x.id===d.id)) ||
+      ds.find(x=>nomeDisc(x.nome)===nomeDisc(d.nome));
+    if (!item || item.na) continue;
+    const pct = evoValor(item.pct);
+    if (pct==null) continue;
+    if (r.competencia > comp) {
+      if (pct <= max) { max=pct; posterior=r.competencia; }
+    } else {
+      min=Math.max(min,pct);
+      if (r.competencia < comp && (!anterior || pct>anterior.pct))
+        anterior={comp:r.competencia,pct};
+    }
+  }
+  // Em uma consulta offline, preserve a referência já gravada no rascunho.
+  const salva=d.base_fisica;
+  if (salva && salva.comp<comp && evoValor(salva.pct)!=null && (!anterior || salva.pct>anterior.pct)) {
+    anterior=salva;
+    min=Math.max(min,salva.pct);
+  }
+  return {min,max,anterior,posterior};
+}
+function erroFisico(d, limite=limiteDe(d)) {
+  const {min,max,posterior}=limite, v=evoValor(d.pct);
+  if (d.na && min===0) return '';
+  if (d.na || (min>0 && (v===null || v<min)))
+    return d.nome+' já atingiu '+pctTexto(min)+'. Mantenha esse valor ou informe um avanço.';
+  if (v===null) return d.nome+' precisa de um percentual entre 0 e 100%.';
+  if (v>max) return d.nome+' tem '+pctTexto(max)+' em '+mesCurto(posterior)+'. Revise a sequência das entregas.';
+  return '';
+}
+// Somente rascunhos editáveis recebem valores. Relatórios enviados são lidos sem alterações.
+RF.prepararEvolucao = async (rel, preencher=false) => {
+  const fontes=await fontesFisicas(rel);
+  let mudou=false;
+  for (const d of rel.disciplinas) {
+    const limite=calcularLimites(d,rel.competencia,fontes);
+    limitesFisicos.set(d,limite);
+    if (!preencher || !['rascunho','a_corrigir'].includes(rel.status)) continue;
+    const {anterior,min}=limite;
+    if (anterior && (d.base_fisica?.comp!==anterior.comp || d.base_fisica?.pct!==anterior.pct)) {
+      d.base_fisica=anterior;
+      mudou=true;
+    } else if (!anterior && d.base_fisica) { delete d.base_fisica; mudou=true; }
+    if (min>0 && d.na) { d.na=false; mudou=true; }
+    if (!d.na && (min>0 || anterior) && (d.pct==null || d.pct==='' || +d.pct<min)) {
+      d.pct=min;
+      mudou=true;
+    }
+  }
+  return mudou;
+};
+RF.validarEvolucao = async rel => {
+  const fontes=await fontesFisicas(rel);
+  for (const item of catalogoDisc()) {
+    if (rel.disciplinas.some(d=>d.id==='d'+item.id || nomeDisc(d.nome)===nomeDisc(item.disciplina))) continue;
+    if (calcularLimites(novaDiscPadrao(item),rel.competencia,fontes).min>0)
+      throw new Error('Falta a disciplina '+item.disciplina+' que já possui avanço registrado.');
+  }
+  for (const d of rel.disciplinas) {
+    const erro=erroFisico(d,calcularLimites(d,rel.competencia,fontes));
+    if (erro) throw new Error(erro+' Volte à evolução física.');
+  }
+};
+
 /* ---------- relatório ---------- */
 RF.novoRel = (obra, comp) => ({
   id: obra.id + '_' + comp, rascunho_uid: crypto.randomUUID(), obra_id: obra.id, obra_nome: obra.nome, competencia: comp, status: 'rascunho', etapa: 2, etapa_max: 2, fluxo_etapas:9, catalogo_disciplinas:1, rev: 0,
@@ -279,6 +379,16 @@ RF.salvar = async (rel, forcar) => travaRel(rel.id,async()=>{
   if ((at?._git || '') !== (rel._git || '')) throw new Error('Existe uma atualização no GitHub. Abra a versão compartilhada antes de continuar.');
   if (at && !forcar && (at.rev || 0) !== (rel.rev || 0)) { const e = new Error('conflito'); e.conflito = true; throw e; }
   if (at && forcar) rel.rev = Math.max(rel.rev || 0, at.rev || 0);
+  if (!at && rel.status==='rascunho') await RF.prepararEvolucao(rel,true);
+  if (rel.status==='aprovado' || rel.status==='em_analise') await RF.validarEvolucao(rel);
+  else if (['rascunho','a_corrigir'].includes(rel.status)) {
+    if (rel.disciplinas.some(d=>!limitesFisicos.has(d))) await RF.prepararEvolucao(rel,true);
+    for (const d of rel.disciplinas) {
+      const {min,max}=limiteDe(d);
+      if ((min>0 && (d.na || evoValor(d.pct)==null || +d.pct<min)) || (!d.na && +d.pct>max))
+        throw new Error(erroFisico(d));
+    }
+  }
   const prox = {...rel, rev:(rel.rev || 0) + 1, alterado_em:iso(), alterado_por:RF.quem()};
   if (RF.git && RF.git.transicao(at, prox)) await RF.git.publicar(prox);
   else await RF.db.put('rel', prox.id, prox);
@@ -342,11 +452,10 @@ RF.pend = rel => {
   if(neg.length)P[3].push('Corrija as leituras inválidas dos dias: '+neg.join(', ')+'.');
   rel.disciplinas.forEach(d => {
     const semServico=RF.fotosSemServico(d.fotos);if(semServico)P[5].push(`${d.nome}: informe o serviço de ${semServico} foto(s).`);
-    if (d.na) return; const n = d.nome, ant = RF.s.ant[d.id] != null ? RF.s.ant[d.id] : RF.s.ant['n:' + d.nome];
-    if (d.pct == null || d.pct === '') { P[4].push(`${n}: informe o percentual acumulado.`); return; }
-    if (!Number.isFinite(+d.pct) || +d.pct < 0 || +d.pct > 100) P[4].push(`${n}: percentual precisa ficar entre 0 e 100.`);
-    if (ant != null && +d.pct < ant && !(d.just_reducao || '').trim()) P[4].push(`${n}: o percentual caiu em relação ao mês anterior (${fmtN(ant, 1)}%). Escreva o motivo.`);
-    if (d.sem_atividade) { if (ant != null && +d.pct > ant) { if (!(d.just_sem_evidencia || '').trim()) P[4].push(`${n}: o percentual subiu, mas você marcou “sem atividade”. Explique.`); } return; }
+    const erro=erroFisico(d);
+    if (erro) P[4].push(erro);
+    else if (!d.na && d.sem_atividade && evoAnt(d)!=null && +d.pct>limiteDe(d).min)
+      P[4].push(d.nome+' teve avanço. Selecione “Em atividade” ou mantenha o percentual anterior.');
 
 
   });
@@ -431,10 +540,16 @@ function heroInfo() {
     : 'Fotos, chuvas e evolução física de cada obra, mês a mês.';
 }
 RF.render = render;
-RF.abrirRel = async (obraId, comp, passo) => { if (RF.s.aba !== 'rel') RF.s.origem = RF.s.aba; RF.s.aba = 'rel'; RF.s.obraId = obraId; const [a, m] = comp.split('-'); RF.s.ano = +a; RF.s.mes = +m; RF.s.rel = await RF.carregarRel(obraId, comp); if (!RF.s.rel) return; await RF.carregarMeta(RF.s.rel); await carregarAnt(RF.s.rel); RF.s.passo = passo || RF.s.rel.etapa || 2; if (RF.s.passo < 2) RF.s.passo = 2; RF.s.discAt = null; RF.s.selDias = new Set(); await render(); window.scrollTo(0, 0); };
-async function carregarAnt(rel) { RF.s.ant = {}; const a = await RF.db.get('rel', rel.obra_id + '_' + compAnt(rel.competencia));
+RF.abrirRel = async (obraId, comp, passo) => { if (RF.s.aba !== 'rel') RF.s.origem = RF.s.aba; RF.s.aba = 'rel'; RF.s.obraId = obraId; const [a, m] = comp.split('-'); RF.s.ano = +a; RF.s.mes = +m; RF.s.rel = await RF.carregarRel(obraId, comp); if (!RF.s.rel) return; await RF.carregarMeta(RF.s.rel); await carregarAnt(RF.s.rel); RF.s.passo = passo || RF.s.rel.etapa || 2; if (RF.s.passo < 2) RF.s.passo = 2; RF.s.discAt = null; RF.s.selDias = new Set(); if (RF.pendenteSalvar && !RF.somenteLeitura(RF.s.rel)) await RF.salvarAgora(); await render(); window.scrollTo(0, 0); };
+async function carregarAnt(rel) {
+  const a = await RF.db.get('rel', rel.obra_id + '_' + compAnt(rel.competencia));
   RF.s.ultimoDiaAnterior = a?.chuva?.[diasMes(compAnt(rel.competencia))] || null;
-  if (a) a.disciplinas.forEach(d => { if (d.pct != null && d.pct !== '' && !d.na) { RF.s.ant[d.id] = +d.pct; RF.s.ant['n:' + d.nome] = +d.pct; } }); }
+  const editavel=!RF.somenteLeitura(rel);
+  if (await RF.prepararEvolucao(rel,editavel)) {
+    RF.pendenteSalvar=true;
+    RF.msg('Evolução física atualizada com os percentuais anteriores. Confira a etapa 4.');
+  }
+}
 
 /* ---------- etapa 1: obra e competência (RF-01) ---------- */
 async function passo1(A) {
@@ -579,7 +694,7 @@ RF.excluirRascunho = async rel => {
         try{await RF.db.del('foto',id);await RF.db.del('fmeta',id);delete RF.fm[id];}catch(e){pendentes++;}
       }
     });
-    RF.s.rel=null;RF.s.passo=1;RF.s.aba='rel';RF.s.origem=null;RF.s.discAt=null;RF.s.ant={};RF.s.selDias=new Set();
+    RF.s.rel=null;RF.s.passo=1;RF.s.aba='rel';RF.s.origem=null;RF.s.discAt=null;RF.s.selDias=new Set();
     RF.s.obraId=rel.obra_id;[RF.s.ano,RF.s.mes]=rel.competencia.split('-').map(Number);
     RF.msg(pendentes?'Rascunho excluído. Algumas fotos de teste não puderam ser removidas.':'Rascunho excluído. Você pode iniciar novamente.',pendentes?'aviso':'');
     await render();
@@ -785,7 +900,7 @@ function limpaPend(n) { const pb = $('#pendBox'); if (pb && !RF.bloqueia(RF.s.re
 
 /* ---------- etapa 4: evolução e fotos por disciplina (RF-04) ---------- */
 function stDisc(rel, d) {
-  if (d.na) return ['Não se aplica', 'na']; const ant = RF.s.ant[d.id] != null ? RF.s.ant[d.id] : RF.s.ant['n:' + d.nome];
+  if (d.na) return ['Não se aplica', 'na'];
   const base = { ...rel, disciplinas: [d] }, l = RF.pend(base)[4]; return l.length ? ['Pendente', 'pd'] : [d.sem_atividade ? 'Sem atividade' : 'Completa', 'ok'];
 }
 RF.stDisc = stDisc;
@@ -799,28 +914,78 @@ function cartaoFoto(rel, lista, i, f, comDesc, dup) {
   ${obs.map(o => `<div class="obs-rev"><b>${esc(o.area)}:</b> ${esc(o.texto)} <label><input type="checkbox" data-corr="${o.id}"> corrigido</label></div>`).join('')}</div>`;
 }
 function listaRef(rel, ref) { const i = ref.indexOf(':'), t = ref.slice(0, i), id = ref.slice(i + 1); if (t === 'd') return rel.disciplinas.find(d => d.id === id).fotos; if (t === 'v') return rel.visao; return rel.avulsas; }
-function evoAnt(d){return RF.s.ant[d.id]??RF.s.ant['n:'+d.nome]??null;}
-function evoValor(v){return v!==''&&v!=null&&Number.isFinite(+v)&&+v>=0&&+v<=100?+v:null;}
-function evoBar(v,ant){const n=evoValor(v);return '<div class="rf-evo-bar" role="progressbar" aria-label="Percentual acumulado" aria-valuemin="0" aria-valuemax="100" '+(n===null?'':'aria-valuenow="'+n+'"')+'><i style="width:'+(n??0)+'%"></i>'+(ant!=null?'<em style="left:'+Math.min(100,Math.max(0,ant))+'%" title="Mês anterior: '+esc(fmtN(ant,1))+'%"></em>':'')+'</div><span class="rf-evo-valor">'+(n===null?'—':fmtN(n,1)+'%')+'</span>';}
-function p4(rel){
+function evoBar(d) {
+  const n=evoValor(d.pct), ant=evoAnt(d), ganho=variacao(d);
+  if (d.na) return '<span class="rf-evo-valor">Não se aplica</span>';
+  const base=Math.min(n??0, ant??0);
+  const cor=ant==null ? '#29765c' : '#e89a32';
+  return `<div class="rf-evo-bar" role="progressbar" aria-label="${esc(d.nome)}" aria-valuemin="0" aria-valuemax="100" ${n==null?'':'aria-valuenow="'+n+'"'}>
+    <i style="width:${n??0}%;background:${cor}"></i><i class="rf-evo-base" style="width:${base}%"></i></div>
+    <span class="rf-evo-delta">${ant===100?'Concluída':ganho || (n==null?'—':pctTexto(n))}</span>`;
+}
+function p4(rel) {
   const linhas=rel.disciplinas.map(d=>{
-    const ant=evoAnt(d),v=evoValor(d.pct),id=esc(d.id);
-    return '<div class="rf-evo-row" data-evo-row="'+id+'"><div class="rf-evo-nome"><b>'+esc(d.nome)+'</b>'+(ant!=null?'<small>Anterior: '+fmtN(ant,1)+'%</small>':'')+'</div><div class="rf-evo-in"><input type="number" min="0" max="100" step="0.1" placeholder="Digite" data-evo-pct="'+id+'" aria-label="Percentual de '+esc(d.nome)+'" value="'+esc(d.pct??'')+'" '+(d.na?'disabled':'')+'><span>%</span></div><div class="rf-evo-vis">'+evoBar(d.pct,ant)+'</div><select data-evo-sit="'+id+'" aria-label="Situação de '+esc(d.nome)+'"><option value="normal" '+(!d.na&&!d.sem_atividade?'selected':'')+'>Em atividade</option><option value="sem" '+(!d.na&&d.sem_atividade?'selected':'')+'>Sem atividade</option><option value="na" '+(d.na?'selected':'')+'>Não se aplica</option></select><div class="rf-evo-just" hidden><label>Justifique a diferença em relação ao mês anterior</label><input type="text" data-evo-just="'+id+'" placeholder="Motivo"></div></div>';
+    const {min,max,anterior}=limiteDe(d), id=esc(d.id);
+    const origem=anterior ? mesCurto(anterior.comp)+' · '+pctTexto(anterior.pct) : 'Sem medição anterior';
+    return `<div class="rf-evo-row" data-evo-row="${id}">
+      <div class="rf-evo-nome"><b>${esc(d.nome)}</b><small>${origem}</small></div>
+      <div class="rf-evo-in"><input type="number" min="${min}" max="${max}" step="any" inputmode="decimal" placeholder="Digite" data-evo-pct="${id}" aria-label="Acumulado de ${esc(d.nome)}" aria-describedby="limite-${id}" value="${esc(d.pct??'')}" ${d.na||min===100?'disabled':''}><span>%</span></div>
+      <div class="rf-evo-vis">${evoBar(d)}</div>
+      <select data-evo-sit="${id}" aria-label="Situação de ${esc(d.nome)}" ${min===100?'disabled':''}>
+        <option value="normal" ${!d.na&&!d.sem_atividade?'selected':''}>Em atividade</option>
+        <option value="sem" ${!d.na&&d.sem_atividade?'selected':''}>Sem atividade</option>
+        <option value="na" ${d.na?'selected':''} ${min>0?'disabled':''}>Não se aplica</option>
+      </select>
+      <div class="rf-evo-alerta" role="status" id="limite-${id}" hidden></div>
+    </div>`;
   }).join('');
-  return '<h2 class="tit">Evolução física da obra</h2><p class="sub">Informe o percentual acumulado de cada disciplina. 100% representa a conclusão.</p><div class="rf-evo-head"><span>Disciplina</span><span>Executado</span><span>Progresso até 100%</span><span>Situação</span></div><div id="rfEvoLinhas">'+linhas+'</div><div class="rf-evo-bottom"><span id="rfEvoResumo"></span></div>';
+  const comBase=rel.disciplinas.some(d=>evoAnt(d)!=null);
+  return `<h2 class="tit">Evolução física da obra</h2><p class="sub">${comBase?'O acumulado anterior já está preenchido. Atualize apenas as disciplinas que avançaram.':'Informe o percentual acumulado de cada disciplina.'}</p>
+    ${comBase?'<div class="rf-evo-leg"><span>Acumulado anterior</span><span>Avanço em pontos percentuais</span></div>':''}
+    <div class="rf-evo-head"><span>Disciplina e referência</span><span>Acumulado</span><span>Progresso até 100%</span><span>Situação</span></div>
+    <div id="rfEvoLinhas">${linhas}</div><div class="rf-evo-bottom"><span id="rfEvoResumo"></span></div>`;
 }
 function atualizarEvo(){
   const rel=RF.s.rel;if(!rel||RF.s.passo!==4)return;
+  const ro=RF.somenteLeitura(rel);
   $$('[data-evo-row]').forEach(row=>{
-    const d=rel.disciplinas.find(x=>x.id===row.dataset.evoRow);if(!d)return;const ant=evoAnt(d),v=evoValor(d.pct);
-    $('.rf-evo-vis',row).innerHTML=d.na?'<span class="rf-evo-valor">Não se aplica</span>':evoBar(d.pct,ant);
+    const d=rel.disciplinas.find(x=>x.id===row.dataset.evoRow);if(!d)return;
+    const {min}=limiteDe(d), concluida=!d.na && evoValor(d.pct)===100;
+    $('.rf-evo-vis',row).innerHTML=evoBar(d);
     row.classList.toggle('rf-evo-na',d.na);
-    const concluida=!d.na&&v===100;row.classList.toggle('rf-evo-concluida',concluida);
-    const sit=$('[data-evo-sit]',row);if(sit){sit.querySelector('option[value=normal]').textContent=concluida?'✓ Concluída':'Em atividade';sit.querySelector('option[value=sem]').textContent=concluida?'✓ Concluída · sem atividade':'Sem atividade';}const input=$('[data-evo-pct]',row);input.disabled=d.na||RF.somenteLeitura(rel);input.setAttribute('aria-invalid',String(d.pct!=null&&d.pct!==''&&v===null));
-    const j=$('.rf-evo-just',row);j.hidden=d.na||v===null||ant===null||!(v<ant||d.sem_atividade&&v>ant);
-    const ji=$('[data-evo-just]',row);const chave=v<ant?'just_reducao':'just_sem_evidencia';if(ji.dataset.campoEvo!==chave){ji.dataset.campoEvo=chave;ji.value=d[chave]||'';}
+    row.classList.toggle('rf-evo-concluida',concluida);
+    const sit=$('[data-evo-sit]',row);
+    sit.disabled=ro||min===100;
+    sit.querySelector('option[value=normal]').textContent=concluida?'✓ Concluída':'Em atividade';
+    sit.querySelector('option[value=sem]').textContent=concluida?'✓ Concluída · sem atividade':'Sem atividade';
+    $('[data-evo-pct]',row).disabled=ro||d.na||min===100||(d.sem_atividade&&evoAnt(d)!=null);
   });
-  const ds=rel.disciplinas.filter(d=>!d.na),done=ds.filter(d=>evoValor(d.pct)!==null).length;const r=$('#rfEvoResumo');if(r)r.textContent=done+' de '+ds.length+' disciplinas informadas · '+ds.filter(d=>evoValor(d.pct)===100).length+' concluídas';
+  const ds=rel.disciplinas.filter(d=>!d.na),done=ds.filter(d=>evoValor(d.pct)!==null).length;
+  const r=$('#rfEvoResumo');
+  if(r)r.textContent=done+' de '+ds.length+' disciplinas informadas · '+ds.filter(d=>evoAnt(d)!=null&&+d.pct>evoAnt(d)).length+' com avanço · '+ds.filter(d=>+d.pct===100).length+' concluídas';
+}
+function digitarEvolucao(t,finalizar) {
+  const rel=RF.s.rel, d=rel.disciplinas.find(x=>x.id===t.dataset.evoPct);
+  if (!d || t.disabled || RF.somenteLeitura(rel)) return;
+  const {min,max,posterior}=limiteDe(d), v=evoValor(t.value);
+  const aviso=$('.rf-evo-alerta',t.closest('[data-evo-row]'));
+  const vazio=t.value==='' && !t.validity.badInput && min===0 && evoAnt(d)==null;
+  // Permite digitar "7" antes de "75", sem gravar 7% sobre uma base de 60%.
+  const invalido=!vazio && (v===null || v<min || v>max);
+  t.setAttribute('aria-invalid',String(invalido&&!finalizar));
+  aviso.hidden=!invalido;
+  if (invalido) {
+    const motivo=v!=null && v<min ? 'O acumulado mínimo é '+pctTexto(min)+'.'
+      : v!=null && v>max && posterior ? 'O relatório de '+mesCurto(posterior)+' registra '+pctTexto(max)+'.'
+      : 'Informe um valor entre '+pctTexto(min)+' e '+pctTexto(max)+'.';
+    aviso.textContent=motivo;
+    if (finalizar) {
+      t.value=d.pct??'';
+      aviso.textContent+=d.pct!=null?' Mantido o valor de '+pctTexto(d.pct)+'.':'';
+    }
+    return;
+  }
+  if (d.pct!==v) {d.pct=v;RF.alterou();atualizarEvo();limpaPend(4);}
 }
 function fotoStatus(d){return !d.fotos.length?'Sem registro':RF.fotosSemServico(d.fotos)?'Pendente':'Completa';}
 function fotoPendente(d){return RF.fotosSemServico(d.fotos)>0;}
@@ -911,7 +1076,7 @@ function p7(rel){
     return '<button type="button" data-nav data-ir="'+k+'" class="rf-review-step '+(n?'pendente':'ok')+'" aria-label="'+esc(PASSOS[k-1]+': '+estado+'. '+(n?'Rever pendência':'Rever etapa'))+'"><span class="rf-review-step-ico" aria-hidden="true">'+(n?'!':'✓')+'</span><span class="rf-review-step-name"><b>'+esc(PASSOS[k-1])+'</b><small>'+estado+'</small></span><span class="rf-review-arrow" aria-hidden="true">›</span></button>';
   }).join('');
   const avisos=ks.filter(k=>P[k].length).map(k=>'<div><b>'+esc(PASSOS[k-1])+'</b><ul>'+P[k].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');
-  const evo=ds.map(d=>{const v=d.pct==null||d.pct===''?null:+d.pct,n=Math.max(0,Math.min(100,Number.isFinite(v)?v:0));return '<div class="rf-review-evo-row"><span>'+esc(d.nome)+'</span><div class="rf-review-evo-bar"><i style="width:'+n+'%;background:'+(n===100?'#2c805f':'#F0A202')+'"></i></div><b>'+(v===null?'—':fmtN(v,1)+'%')+'</b><small>'+d.fotos.length+' foto(s)</small></div>';}).join('');
+  const evo=ds.map(d=>{const v=d.pct==null||d.pct===''?null:+d.pct,n=Math.max(0,Math.min(100,Number.isFinite(v)?v:0));return '<div class="rf-review-evo-row"><span>'+esc(d.nome)+(variacao(d)?'<small style="display:block">'+variacao(d)+'</small>':'')+'</span><div class="rf-review-evo-bar"><i style="width:'+n+'%;background:'+(n===100?'#2c805f':'#F0A202')+'"></i></div><b>'+(v===null?'—':fmtN(v,1)+'%')+'</b><small>'+d.fotos.length+' foto(s)</small></div>';}).join('');
   const status=val?'Conferência registrada':ro?'Relatório em consulta':bloq||abertas?'Resolva as pendências para confirmar':rel.conferido?'Informações alteradas. Confirme novamente.':'Tudo pronto para confirmar';
   return '<h2 class="tit">Conferir relatório</h2><p class="sub">Revise o resumo antes de confirmar. Clique em uma etapa para rever os dados.</p>'+
     '<div class="rf-review-kpis"><div><small>Fotos no PDF</small><strong>'+RF.fotosDoRelatorio(rel)+'</strong></div><div><small>Acervo mensal</small><strong>'+ac.total+' <em>fotos</em></strong></div><div><small>Chuva acumulada</small><strong>'+fmtN(RF.totalChuva(rel),2)+' <em>mm</em></strong></div></div>'+
@@ -956,8 +1121,9 @@ function p8(rel){
  '<article><div class="rf-final-op-icon"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h7l2 2h9v11H3zM3 7V4h8l3 3h7v2M12 10v7m-2-2 2 2 2-2"/></svg></div><div><b>Acervo mensal</b><small>'+ac.total+' fotos únicas · arquivos originais</small></div><button type="button" class="btn peq" id="btnZip" data-nav>Baixar ZIP</button></article></div><p>Para salvar o PDF no computador, use a opção de impressão na visualização.</p></section>';
 }
 RF.checarEnvio=async rel=>{
+ await RF.prepararEvolucao(rel,false);
  const P=RF.pend(rel),it=[];
- for(const k of [3,4,5,6,7])if(P[k].length)it.push({txt:PASSOS[k-1]+': '+P[k].length+' pendência(s)',etapa:k});
+ for(const k of [3,4,5,6,7])if(P[k].length)it.push({txt:k===4?P[4][0]:PASSOS[k-1]+': '+P[k].length+' pendência(s)',etapa:k});
  if(!RF.conferidoValido(rel))it.push({txt:'Confirme as informações do relatório.',etapa:8});
  if(RF.abertas(rel).length)it.push({txt:'Resolva os apontamentos da análise.',etapa:8});
  if(!(RF.cfg.areas||[]).length)it.push({txt:'Nenhuma área responsável configurada.'});
@@ -1036,22 +1202,28 @@ document.addEventListener('change', e => {
   const t = e.target, rel = RF.s.rel;
   if (t.id === 'perfil') { localStorage.setItem('rfPerfil', t.value); if (RF.s.rel) { RF.salvarAgora(); } RF.s.rel = null; RF.s.passo = 1; RF.s.origem = null; RF.s.aba = RF.casa(); return render(); }
   if (!rel || RF.s.aba !== 'rel' || RF.somenteLeitura(rel)) return;
-  if(t.dataset.evoSit){const d=rel.disciplinas.find(x=>x.id===t.dataset.evoSit);if(!d)return;d.na=t.value==='na';d.sem_atividade=t.value==='sem';if(d.sem_atividade&&evoAnt(d)!=null)d.pct=evoAnt(d);RF.alterou();return render();}
+  if(t.dataset.evoPct) return digitarEvolucao(t,true);
+  if(t.dataset.evoSit){
+    const d=rel.disciplinas.find(x=>x.id===t.dataset.evoSit);
+    if(!d)return;
+    const {min}=limiteDe(d);
+    if (min===100 || (t.value==='na' && min>0)) return render();
+    d.na=t.value==='na';
+    d.sem_atividade=t.value==='sem';
+    if(d.sem_atividade && evoAnt(d)!=null) d.pct=min;
+    RF.alterou();return render();
+  }
   if (t.dataset.corr) { const o = rel.devolutiva.find(x => x.id === t.dataset.corr); if (o) { o.corrigido = t.checked; o.corrigido_em = iso(); RF.alterou(); render(); } return; }
   if (t.dataset.sel) { const d = +t.dataset.sel; t.checked ? RF.s.selDias.add(d) : RF.s.selDias.delete(d); return; }
   if(t.dataset.mm){lerChuvaInput(t);return;}
-  if (t.id === 'semAt' || t.id === 'naApl') { const at = rel.disciplinas.find(d => d.id === RF.s.discAt); if (t.id === 'semAt') { at.sem_atividade = t.checked; if (t.checked) { const ant = RF.s.ant[at.id] != null ? RF.s.ant[at.id] : RF.s.ant['n:' + at.nome]; if ((at.pct == null || at.pct === '') && ant != null) at.pct = ant; } } else { at.na = t.checked; } RF.alterou(); return render(); }
-  if (t.id === 'pct') { const at = rel.disciplinas.find(d => d.id === RF.s.discAt); let v = t.value === '' ? null : +t.value; if (v != null && (v < 0 || v > 100)) { RF.msg('O percentual precisa ficar entre 0 e 100.', 'aviso'); v = null; t.value = ''; } at.pct = v; RF.alterou(); return render(); }
 });
 document.addEventListener('input', e => {
   const t = e.target, rel = RF.s.rel; if (!rel || RF.s.aba !== 'rel' || RF.somenteLeitura(rel)) return;
   const at = () => rel.disciplinas.find(d => d.id === RF.s.discAt);
   if(t.dataset.mm){lerChuvaInput(t);return;}
-  if(t.dataset.evoPct){const d=rel.disciplinas.find(x=>x.id===t.dataset.evoPct);if(d){d.pct=t.value===''?null:+t.value;RF.alterou();atualizarEvo();}return;}
-  if(t.dataset.evoJust){const d=rel.disciplinas.find(x=>x.id===t.dataset.evoJust);if(d){d[t.dataset.campoEvo||'just_reducao']=RF.maiusculo(t.value);RF.alterou();}return;}
+  if(t.dataset.evoPct) return digitarEvolucao(t,false);
   if (t.dataset.just) { const d = t.dataset.just, c = rel.chuva[d] = rel.chuva[d] || {}; c.just = RF.maiusculo(t.value); RF.alterou(); }
   else if (t.dataset.fdesc) { const [tp, id, ix] = t.dataset.fdesc.split(':'); listaRef(rel, tp + ':' + id)[+ix].desc = RF.maiusculo(t.value); RF.alterou(); atualizarStatusFotos(rel); }
-  else if (t.id === 'jRed') { at().just_reducao = RF.maiusculo(t.value); RF.alterou(); }
   else if (t.id === 'jSem') { at().just_sem_evidencia = RF.maiusculo(t.value); RF.alterou(); }
   else if (t.id === 'visExc') { rel.visao_excecao = RF.maiusculo(t.value); RF.alterou(); }
 });
