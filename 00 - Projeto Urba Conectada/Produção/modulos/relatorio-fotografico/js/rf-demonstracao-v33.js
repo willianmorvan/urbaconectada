@@ -432,7 +432,9 @@ function heroInfo() {
 }
 RF.render = render;
 RF.abrirRel = async (obraId, comp, passo) => { if (RF.s.aba !== 'rel') RF.s.origem = RF.s.aba; RF.s.aba = 'rel'; RF.s.obraId = obraId; const [a, m] = comp.split('-'); RF.s.ano = +a; RF.s.mes = +m; RF.s.rel = await RF.carregarRel(obraId, comp); if (!RF.s.rel) return; await RF.carregarMeta(RF.s.rel); await carregarAnt(RF.s.rel); RF.s.passo = passo || RF.s.rel.etapa || 2; if (RF.s.passo < 2) RF.s.passo = 2; RF.s.discAt = null; RF.s.selDias = new Set(); await render(); window.scrollTo(0, 0); };
-async function carregarAnt(rel) { RF.s.ant = {}; const a = await RF.db.get('rel', rel.obra_id + '_' + compAnt(rel.competencia)); if (a) a.disciplinas.forEach(d => { if (d.pct != null && d.pct !== '' && !d.na) { RF.s.ant[d.id] = +d.pct; RF.s.ant['n:' + d.nome] = +d.pct; } }); }
+async function carregarAnt(rel) { RF.s.ant = {}; const a = await RF.db.get('rel', rel.obra_id + '_' + compAnt(rel.competencia));
+  RF.s.ultimoDiaAnterior = a?.chuva?.[diasMes(compAnt(rel.competencia))] || null;
+  if (a) a.disciplinas.forEach(d => { if (d.pct != null && d.pct !== '' && !d.na) { RF.s.ant[d.id] = +d.pct; RF.s.ant['n:' + d.nome] = +d.pct; } }); }
 
 /* ---------- etapa 1: obra e competência (RF-01) ---------- */
 async function passo1(A) {
@@ -635,6 +637,100 @@ function p2(rel) {
 }
 
 /* ---------- etapa 3: calendário de leitura diária (RF-03) ---------- */
+// A condição de trabalho é declarada pela equipe. Milímetros nunca definem uma paralisação.
+const condicoes = {
+  praticavel: { nome:'Praticável', curto:'Praticável', sigla:'P', classe:'ok' },
+  reflexo: { nome:'Impraticável por reflexo de chuva anterior', curto:'I · Reflexo', sigla:'R', classe:'er' },
+  chuva: { nome:'Impraticável por chuva do dia', curto:'I · Chuva', sigla:'C', classe:'er' },
+  outro: { nome:'Impraticável por outro motivo', curto:'I · Outro', sigla:'I', classe:'er' },
+  folga: { nome:'Sem expediente previsto', curto:'Sem expediente', sigla:'S', classe:'cz' }
+};
+RF.condicaoDia = (rel, d) => {
+  if (RF.diaFuturo(rel.competencia, d)) return null;
+  const valor = rel.chuva[d]?.condicao;
+  return Object.hasOwn(condicoes, valor) ? condicoes[valor] : null;
+};
+RF.resumoCampo = rel => {
+  const grupos = { praticavel:[], reflexo:[], chuva:[], outro:[], folga:[] };
+  let dias = 0, informados = 0;
+  for (let d = 1; d <= diasMes(rel.competencia); d++) {
+    if (RF.diaFuturo(rel.competencia, d)) continue;
+    dias++;
+    if (!RF.condicaoDia(rel,d)) continue;
+    grupos[rel.chuva[d].condicao].push(d);
+    informados++;
+  }
+  return { grupos, informados, semRegistro:dias-informados, praticaveis:grupos.praticavel.length,
+    impraticaveis:grupos.reflexo.length+grupos.chuva.length+grupos.outro.length,
+    reflexos:grupos.reflexo.length, folgas:grupos.folga.length };
+};
+RF.detalhesCampo = rel => {
+  const s = RF.resumoCampo(rel);
+  if (!s.informados) return '';
+  const linhas = Object.entries(s.grupos).filter(([,dias]) => dias.length)
+    .map(([k,dias]) => `<div><b>${condicoes[k].nome}</b> · ${dias.map(pad).join(', ')}</div>`).join('');
+  return `<details class="rf-campo-resumo"><summary>Condições de trabalho · ${s.praticaveis} praticáveis · ${s.impraticaveis} impraticáveis · ${s.reflexos} por reflexo de chuva</summary>${linhas}</details>`;
+};
+function diaAnterior(rel,d) {
+  return d > 1 ? rel.chuva[d-1] : RF.s.ultimoDiaAnterior;
+}
+function avaliarReflexo(rel,d) {
+  const anterior = diaAnterior(rel,d);
+  return !RF.condicaoDia(rel,d) && !RF.mmInvalido(rel.chuva[d]) && !RF.mmDia(rel.chuva[d]) &&
+    (RF.mmDia(anterior) > 0 || anterior?.condicao === 'reflexo');
+}
+function atualizarCondicao(botao,rel,d) {
+  const estado = RF.condicaoDia(rel,d);
+  const sugestao = !estado && !botao.disabled && avaliarReflexo(rel,d);
+  const texto = estado?.curto || (sugestao ? 'Reflexo?' : botao.disabled ? '—' : 'Condição');
+  const nome = estado?.nome || (sugestao ? 'Avaliar reflexo de chuva anterior' : 'Condição não informada');
+  botao.className = 'rf-campo-dia '+(estado?.classe || (sugestao ? 'sugestao' : ''));
+  botao.title = nome;
+  botao.setAttribute('aria-label','Dia '+d+' · '+nome);
+  botao.innerHTML = '<span>'+texto+'</span><b>'+(estado?.sigla || (sugestao ? 'R?' : botao.disabled ? '—' : '+'))+'</b>';
+}
+function marcarCondicao(rel,d,valor) {
+  if (rel !== RF.s.rel || RF.s.passo !== 3 || RF.somenteLeitura(rel) || RF.diaFuturo(rel.competencia,d)) return;
+  if (!Number.isInteger(d) || d < 1 || d > diasMes(rel.competencia) || (valor && !Object.hasOwn(condicoes,valor))) return;
+  const c = {...rel.chuva[d]};
+  if ((c.condicao || '') === valor) return;
+  if (valor) c.condicao = valor;
+  else delete c.condicao;
+  if (Object.keys(c).length) rel.chuva[d] = c;
+  else delete rel.chuva[d];
+  RF.alterou();
+  refreshChuva();
+}
+function escolherCondicao(rel,d) {
+  if (RF.somenteLeitura(rel) || RF.diaFuturo(rel.competencia,d)) return;
+  const dialogo = document.createElement('dialog');
+  dialogo.className = 'rf-campo-dialogo';
+  dialogo.setAttribute('aria-labelledby','rfTituloCampo');
+  const anterior = diaAnterior(rel,d), mmAnt = RF.mmDia(anterior);
+  const atual = RF.mmConsiderado(rel,d), data = fmtD(rel.competencia+'-'+pad(d));
+  const contexto = mmAnt > 0 ? 'No dia anterior choveu '+fmtN(mmAnt,2)+' mm.'
+    : anterior?.condicao === 'reflexo' ? 'O dia anterior foi impraticável por reflexo de chuva.' : '';
+  const escolha = rel.chuva[d]?.condicao;
+  const botoes = Object.entries(condicoes).map(([chave,c]) =>
+    `<button type="button" data-condicao="${chave}" aria-pressed="${escolha===chave}"><b class="sel ${c.classe}">${c.sigla}</b>${c.nome}</button>`
+  ).join('');
+  dialogo.innerHTML = `<h3 id="rfTituloCampo">Condição de trabalho</h3>
+    <p>${data} · ${atual === null ? 'Revise a leitura' : fmtN(atual,2)+' mm'}</p>
+    ${contexto ? `<p class="rf-contexto">${contexto} A chuva anterior afetou o trabalho neste dia?</p>` : ''}
+    <div class="rf-campo-opcoes">${botoes}</div>
+    <div class="rf-campo-fim">${escolha ? '<button class="btn peq" data-condicao="">Limpar condição</button>' : ''}
+      <button type="button" class="btn peq" data-cancelar>Cancelar</button></div>`;
+  dialogo.onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    dialogo.close();
+    if (b.hasAttribute('data-condicao')) marcarCondicao(rel,d,b.dataset.condicao);
+  };
+  dialogo.onclose = () => dialogo.remove();
+  document.body.appendChild(dialogo);
+  dialogo.showModal();
+}
+
 function p3(rel){
   const nd=diasMes(rel.competencia),a=+rel.competencia.slice(0,4),m=+rel.competencia.slice(5),offset=new Date(a,m-1,1).getDay();
   const ro=RF.somenteLeitura(rel),v=RF.resumoChuva(rel);
@@ -642,11 +738,14 @@ function p3(rel){
   for(let i=0;i<offset;i++)cells+='<div class="rf-chuva-fora" aria-hidden="true"></div>';
   for(let d=1;d<=nd;d++){
     const fut=RF.diaFuturo(rel.competencia,d),n=RF.mmDia(rel.chuva[d]),cls=fut?'futuro':RF.classeChuva(n);
-    cells+='<div class="rf-chuva-dia '+cls+'" data-dia-chuva="'+d+'"><label for="chuvaDia'+d+'">'+String(d).padStart(2,'0')+'</label><div class="rf-chuva-leitura"><input id="chuvaDia'+d+'" data-mm="'+d+'" type="text" inputmode="decimal" autocomplete="off" aria-label="Dia '+d+', leitura em milímetros" placeholder="'+(fut?'':ro?'—':'Digite')+'" value="'+(n===null?(RF.mmInvalido(rel.chuva[d])?esc(rel.chuva[d].mm):''):esc(String(n).replace('.',',')))+'" aria-invalid="'+RF.mmInvalido(rel.chuva[d])+'" '+(fut||ro?'disabled':'')+'><span>mm</span></div></div>';
+    cells+='<div class="rf-chuva-dia '+cls+'" data-dia-chuva="'+d+'"><label for="chuvaDia'+d+'">'+String(d).padStart(2,'0')+'</label><div class="rf-chuva-leitura"><input id="chuvaDia'+d+'" data-mm="'+d+'" type="text" inputmode="decimal" autocomplete="off" aria-label="Dia '+d+', leitura em milímetros" placeholder="'+(fut?'':ro?'—':'Digite')+'" value="'+(n===null?(RF.mmInvalido(rel.chuva[d])?esc(rel.chuva[d].mm):''):esc(String(n).replace('.',',')))+'" aria-invalid="'+RF.mmInvalido(rel.chuva[d])+'" '+(fut||ro?'disabled':'')+'><span>mm</span></div>'+
+      (fut?'':'<button type="button" class="rf-campo-dia" data-campo-dia="'+d+'" '+(ro?'disabled':'aria-haspopup="dialog"')+'></button>')+'</div>';
   }
   for(let i=0;i<(7-(offset+nd)%7)%7;i++)cells+='<div class="rf-chuva-fora" aria-hidden="true"></div>';
-  return '<div class="rf-chuva-cab"><div><h2 class="tit">Chuvas do mês</h2><p class="sub">Preencha apenas os dias com chuva. Campos em branco serão considerados 0 mm.</p></div><div class="rf-chuva-total"><small>Acumulado do mês</small><strong id="totalMm">'+fmtN(v.total,2)+' mm</strong></div></div>'+
+  return '<div class="rf-chuva-cab"><div><h2 class="tit">Chuvas do mês</h2><p class="sub">'+(ro?'Consulte as leituras e as condições registradas pela equipe.':'Informe a chuva em mm. Em branco vale 0 mm. Use o botão abaixo de cada leitura para indicar se foi possível trabalhar.')+'</p></div><div class="rf-chuva-total"><small>Acumulado do mês</small><strong id="totalMm">'+fmtN(v.total,2)+' mm</strong></div></div>'+
 
+    '<div class="rf-campo-dados" id="resumoCampo" role="status"></div>'+
+    '<div class="rf-campo-legenda">+ Informar · P Praticável · R Reflexo · C Chuva do dia · I Outro impedimento · S Sem expediente</div>'+
     '<div class="rf-chuva-grid">'+cells+'</div><div class="rf-chuva-rod"><span class="rf-chuva-chave"><i class="rf-leg-zero"></i>0 mm</span><span class="rf-chuva-chave"><i class="rf-leg-chuva"></i>Com chuva</span><span class="rf-chuva-chave"><i class="rf-leg-vazio"></i>Em branco = 0 mm</span><span id="chuvaDias" class="rf-chuva-contagem">'+v.chuva+' dia(s) com chuva</span></div>'+
     '<section class="rf-chuva-grafico"><div class="rf-chuva-grafico-tit">Distribuição diária (mm)</div><div id="mapaChuva"></div></section>';
 }
@@ -663,7 +762,11 @@ function refreshChuva(){
   if($('#chuvaDias'))$('#chuvaDias').textContent=v.chuva+' dia(s) com chuva';
   if($('#mapaChuva'))$('#mapaChuva').innerHTML=RF.svgMapa(rel);
   $$('[data-dia-chuva]').forEach(el=>{const d=+el.dataset.diaChuva;if(RF.diaFuturo(rel.competencia,d))return;el.className='rf-chuva-dia '+RF.classeChuva(RF.mmDia(rel.chuva[d]));});
-  const btn=$('#btnBomTodos');if(btn)btn.disabled=!v.faltam;
+  const s = RF.resumoCampo(rel);
+  if ($('#resumoCampo')) $('#resumoCampo').innerHTML = s.informados || !RF.somenteLeitura(rel)
+    ? `<span>Praticáveis <b>${s.praticaveis}</b></span><span>Impraticáveis <b>${s.impraticaveis}</b> (${s.reflexos} por reflexo de chuva)</span><span>Sem expediente <b>${s.folgas}</b></span><span>Sem classificação <b>${s.semRegistro}</b></span>`
+    : 'Condições de trabalho não informadas neste relatório.';
+  $$('[data-campo-dia]').forEach(b => atualizarCondicao(b,rel,+b.dataset.campoDia));
   limpaPend(3);
 }
 function lerChuvaInput(t){
@@ -812,6 +915,7 @@ function p7(rel){
   const status=val?'Conferência registrada':ro?'Relatório em consulta':bloq||abertas?'Resolva as pendências para confirmar':rel.conferido?'Informações alteradas. Confirme novamente.':'Tudo pronto para confirmar';
   return '<h2 class="tit">Conferir relatório</h2><p class="sub">Revise o resumo antes de confirmar. Clique em uma etapa para rever os dados.</p>'+
     '<div class="rf-review-kpis"><div><small>Fotos no PDF</small><strong>'+RF.fotosDoRelatorio(rel)+'</strong></div><div><small>Acervo mensal</small><strong>'+ac.total+' <em>fotos</em></strong></div><div><small>Chuva acumulada</small><strong>'+fmtN(RF.totalChuva(rel),2)+' <em>mm</em></strong></div></div>'+
+    RF.detalhesCampo(rel)+
     '<div class="rf-review-section"><div class="rf-review-section-head"><b>Etapas do relatório</b><span>'+prontas+' de 6 em ordem</span></div><div class="rf-review-steps">'+etapas+'</div></div>'+
     (avisos?'<details class="rf-review-details" '+(bloq?'open':'')+'><summary>Detalhes das pendências e avisos</summary><div class="rf-review-pend">'+avisos+'</div></details>':'')+
     '<details class="rf-review-details"><summary><span><b>Evolução física</b><small>'+concluidas+' de '+ds.length+' disciplinas concluídas</small></span><span class="rf-review-expand">Ver detalhes</span></summary><div class="rf-review-evo">'+evo+'</div></details>'+
@@ -892,6 +996,7 @@ document.addEventListener('click', async e => {
   if ((b = t.closest('[data-atalho]')) && ARM.teste) return RF.atalho(+b.dataset.atalho);
   if (!RF.s.rel || RF.s.aba !== 'rel' || RF.s.passo < 2) return;
   const rel = RF.s.rel, n = RF.s.passo, ro = RF.somenteLeitura(rel);
+  if (n === 3 && (b = t.closest('[data-campo-dia]'))) return escolherCondicao(rel,+b.dataset.campoDia);
   if ((b = t.closest('[data-ir]'))) { const k = +b.dataset.ir; await RF.salvarAgora(); if (k < 1) return; if (k > (rel.etapa_max || 2)) return RF.msg('Termine as etapas anteriores antes de pular para esta.', 'aviso'); RF.s.passo = k; if (k === 1) RF.s.rel = null; return render(); }
   if (t.closest('[data-prox]')) {
     if(n===3&&!ro&&!RF.bloqueia(rel,3).length)RF.completarChuva(rel);

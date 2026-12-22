@@ -47,9 +47,19 @@ RF.abrirPdf = async (relOrSnap, w, arquivar) => {
   const nd=diasMes(r.competencia), ano=+r.competencia.slice(0,4), mes=+r.competencia.slice(5), off=new Date(ano,mes-1,1).getDay();
   let cal=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d=>'<div class="pdf-ch-dia">'+d+'</div>').join('');
   for(let i=0;i<off;i++)cal+='<div></div>';
-  for(let d=1;d<=nd;d++){const n=RF.mmConsiderado(r,d),cor=RF.corChuva(n);cal+='<div class="pdf-ch-cel" style="background:'+cor+';color:'+(n>25?'#fff':'#195042')+'"><small>'+d+'</small><b>'+(n===null?'—':fmtN(n,2))+'</b></div>';}
-  const rc=RF.resumoChuva(r);
-  corpo+=moldura('<div class="dir pdf-ch"><h2>Mapa de Chuvas</h2><div class="pdf-ch-kpis"><span><small>Acumulado do mês</small><b>'+fmtN(rc.total,2)+' mm</b></span><span><small>Dias com chuva</small><b>'+rc.chuva+'</b></span></div><div class="pdf-ch-grid">'+cal+'</div><div class="pdf-ch-leg">Leitura diária em mm · 0 = sem chuva · — = sem leitura ou dia futuro</div></div>'+lateral);
+  for (let d=1; d<=nd; d++) {
+    const n=RF.mmConsiderado(r,d), cor=RF.corChuva(n), cond=RF.condicaoDia(r,d);
+    const marca=cond ? `<span class="pdf-campo ${cond.classe}">${cond.sigla}</span>` : '';
+    cal+=`<div class="pdf-ch-cel" style="background:${cor};color:${n>25?'#fff':'#195042'}"><small>${d}${marca}</small><b>${n===null?'—':fmtN(n,2)}</b></div>`;
+  }
+  const rc=RF.resumoChuva(r), campo=RF.resumoCampo(r);
+  const indicadores = campo.informados ? `
+    <span><small>Praticáveis</small><b>${campo.praticaveis}</b></span>
+    <span><small>Impraticáveis</small><b>${campo.impraticaveis}</b></span>
+    <span><small>Por reflexo de chuva</small><b>${campo.reflexos}</b></span>` : '';
+  const legenda = campo.informados ? `<div class="pdf-ch-leg"><b>P</b> Praticável · <b>S</b> Sem expediente · Sem letra indica condição não informada.<br>
+    <b>Impraticável</b> &nbsp; <b>R</b> Reflexo de chuva anterior · <b>C</b> Chuva do dia · <b>I</b> Outro motivo</div>` : '';
+  corpo+=moldura(`<div class="dir pdf-ch"><h2>Mapa de Chuvas</h2><div class="pdf-ch-kpis"><span><small>Acumulado do mês</small><b>${fmtN(rc.total,2)} mm</b></span><span><small>Dias com chuva</small><b>${rc.chuva}</b></span>${indicadores}</div><div class="pdf-ch-grid">${cal}</div><div class="pdf-ch-leg">Leitura diária em mm · 0 = sem chuva · — = sem leitura ou dia futuro</div>${legenda}</div>`+lateral);
   /* fotos: numeração contínua */
   let n = 0;
   const foto = x => { n++; const nn = pad(n); return `<div class="fo"><div class="im">${urls[x.id] ? `<img src="${urls[x.id]}">` : '<i>arquivo original não encontrado</i>'}<span class="tag">Imagem ${nn}</span></div><p><b>Imagem ${nn}</b><br>${esc(RF.maiusculo(x.desc || ''))}</p></div>`; };
@@ -75,6 +85,7 @@ RF.abrirPdf = async (relOrSnap, w, arquivar) => {
 .ev.tot{margin-top:8px;border-top:2px solid #F39530;padding-top:6px;height:36px}.ev.tot .v{font-size:20px;color:#F39530}
 .chv{display:grid;grid-template-columns:480px 1fr;grid-template-rows:auto 1fr;column-gap:24px}.chv h2{grid-column:1/3;margin-bottom:0}.rosa{width:470px;height:470px;margin-top:-8px}.legc{font-size:12px;font-weight:600;color:#195042}.legc div{display:flex;align-items:center;gap:8px;margin:5px 0}.legc i{width:18px;height:12px;border-radius:2px}.legc small{display:block;margin-bottom:6px;color:#6b7a73;font-weight:400}
 .tbc{border-collapse:collapse;font-size:12px;position:absolute;right:0;top:46px;width:330px}.tbc th{background:#195042;color:#fff;padding:3px 6px}.tbc td{padding:2px 8px;border-bottom:1px solid #e4e8e5;text-align:center}.tbc .tt td{background:#F39530;color:#fff;font-weight:700}.dir .legc{position:absolute;left:520px;top:470px;width:330px;display:grid;grid-template-columns:1fr 1fr;column-gap:12px}.legc small{grid-column:1/3}
+.pdf-campo{float:right;background:#f5f6f7;color:#364e5e;padding:1px 6px;border-radius:4px;font-size:12px;font-weight:700}.pdf-campo.er{background:#ffe4db;color:#922e1b}.pdf-campo.ok{background:#ddf5e8;color:#165138}.pdf-ch-leg{line-height:1.45}
 .pdf-ch-kpis{display:flex;gap:30px;margin:0 0 12px}.pdf-ch-kpis span{display:flex;flex-direction:column;gap:4px}.pdf-ch-kpis small{font-size:13px;color:#68776e}.pdf-ch-kpis b{font-size:23px;color:#195042}.pdf-ch-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.pdf-ch-dia{text-align:center;font-size:12px;color:#195042;font-weight:700;padding:3px}.pdf-ch-cel{height:47px;border-radius:5px;padding:5px 9px;display:flex;flex-direction:column;gap:2px}.pdf-ch-cel small{font-size:11px}.pdf-ch-cel b{font-size:16px;text-align:center}.pdf-ch-leg{font-size:12px;color:#68776e;margin-top:9px}.disc{position:absolute;left:46px;top:42px;margin:0;width:330px;color:#793F98;font-size:26px;font-weight:800;letter-spacing:.3px;text-transform:uppercase}.sbt{position:absolute;left:46px;top:110px;margin:0;color:#195042;font-size:18px;width:300px}.exc{position:absolute;left:46px;top:130px;width:1000px}
 .par{position:absolute;left:46px;right:46px;top:128px;display:flex;gap:28px}.fo{flex:1}.im{position:relative;height:410px;background:#f2f4f3;border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden}.im img{width:100%;height:100%;object-fit:cover}
 .tag{position:absolute;left:0;top:14px;background:#793F98;color:#fff;padding:3px 14px 3px 10px;font-size:13px;font-weight:700;border-radius:0 12px 12px 0}.fo p{margin:8px 0 0;font-size:15px;line-height:1.35;color:#195042}.fo p b{color:#793F98}
@@ -341,7 +352,7 @@ async function revisao(A) {
   A.innerHTML = `<div class="cartao"><div class="cab"><div class="t">${esc(rel.obra_nome)} <span>•</span> ${nomeComp(rel.competencia)} · versão ${ver.v}</div><button class="btn peq" id="rvVoltar">← Voltar à lista</button></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn pri" id="rvPdf">📄 Ver PDF</button><button class="btn" id="rvZip">🗜 Fotos originais (ZIP)</button><button class="btn" id="rvHist">Histórico</button></div>
   ${!pode ? `<div class="estado aviso">Você só está vendo: ${area ? 'sua área já decidiu esta versão.' : 'seu perfil não decide.'}</div>` : ''}${dec ? `<ul class="hist">${dec}</ul>` : ''}
-  <div class="revdisc"><h4>Chuvas — ${fmtN(RF.totalChuva(snap), 2) || 0} mm no mês ${bt(3)}</h4>${RF.svgMapa(snap)}</div>${bloco}
+  <div class="revdisc"><h4>Chuvas — ${fmtN(RF.totalChuva(snap), 2) || 0} mm no mês ${bt(3)}</h4>${RF.svgMapa(snap)}${RF.detalhesCampo(snap)}</div>${bloco}
   <div class="revdisc"><h4>Visão geral ${bt(6)}</h4><div class="revfotos">${snap.visao.map((x,i) => `<figure><img src="${esc((RF.fm[x.id] || {}).thumb || '')}"><figcaption>${esc(RF.legendaVisao(x,i))}</figcaption>${bt(6, '', x.id)}</figure>`).join('') || (snap.visao_excecao ? '<i>' + esc(RF.maiusculo(snap.visao_excecao)) + '</i>' : '—')}</div></div>
   <div class="obsbox"><b>Pontos que você apontou (${obs.length})</b><ul id="rvObs">${obs.map((o, i) => `<li>${esc(o.disc_nome ? o.disc_nome + ' — ' : '')}${esc(o.texto)} <button class="btn peq" data-rm="${i}">remover</button></li>`).join('') || '<li style="list-style:none;color:var(--cz)">Nenhum ainda.</li>'}</ul></div>
   ${pode ? `<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="rvAprova">✔ Aprovar (${esc(area)})</button><button class="btn perigo" id="rvDevolve">↩ Devolver para correção</button></div>` : ''}</div>`;
