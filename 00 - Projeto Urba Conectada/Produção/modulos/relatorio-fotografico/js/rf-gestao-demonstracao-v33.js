@@ -310,7 +310,7 @@ RF.gestao.acomp = async A => {
   const disp = {}; RF.cfg.dispensas.filter(d => d.comp === comp).forEach(d => disp[d.obra_id] = d); const hojeS = iso().slice(0, 10);
   const linhas = RF.obras.map(o => {
     const r = rels[o.id], st = r ? r.status : 'nao', prazo = RF.prazoDe(comp), env = r && r.primeiro_envio, atraso = !env && comp <= RF.compHoje() && hojeS > prazo ? Math.round((new Date(hojeS) - new Date(prazo)) / 864e5) : 0;
-    let etapa = '—', quem = 'obra'; if (!r) etapa = 'Não iniciado'; else if (st === 'rascunho') { const P = RF.pend(r); const k = [3, 4, 5, 6, 7].find(k => P[k].length); etapa = k ? RF.PASSOS[k - 1] : (RF.conferidoValido(r) ? 'Enviar para análise' : 'Conferir relatório'); } else if (st === 'a_corrigir') etapa = 'Corrigir ' + RF.abertas(r).length + ' ponto(s) da análise'; else if (st === 'em_analise') { const v = r.versoes[r.versoes.length - 1]; etapa = 'Análise: ' + v.areas.filter(a => !v.aprovacoes[a]).join(', '); quem = 'revisor'; } else { etapa = 'Concluído'; quem = ''; }
+    let etapa = '—', quem = 'obra'; if (!r) etapa = 'Não iniciado'; else if (st === 'rascunho') { const P = RF.pend(r); const k = [3, 4, 5, 6, 7].find(k => P[k].length); etapa = k ? RF.PASSOS[k - 1] : RF.PASSOS[7]; } else if (st === 'a_corrigir') etapa = 'Corrigir ' + RF.abertas(r).length + ' ponto(s) da análise'; else if (st === 'em_analise') { const v = r.versoes[r.versoes.length - 1]; etapa = 'Análise: ' + v.areas.filter(a => !v.aprovacoes[a]).join(', '); quem = 'revisor'; } else { etapa = 'Concluído'; quem = ''; }
     return { o, r, st, prazo, env, atraso, etapa, quem, disp: disp[o.id], resp: (o.f || {}).engenheiro || '—' };
   });
   const base = linhas.filter(l => !l.disp), prev = comp > RF.compHoje() ? 0 : base.length, env = base.filter(l => l.env).length, apr = base.filter(l => l.st === 'aprovado').length;
@@ -419,9 +419,8 @@ async function atalho(n) {
   if(n>=6){for(let i=0;i<rel.disciplinas.length;i++){const d=rel.disciplinas[i]; d.fotos = []; const q = i === 0 ? 2 : 1, fs = []; for (let k = 0; k < q; k++) fs.push(await mk(d.nome + ' ' + (k + 1), cores[(i + k) % cores.length])); const r = await RF.addFotos(rel, fs); r.ok.forEach((m, k) => d.fotos.push({ id: m.id, desc: RF.maiusculo('Serviço de exemplo de ' + d.nome + ' (foto ' + (k + 1) + ')') })); } }
   if (n >= 7) { const r = await RF.addFotos(rel, [await mk('Visão aérea', '#3a6ea5')]); rel.visao = r.ok.map(m => ({ id: m.id, desc: 'VISÃO GERAL DA OBRA NESTE MÊS' })); }
   if (n >= 8) { const r = await RF.addFotos(rel, [await mk('Avulsa 1', '#555'), await mk('Avulsa 2', '#777')]); rel.avulsas = r.ok.map(m => ({ id: m.id })); rel.avulsas_ok = true; rel.sem_avulsas = false; }
-  if (n >= 9) rel.conferido = { por: RF.quem(), em: iso(), sig: RF.assin(rel) };
 
-  const etp = Math.min(n, 9); rel.etapa = etp; rel.etapa_max = etp; RF.hist(rel, n >= 9 ? 'Preparado com dados de exemplo para envio (atalho de teste)' : 'Preparado com dados de exemplo até a etapa ' + n + ' (atalho de teste)');
+  const etp = Math.min(n, RF.PASSOS.length); rel.etapa = etp; rel.etapa_max = etp; RF.hist(rel, n >= RF.PASSOS.length ? 'Preparado com dados de exemplo para envio (atalho de teste)' : 'Preparado com dados de exemplo até a etapa ' + n + ' (atalho de teste)');
   try { await RF.salvar(rel, true); } catch (e) { return RF.msg('Não foi possível preparar: ' + (e.message || e), 'erro'); }
   await RF.abrirRel(obraId, comp, etp);
 }

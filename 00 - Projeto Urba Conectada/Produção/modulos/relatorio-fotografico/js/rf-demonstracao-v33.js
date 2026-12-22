@@ -1,5 +1,5 @@
 /* =====================================================================
-   RELATÓRIO FOTOGRÁFICO DE OBRA — núcleo e assistente de 9 etapas (RF-01 a RF-08, RF-12)
+   RELATÓRIO FOTOGRÁFICO DE OBRA — núcleo e assistente de 8 etapas (RF-01 a RF-08, RF-12)
    Cópia de teste (09/12/2026). Objeto: window.RF. Não renomear (rf-gestao.js depende dele).
    DEMO: rascunhos no navegador. Envios e decisões compartilhados por rf-github.js;
    fotos originais inteiras. Com ?teste=1 no endereço, tudo vai para a subpasta _teste.
@@ -90,11 +90,13 @@ RF.migrarDisciplinas = r => {
  return r;
 };
 RF.migrarEtapas = r => {
- if(!r||r.fluxo_etapas===9)return r;
- const map=n=>+n>=5?Math.min(9,+n+1):+n||2;
+ if(!r||r.sem_conferencia)return r;
+ // Antes do fluxo de 9 etapas, as fotos por disciplina ficavam na evolução física.
+ const antigo=r.fluxo_etapas!==9;
+ const map=n=>Math.min(8,antigo&&+n>=5?+n+1:+n||2);
  r.etapa=map(r.etapa);r.etapa_max=map(r.etapa_max);
- (r.devolutiva||[]).forEach(o=>{o.passo=+o.passo===4&&o.foto_id?5:map(o.passo);});
- r.fluxo_etapas=9;return r;
+ (r.devolutiva||[]).forEach(o=>{o.passo=antigo&&+o.passo===4&&o.foto_id?5:map(o.passo);});
+ r.fluxo_etapas=8;r.sem_conferencia=true;return r;
 };
 RF.db = {
   async get(l, k) {
@@ -360,13 +362,13 @@ RF.validarEvolucao = async rel => {
 
 /* ---------- relatório ---------- */
 RF.novoRel = (obra, comp) => ({
-  id: obra.id + '_' + comp, rascunho_uid: crypto.randomUUID(), obra_id: obra.id, obra_nome: obra.nome, competencia: comp, status: 'rascunho', etapa: 2, etapa_max: 2, fluxo_etapas:9, catalogo_disciplinas:1, rev: 0,
+  id: obra.id + '_' + comp, rascunho_uid: crypto.randomUUID(), obra_id: obra.id, obra_nome: obra.nome, competencia: comp, status: 'rascunho', etapa: 2, etapa_max: 2, fluxo_etapas:8, sem_conferencia:true, catalogo_disciplinas:1, rev: 0,
   versao_atual: null, versoes: [], chuva: {}, disciplinas: RF.disc.map(novaDiscPadrao),
   visao: [], visao_excecao: '', avulsas: [], avulsas_ok: false, sem_avulsas: false, conferido: null, pdf: null, devolutiva: [], historico: [{ quando: iso(), quem: RF.quem(), acao: 'Relatório iniciado' }],
   prazo_inicial: RF.prazoDe(comp), criado_em: iso(), alterado_em: iso(), alterado_por: RF.quem()
 });
 RF.carregarRel = async (obraId, comp) => {
-  const r = await RF.db.get('rel', obraId + '_' + comp);
+  const r = RF.migrarEtapas(await RF.db.get('rel', obraId + '_' + comp));
   if (r && !r.primeiro_envio && r.status === 'rascunho') r.prazo_inicial = RF.prazoDe(comp);
   return r;
 };
@@ -411,9 +413,8 @@ RF.salvarAgora = async (opcoes={}) => {
   }
 };
 document.addEventListener('error', e => { const t = e.target; if (t && t.matches && t.matches('img[data-impl]')) { const a = document.createElement('a'); a.href = t.dataset.impl; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Abrir a implantação cadastrada'; t.replaceWith(a); } }, true);
-window.addEventListener('beforeunload', e => { if (RF.pendenteSalvar || RF.subindo || RF.confirmando || RF.enviando || RF.git?.gravando) { e.preventDefault(); e.returnValue = ''; } });
-RF.alterou = () => { const rel = RF.s.rel; if (!rel) return; atualizarChip(rel); if (rel.conferido && rel.conferido.sig !== RF.assin(rel)) { /* a conferência vira inválida sozinha: ver RF.conferidoValido */ } RF.agendar(); };
-RF.conferidoValido = rel => !!(rel.conferido && rel.conferido.sig === RF.assin(rel));
+window.addEventListener('beforeunload', e => { if (RF.pendenteSalvar || RF.subindo || RF.enviando || RF.git?.gravando) { e.preventDefault(); e.returnValue = ''; } });
+RF.alterou = () => { const rel = RF.s.rel; if (!rel) return; atualizarChip(rel); RF.agendar(); };
 RF.pdfValido = rel => !!(rel.pdf && rel.pdf.sig === RF.assin(rel));
 RF.hist = (rel, acao, obs) => { rel.historico = rel.historico || []; rel.historico.push({ quando: iso(), quem: RF.quem(), acao, obs: obs || undefined }); };
 
@@ -466,7 +467,7 @@ RF.pend = rel => {
   const f = dadosFixos(RF.obra(rel.obra_id)); f.faltam.forEach(x => P[2].push('Falta no cadastro da obra: ' + x + '.'));
   return P;
 };
-RF.bloqueia = (rel, k) => { if (k === 2) return []; if (k === 8) { const l = []; if (!RF.conferidoValido(rel)) l.push('Confirme a conferência do relatório (botão “Confirmo as informações”).'); if (RF.abertas(rel).length) l.push('Marque como corrigidos os pontos apontados pela análise.'); return l; } return RF.pend(rel)[k] || []; };
+RF.bloqueia = (rel, k) => k === 2 ? [] : RF.pend(rel)[k] || [];
 RF.abertas = rel => (rel.devolutiva || []).filter(o => !o.corrigido);
 
 /* ---------- dados fixos (RF-02) ---------- */
@@ -511,7 +512,7 @@ RF.recolher = async rel => {
   try { await RF.salvar(rel); } catch (e) { Object.assign(rel, antesDeRecolher); return RF.msg('Não foi possível recolher: ' + (e.message || e), 'erro'); }
   RF.msg('Relatório recolhido. Você já pode editar.'); await RF.abrirRel(rel.obra_id, rel.competencia, 8);
 };
-const PASSOS = ['Obra e competência', 'Dados do empreendimento', 'Chuvas do mês', 'Evolução física', 'Fotos por disciplina', 'Visão geral da obra', 'Fotos avulsas do mês', 'Conferir relatório', 'Envio para análise'];
+const PASSOS = ['Obra e competência', 'Dados do empreendimento', 'Chuvas do mês', 'Evolução física', 'Fotos por disciplina', 'Visão geral da obra', 'Fotos avulsas do mês', 'Envio para análise'];
 RF.PASSOS = PASSOS;
 const STATUS = { rascunho: ['Em preenchimento', 'pd'], a_corrigir: ['A corrigir', 'er'], em_analise: ['Em análise', 'az'], aprovado: ['Aprovado', 'ok'], nao: ['Não iniciado', 'cz'] };
 RF.STATUS = STATUS; RF.selo = st => `<span class="sel ${(STATUS[st] || STATUS.nao)[1]}">${(STATUS[st] || STATUS.nao)[0]}</span>`;
@@ -540,7 +541,7 @@ function heroInfo() {
     : 'Fotos, chuvas e evolução física de cada obra, mês a mês.';
 }
 RF.render = render;
-RF.abrirRel = async (obraId, comp, passo) => { if (RF.s.aba !== 'rel') RF.s.origem = RF.s.aba; RF.s.aba = 'rel'; RF.s.obraId = obraId; const [a, m] = comp.split('-'); RF.s.ano = +a; RF.s.mes = +m; RF.s.rel = await RF.carregarRel(obraId, comp); if (!RF.s.rel) return; await RF.carregarMeta(RF.s.rel); await carregarAnt(RF.s.rel); RF.s.passo = passo || RF.s.rel.etapa || 2; if (RF.s.passo < 2) RF.s.passo = 2; RF.s.discAt = null; RF.s.selDias = new Set(); if (RF.pendenteSalvar && !RF.somenteLeitura(RF.s.rel)) await RF.salvarAgora(); await render(); window.scrollTo(0, 0); };
+RF.abrirRel = async (obraId, comp, passo) => { if (RF.s.aba !== 'rel') RF.s.origem = RF.s.aba; RF.s.aba = 'rel'; RF.s.obraId = obraId; const [a, m] = comp.split('-'); RF.s.ano = +a; RF.s.mes = +m; RF.s.rel = await RF.carregarRel(obraId, comp); if (!RF.s.rel) return; await RF.carregarMeta(RF.s.rel); await carregarAnt(RF.s.rel); RF.s.passo = Math.min(PASSOS.length, +passo || +RF.s.rel.etapa || 2); if (RF.s.passo < 2) RF.s.passo = 2; RF.s.discAt = null; RF.s.selDias = new Set(); if (RF.pendenteSalvar && !RF.somenteLeitura(RF.s.rel)) await RF.salvarAgora(); await render(); window.scrollTo(0, 0); };
 async function carregarAnt(rel) {
   const a = await RF.db.get('rel', rel.obra_id + '_' + compAnt(rel.competencia));
   RF.s.ultimoDiaAnterior = a?.chuva?.[diasMes(compAnt(rel.competencia))] || null;
@@ -575,7 +576,7 @@ async function passo1(A) {
     return opcoes || '<option value="">Sem pendências</option>';
   }
   const periodos = listarMeses(obra);
-  const atalhos=ARM.teste&&['engenheiro','gestor'].includes(RF.perfil())?'<details class="rf-clean-teste"><summary>Ferramentas de teste</summary><div>'+[4,5,6,7,8,9].map(n=>'<button class="btn peq" data-atalho="'+n+'">Etapa '+n+'</button>').join('')+'</div></details>':'';
+  const atalhos=ARM.teste&&['engenheiro','gestor'].includes(RF.perfil())?'<details class="rf-clean-teste"><summary>Ferramentas de teste</summary><div>'+[4,5,6,7,8].map(n=>'<button class="btn peq" data-atalho="'+n+'">Etapa '+n+'</button>').join('')+'</div></details>':'';
   A.innerHTML='<div class="cartao rf-clean">'+trilhaEtapas(1,1,false)+'<div class="rf-clean-inner"><h2 class="tit">Obra e competência</h2>'+
     '<div class="rf-clean-fields"><label for="selObra">Obra<select id="selObra" '+(RF.obras.length===1?'disabled':'')+'>'+obras+'</select></label>'+
     '<label for="selMes">Mês e ano pendentes<select id="selMes">'+periodos+'</select></label></div>'+
@@ -622,7 +623,7 @@ async function atualizar1b() {
   else if (disp) { msg = `Esta obra está <b>dispensada</b> do relatório de ${nomeComp(comp)}. Motivo: ${esc(disp.motivo)}.`; cls = 'aviso'; }
   else if (!rel) { msg = ''; if (edita) { rot = 'Iniciar relatório →'; acao = 'iniciar'; } else { msg = 'Você não preenche relatórios neste perfil.'; cls = 'aviso'; } }
   else {
-    if(rel.status==='rascunho'){msg='Rascunho salvo · Etapa '+rel.etapa+' de 9';cls='aviso';rot=edita?'Continuar relatório →':'Consultar relatório →';acao='abrir';if(RF.podeExcluirRascunho(rel))sec='<button type="button" class="rf-excluir" id="btnExcluirInicio">Excluir rascunho</button>';}
+    if(rel.status==='rascunho'){msg='Rascunho salvo · Etapa '+Math.min(PASSOS.length,rel.etapa||2)+' de '+PASSOS.length;cls='aviso';rot=edita?'Continuar relatório →':'Consultar relatório →';acao='abrir';if(RF.podeExcluirRascunho(rel))sec='<button type="button" class="rf-excluir" id="btnExcluirInicio">Excluir rascunho</button>';}
     else if(rel.status==='a_corrigir'){msg='Devolvido para correção · '+RF.abertas(rel).length+' ponto(s)';cls='erro';rot=edita?'Corrigir relatório →':'Consultar relatório →';acao='abrir';}
     else {
       // A sincronização pode ter encerrado a pendência após a montagem da lista.
@@ -707,7 +708,7 @@ const CASA = '<svg viewBox="0 0 46 46" aria-hidden="true"><path d="M19.6 3.2Q23 
 function trilhaEtapas(n, max, clica) {
   return `<ol class="etapas" aria-label="Etapas do relatório">${PASSOS.map((p, i) => { const k = i + 1, c = k === n ? 'at' : (k <= max ? 'ok' : '');
     return `<li class="${c}"><button type="button" ${clica && k<=max ? `data-nav data-ir="${k}"` : 'disabled'} aria-label="Etapa ${k} de ${PASSOS.length}, ${esc(p)}" title="Etapa ${k}: ${esc(p)}" ${k === n ? 'aria-current="step"' : ''}>${CASA}<b>${k}</b></button><span>${esc(p)}</span></li>`; }).join('')}</ol>
-  <div class="etapa-kicker">Etapa ${n} de 9</div>`;
+  <div class="etapa-kicker">Etapa ${n} de ${PASSOS.length}</div>`;
 }
 
 /* ---------- Navegação pelas etapas do relatório ---------- */
@@ -738,14 +739,14 @@ function bannerObs(rel, n, disc, foto) {
 function rodape(n, rel, extra) {
   if (!RF.somenteLeitura(rel)) return `<div class="rf-acoes-etapa">
     <button type="button" class="btn" data-nav data-ir="${n-1}">← Voltar</button>
-    ${n<9?`<button type="button" class="btn pri" data-nav data-prox="${n+1}">Próximo →</button>`:''}
+    ${n<PASSOS.length?`<button type="button" class="btn pri" data-nav data-prox="${n+1}">Próximo →</button>`:''}
   </div>`;
-  return `<div class="rodape"><button class="btn" data-nav data-ir="${n - 1}">← Voltar</button><span class="salvo" id="salvo"></span><span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${RF.podeExcluirRascunho(rel)?'<button type="button" class="rf-excluir" id="btnExcluirEtapa">Excluir rascunho</button>':''}<button class="btn lar" data-nav id="btnSair">💾 Salvar e sair</button>${n < 9 ? `<button class="btn pri" data-nav data-prox="${n + 1}">Próximo →</button>` : ''}</span></div>`;
+  return `<div class="rodape"><button class="btn" data-nav data-ir="${n - 1}">← Voltar</button><span class="salvo" id="salvo"></span><span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${RF.podeExcluirRascunho(rel)?'<button type="button" class="rf-excluir" id="btnExcluirEtapa">Excluir rascunho</button>':''}<button class="btn lar" data-nav id="btnSair">💾 Salvar e sair</button>${n < PASSOS.length ? `<button class="btn pri" data-nav data-prox="${n + 1}">Próximo →</button>` : ''}</span></div>`;
 }
 function pendBox(rel, n) { const l = RF.bloqueia(rel, n); return l.length && n !== 2 ? `<div class="pend" id="pendBox"><b>Falta resolver para avançar:</b><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : (n === 2 && l.length ? `<div class="pend"><b>Atenção (não impede de seguir):</b><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''); }
 
 async function passoN(A) {
-  const rel = RF.s.rel, n = RF.s.passo; const fn = { 2:p2,3:p3,4:p4,5:pFotos,6:p5,7:p6,8:p7,9:p8 }[n];
+  const rel = RF.s.rel, n = RF.s.passo; const fn = { 2:p2,3:p3,4:p4,5:pFotos,6:p5,7:p6,8:p8 }[n];
   const edicao=!RF.somenteLeitura(rel);
   const mudou=edicao && $('.rf-edicao',A)?.dataset?.passo!==String(n);
   if (edicao && window.UCDEMO) {
@@ -756,7 +757,7 @@ async function passoN(A) {
   if (mudou) window.scrollTo(0,0);
   RF.camposTexto(A);
   if (RF.somenteLeitura(rel)) $$('#passo input,#passo textarea,#passo select:not([data-ro]),#passo button:not([data-nav]):not([data-ro])').forEach(e => { e.disabled = true; });
-  if (n === 3) refreshChuva(); if(n===4) atualizarEvo(); if (n === 9) RF.verificar8 && RF.verificar8(rel);
+  if (n === 3) refreshChuva(); if(n===4) atualizarEvo(); if (n === 8) RF.verificar8 && RF.verificar8(rel);
 }
 
 /* ---------- etapa 2: dados do empreendimento (RF-02) ---------- */
@@ -1073,7 +1074,7 @@ function p5(rel) {
   return '<div class="rf-aerea-cab"><div><h2 class="tit">Visão geral da obra</h2><p class="sub">Mostre a obra de cima, com até duas fotos aéreas ou panorâmicas.</p></div><div class="rf-aerea-conta"><div><i class="'+(q>0?'ok':'')+'"></i><i class="'+(q>1?'ok':'')+'"></i></div><b>'+q+' de 2 fotos</b></div></div><div class="rf-aerea-grid">'+slots+'</div>'+exc+(q>2?'<div class="rf-aerea-limite">Mantenha apenas duas imagens. Remova as fotos excedentes para avançar.</div>':'');
 }
 
-/* ---------- etapa 6: fotos avulsas (RF-12) ---------- */
+/* ---------- etapa 7: fotos avulsas (RF-12) ---------- */
 // A coleção mensal contém também as fotos já escolhidas para o relatório.
 RF.chaveAcervo = id => {const h=(RF.fm[id]||{}).hash;return /^[a-f0-9]{64}$/i.test(h||'')?'sha:'+h.toLowerCase():'id:'+id;};
 RF.idsPdf = rel => [...(rel.disciplinas||[]).flatMap(d=>d.fotos.map(f=>f.id)),...(rel.visao||[]).map(f=>f.id)];
@@ -1083,62 +1084,24 @@ RF.resumoAcervo = rel => {
   const bytes=ids.reduce((n,id)=>n+(Number((RF.fm[id]||{}).tam)||0),0);
   return {pdf:pdf.length,av:chavesAv.size,total:ids.length,extras:[...chavesAv].filter(k=>!chavesPdf.has(k)).length,bytes,chavesPdf};
 };
-function tamanhoAcervo(n){return n>=1073741824?fmtN(n/1073741824,1)+' GB':n>=1048576?fmtN(n/1048576,1)+' MB':n>=1024?fmtN(n/1024,0)+' KB':n+' B';}
 function p6(rel) {
-  const s=RF.resumoAcervo(rel),ro=RF.somenteLeitura(rel),av=rel.avulsas||[];
+  const ro=RF.somenteLeitura(rel),av=rel.avulsas||[];
+  const noPdf=new Set(RF.idsPdf(rel).map(RF.chaveAcervo));
   const limite=RF.s.acervoRel===rel.id?(RF.s.acervoLimite||24):24;
   const cards=av.slice(0,limite).map((x,i)=>{
-    const m=RF.fm[x.id]||{},pdf=s.chavesPdf.has(RF.chaveAcervo(x.id));
+    const m=RF.fm[x.id]||{},pdf=noPdf.has(RF.chaveAcervo(x.id));
     return '<div class="rf-acervo-foto"><div class="rf-acervo-thumb">'+(m.thumb?'<img loading="lazy" src="'+esc(m.thumb)+'" alt="'+esc(m.nome||'Foto do mês')+'">':'<span>Prévia indisponível</span>')+(!ro?'<button type="button" data-rmf="a::'+i+'" title="Remover do envio de avulsas" aria-label="Remover foto '+(i+1)+'">×</button>':'')+(pdf?'<span class="rf-acervo-pdf">No PDF</span>':'')+'</div><div class="rf-acervo-nome" title="'+esc(m.nome||'Foto '+(i+1))+'">'+esc(m.nome||'Foto '+(i+1))+'</div></div>';
   }).join('');
   const ic='<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 17V9m-3 3 3-3 3 3"/></svg>';
-  return '<h2 class="tit">Fotos avulsas do mês</h2><p class="sub">Envie todas as fotos que tirou ao longo do mês para preservar o histórico da obra. Somente as fotos selecionadas nas etapas anteriores entram no PDF.</p>'+
-    '<div class="rf-acervo-resumo"><div class="rf-acervo-kpi principal"><small>Acervo mensal</small><strong>'+s.total+'</strong><span>fotos únicas armazenadas</span></div><div class="rf-acervo-kpi"><small>Selecionadas para o relatório</small><strong>'+s.pdf+'</strong><span>fotos no PDF</span></div><div class="rf-acervo-kpi"><small>Fotos avulsas enviadas</small><strong>'+s.av+'</strong><span>'+s.extras+' fora do PDF</span></div><div class="rf-acervo-kpi"><small>Volume do acervo</small><strong>'+tamanhoAcervo(s.bytes)+'</strong><span>arquivos originais</span></div></div>'+
-    (!ro?'<div class="rf-foto-drop rf-acervo-drop" data-drop-fotos="a:">'+ic+'<b>Arraste todas as fotos do mês para cá</b><span>Selecione quantas imagens quiser. As fotos já armazenadas são reconhecidas automaticamente.</span><button class="btn pri" type="button" data-add="a:">Selecionar fotos</button><div id="rfAcervoEnvio" role="status"></div></div>':'')+
-    '<div class="rf-acervo-note"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5m0-8v1"/></svg><span>As fotos do relatório já fazem parte do acervo. Você pode enviar a seleção completa do mês sem precisar separá-las.</span></div>'+
-    (av.length?'<div class="rf-acervo-galeria-top"><b>Fotos enviadas nesta etapa</b><small>'+Math.min(limite,av.length)+' de '+av.length+'</small></div><div class="rf-acervo-galeria">'+cards+'</div>'+(limite<av.length?'<div class="rf-acervo-mais"><button type="button" class="btn" data-ro id="rfAcervoMais">Mostrar mais fotos</button></div>':''):'')+
-    '<p class="rf-acervo-foot">As fotos avulsas não são acrescentadas ao PDF. Elas ficam disponíveis no acervo para consulta e exportação.</p>';
-}
-
-/* ---------- etapa 7: conferir (RF-06) ---------- */
-function p7(rel){
-  const P=RF.pend(rel),val=RF.conferidoValido(rel),ro=RF.somenteLeitura(rel),ks=[2,3,4,5,6,7],bloq=ks.slice(1).some(k=>P[k].length),abertas=RF.abertas(rel).length;
-  const prontas=ks.filter(k=>!P[k].length).length,ac=RF.resumoAcervo(rel),ds=rel.disciplinas.filter(d=>!d.na),concluidas=ds.filter(d=>+d.pct===100).length;
-  const etapas=ks.map(k=>{
-    const n=P[k].length,estado=n?(k===2?'Atenção no cadastro':n+' pendência(s)'):'Em ordem';
-    return '<button type="button" data-nav data-ir="'+k+'" class="rf-review-step '+(n?'pendente':'ok')+'" aria-label="'+esc(PASSOS[k-1]+': '+estado+'. '+(n?'Rever pendência':'Rever etapa'))+'"><span class="rf-review-step-ico" aria-hidden="true">'+(n?'!':'✓')+'</span><span class="rf-review-step-name"><b>'+esc(PASSOS[k-1])+'</b><small>'+estado+'</small></span><span class="rf-review-arrow" aria-hidden="true">›</span></button>';
-  }).join('');
-  const avisos=ks.filter(k=>P[k].length).map(k=>'<div><b>'+esc(PASSOS[k-1])+'</b><ul>'+P[k].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');
-  const evo=ds.map(d=>{const v=d.pct==null||d.pct===''?null:+d.pct,n=Math.max(0,Math.min(100,Number.isFinite(v)?v:0));return '<div class="rf-review-evo-row"><span>'+esc(d.nome)+(variacao(d)?'<small style="display:block">'+variacao(d)+'</small>':'')+'</span><div class="rf-review-evo-bar"><i style="width:'+n+'%;background:'+(n===100?'#2c805f':'#F0A202')+'"></i></div><b>'+(v===null?'—':fmtN(v,1)+'%')+'</b><small>'+d.fotos.length+' foto(s)</small></div>';}).join('');
-  const status=val?'Conferência registrada':ro?'Relatório em consulta':bloq||abertas?'Resolva as pendências para confirmar':rel.conferido?'Informações alteradas. Confirme novamente.':'Tudo pronto para confirmar';
-  return '<h2 class="tit">Conferir relatório</h2><p class="sub">Revise o resumo antes de confirmar. Clique em uma etapa para rever os dados.</p>'+
-    '<div class="rf-review-kpis"><div><small>Fotos no PDF</small><strong>'+RF.fotosDoRelatorio(rel)+'</strong></div><div><small>Acervo mensal</small><strong>'+ac.total+' <em>fotos</em></strong></div><div><small>Chuva acumulada</small><strong>'+fmtN(RF.totalChuva(rel),2)+' <em>mm</em></strong></div></div>'+
-    RF.detalhesCampo(rel)+
-    '<div class="rf-review-section"><div class="rf-review-section-head"><b>Etapas do relatório</b><span>'+prontas+' de 6 em ordem</span></div><div class="rf-review-steps">'+etapas+'</div></div>'+
-    (avisos?'<details class="rf-review-details" '+(bloq?'open':'')+'><summary>Detalhes das pendências e avisos</summary><div class="rf-review-pend">'+avisos+'</div></details>':'')+
-    '<details class="rf-review-details"><summary><span><b>Evolução física</b><small>'+concluidas+' de '+ds.length+' disciplinas concluídas</small></span><span class="rf-review-expand">Ver detalhes</span></summary><div class="rf-review-evo">'+evo+'</div></details>'+
-    (abertas?'<div class="pend">Há '+abertas+' apontamento(s) da análise ainda não marcados como corrigidos.</div>':'')+
-    '<section class="rf-review-confirm '+(val?'confirmado':'')+'"><div class="rf-review-confirm-title">'+(val?'✓ ':'')+esc(status)+'</div>'+
-    (val?'<small>Por '+esc(rel.conferido.por)+' · '+fmtDH(rel.conferido.em)+'</small>':'')+
-    (!ro?'<div class="rf-confirmar-centro"><button type="button" class="btn pri'+(!val&&!bloq&&!abertas?' rf-confirmar-onda':'')+'" id="btnConfirmar" '+(bloq||abertas?'disabled':'')+'>'+(val?'Conferir novamente':'✔ Confirmo as informações deste relatório')+'</button></div>':'')+'</section>';
-}
-
-async function confirmarConferencia(rel){
-  if(RF.confirmando||RF.somenteLeitura(rel))return false;
-  const P=RF.pend(rel),pend=[3,4,5,6,7].some(k=>P[k].length);
-  if(pend||RF.abertas(rel).length){RF.msg('Resolva as pendências antes de confirmar.','aviso');return false;}
-  RF.confirmando=true;
-  const b=$('#btnConfirmar');if(b){b.disabled=true;b.classList.remove('rf-confirmar-onda');b.textContent='Salvando confirmação…';}
-  const anterior=rel.conferido,hist=rel.historico||[],len=hist.length;
-  try{
-    RF.completarChuva(rel);
-    rel.conferido={por:RF.quem(),em:RF.iso(),sig:RF.assin(rel)};
-    RF.hist(rel,'Relatório conferido');RF.pendenteSalvar=true;
-    const salvo=await RF.salvarAgora({semDialogo:true});
-    if(!salvo){rel.conferido=anterior;if(rel.historico)rel.historico.splice(len);RF.pendenteSalvar=true;RF.msg('A confirmação não foi salva. Tente novamente.','erro');return false;}
-    RF.msg('Conferência registrada.');return true;
-  }catch(e){rel.conferido=anterior;if(rel.historico)rel.historico.splice(len);RF.pendenteSalvar=true;RF.msg('Não foi possível confirmar: '+(e.message||e),'erro');return false;}
-  finally{RF.confirmando=false;await render();}
+  const galeria=av.length ? `<div class="rf-acervo-galeria">${cards}</div>
+    ${limite<av.length?'<div class="rf-acervo-mais"><button type="button" class="btn" data-ro id="rfAcervoMais">Mostrar mais fotos</button></div>':''}` : '';
+  if(ro) return '<h2 class="tit">Fotos avulsas do mês</h2>'+(galeria || '<p class="sub">Nenhuma foto avulsa enviada.</p>');
+  const aberta=$('#rfAvulsasEnviadas')?.open;
+  return `<div class="rf-foto-drop rf-acervo-drop" data-drop-fotos="a:" aria-label="Fotos avulsas do mês">
+    ${ic}<b>Arraste as fotos avulsas para cá</b>
+    <button class="btn pri" type="button" data-add="a:">Selecionar fotos</button>
+    ${galeria?`<details id="rfAvulsasEnviadas" ${aberta?'open':''}><summary>Ver fotos enviadas</summary>${galeria}</details>`:''}
+  </div>`;
 }
 
 /* ---------- etapa 8: PDF e envio (RF-07) ---------- */
@@ -1157,8 +1120,10 @@ RF.checarEnvio=async rel=>{
  await RF.prepararEvolucao(rel,false);
  const P=RF.pend(rel),it=[];
  for(const k of [3,4,5,6,7])if(P[k].length)it.push({txt:k===4?P[4][0]:PASSOS[k-1]+': '+P[k].length+' pendência(s)',etapa:k});
- if(!RF.conferidoValido(rel))it.push({txt:'Confirme as informações do relatório.',etapa:8});
- if(RF.abertas(rel).length)it.push({txt:'Resolva os apontamentos da análise.',etapa:8});
+ for(const k of new Set(RF.abertas(rel).map(o=>+o.passo))){
+  const etapa=k>=2&&k<=7?k:null;
+  it.push({txt:'Resolva os apontamentos da análise'+(etapa?' em '+PASSOS[k-1]:'')+'.',etapa});
+ }
  if(!(RF.cfg.areas||[]).length)it.push({txt:'Nenhuma área responsável configurada.'});
  const ids=[...new Set(RF.idsFotos(rel))];let faltam=0;
  for(let i=0;i<ids.length;i+=24){
@@ -1174,9 +1139,9 @@ RF.verificar8=async rel=>{
  try{
   if(RF.somenteLeitura(rel)){c.className='rf-final-status pronto';c.innerHTML='<span class="rf-final-icon">✓</span><div><b>'+(rel.status==='aprovado'?'Relatório aprovado':rel.status==='em_analise'?'Relatório enviado para análise':'Relatório em consulta')+'</b><small>Os arquivos continuam disponíveis para consulta.</small></div>';return;}
   const pend=await RF.checarEnvio(rel);
-  if(RF.s.rel!==rel||RF.s.passo!==9||!c.isConnected)return;
+  if(RF.s.rel!==rel||RF.s.passo!==8||!c.isConnected)return;
   c.className='rf-final-status '+(pend.length?'pendente':'pronto');
-  c.innerHTML='<span class="rf-final-icon">'+(pend.length?'!':'✓')+'</span><div><b>'+(pend.length?'Há pendências antes do envio':'Tudo pronto para enviar')+'</b><small>'+(pend.length?'Revise os itens indicados abaixo.':'Informações conferidas e arquivos disponíveis.')+'</small></div>';
+  c.innerHTML='<span class="rf-final-icon">'+(pend.length?'!':'✓')+'</span><div><b>'+(pend.length?'Há pendências antes do envio':'Tudo pronto para enviar')+'</b><small>'+(pend.length?'Revise os itens indicados abaixo.':'Dados e arquivos verificados.')+'</small></div>';
   d.innerHTML=pend.length?'<div class="rf-final-pend-list">'+pend.map(x=>'<div><span>'+esc(x.txt)+'</span>'+(x.etapa?'<button type="button" class="btn peq" data-nav data-ir="'+x.etapa+'">Rever</button>':'')+'</div>').join('')+'</div>':'';
   if(b)b.disabled=!!RF.enviando||RF.somenteLeitura(rel);
  }catch(e){if(!c.isConnected)return;c.className='rf-final-status pendente';c.innerHTML='<span class="rf-final-icon">!</span><div><b>Não foi possível verificar o relatório</b><small>'+esc(e.message||String(e))+'</small></div><button type="button" class="btn peq" id="btnReverEnvio">Tentar novamente</button>';}
@@ -1195,7 +1160,6 @@ document.addEventListener('keydown', e => {
 document.addEventListener('click', async e => {
   if ((RF.subindo || RF.preparando) && e.target.closest('button, [data-aba], a')) { e.preventDefault(); e.stopPropagation(); RF.msg(RF.preparando ? 'Aguarde: o relatório de exemplo ainda está sendo preparado.' : 'Aguarde: as fotos ainda estão sendo gravadas.', 'aviso'); return; }
   if(RF.enviando&&!e.target.closest('.modal,.rf-git-dialogo')&&e.target.closest('button,a,[data-aba]')){e.preventDefault();return;}
-  if(RF.confirmando&&e.target.closest('button,a,[data-aba]')){e.preventDefault();return;}
   const t = e.target; let b;
   if ((b = t.closest('[data-aba]'))) { RF.s.rev = null; RF.s.aba = b.dataset.aba; RF.s.passo = RF.s.aba === 'rel' ? 1 : RF.s.passo; return render(); }
   if (t.closest('#btnInicio')) { if (RF.s.rel) await RF.salvarAgora(); RF.s.origem = null; RF.s.aba = RF.casa(); RF.s.passo = 1; RF.s.rel = null; return render(); }
@@ -1206,7 +1170,7 @@ document.addEventListener('click', async e => {
   const rel = RF.s.rel, n = RF.s.passo, ro = RF.somenteLeitura(rel);
   if (n === 3 && (b = t.closest('[data-campo-dia]'))) return escolherCondicao(rel,+b.dataset.campoDia);
   if ((b = t.closest('[data-ir]'))) { const k = +b.dataset.ir; if (!(await RF.salvarAgora()) || k < 1) return; if (k > (rel.etapa_max || 2)) return RF.msg('Termine as etapas anteriores antes de pular para esta.', 'aviso'); RF.s.passo = k; if (k === 1) RF.s.rel = null; return render(); }
-  if (t.closest('[data-prox]')) {
+  if (n < PASSOS.length && t.closest('[data-prox]')) {
     if(n===3&&!ro&&!RF.bloqueia(rel,3).length)RF.completarChuva(rel);
     if(!(await RF.salvarAgora()))return;
     const l = ro ? [] : RF.bloqueia(rel, n);
@@ -1234,13 +1198,11 @@ document.addEventListener('click', async e => {
   if ((b = t.closest('[data-trocar]'))) { RF.s.trocaRef = b.dataset.trocar; $('#inpFotos') || document.body.insertAdjacentHTML('beforeend', '<input type="file" id="inpFotos" data-rf-photo-local accept="image/jpeg,image/png,image/webp,image/gif,image/bmp" multiple hidden><input type="file" id="inpTroca" data-rf-photo-local accept="image/jpeg,image/png,image/webp,image/gif,image/bmp" hidden>'); const i = $('#inpTroca'); i.value = ''; i.onchange = () => trocarFoto(i.files[0]); return i.click(); }
   if ((b = t.closest('[data-rmf]'))) { const [tp, id, ix] = b.dataset.rmf.split(':'), l = listaRef(rel, tp + ':' + id), f = l[+ix]; l.splice(+ix, 1); await RF.apagarFotoSeLivre(rel, f.id); RF.alterou(); return render(); }
   if ((b = t.closest('[data-mvf]'))) { const [tp, id, ix, dir] = b.dataset.mvf.split(':'), l = listaRef(rel, tp + ':' + id), i = +ix, j = i + +dir; if (j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j], l[i]]; RF.alterou(); return render(); }
-  /* conferência e envio */
-  if(t.closest('#btnConfirmar'))return confirmarConferencia(rel);
 
   if (t.closest('#btnEnviar')) return enviar(rel);
 });
 document.addEventListener('change', e => {
-  if ((RF.subindo||RF.enviando||RF.confirmando) && e.target.id === 'perfil') { e.target.value = localStorage.getItem('rfPerfil') || 'engenheiro'; RF.msg('Aguarde o fim do envio das fotos.', 'aviso'); return; }
+  if ((RF.subindo||RF.enviando) && e.target.id === 'perfil') { e.target.value = localStorage.getItem('rfPerfil') || 'engenheiro'; RF.msg('Aguarde o fim do envio das fotos.', 'aviso'); return; }
   const t = e.target, rel = RF.s.rel;
   if (t.id === 'perfil') { localStorage.setItem('rfPerfil', t.value); if (RF.s.rel) { RF.salvarAgora(); } RF.s.rel = null; RF.s.passo = 1; RF.s.origem = null; RF.s.aba = RF.casa(); return render(); }
   if (!rel || RF.s.aba !== 'rel' || RF.somenteLeitura(rel)) return;
@@ -1342,7 +1304,7 @@ async function addFotosUI(files) {
   return concluirEnvioFotos(rel,files,async progresso=>{
     if(ref==='a:'){
       const r=await adicionarAcervo(rel,files,progresso);
-      return {...r,mensagem:r.novos+' nova(s) foto(s), '+r.reutilizados+' já armazenada(s) e incluída(s) nas avulsas, '+r.repetidos+' repetida(s) ignorada(s).'};
+      return {...r,mensagem:r.novos||r.reutilizados?'Fotos adicionadas.':r.repetidos?'As fotos selecionadas já estavam no acervo.':''};
     }
     const r=await RF.addFotos(rel,files,(i,n)=>progresso.atualizar(i-1,'Armazenando foto '+i+' de '+n+'…'),i=>progresso.atualizar(i));
     r.ok.forEach(m=>l.push({id:m.id,desc:ref==='v:'?RF.legendaVisao(null,l.length):''}));
@@ -1372,6 +1334,7 @@ async function enviar(rel,semPerguntar){
   const c=semPerguntar?true:await RF.confirmar('Enviar para análise','<p>Enviar a versão <b>'+nv+'</b> de '+esc(rel.obra_nome)+' ('+esc(nomeComp(rel.competencia))+') para <b>'+esc(RF.cfg.areas.join(' e '))+'</b>?</p><p>Enquanto estiver em análise, o relatório ficará bloqueado para edição.</p>','Enviar para análise');
   if(!c||RF.s.rel!==rel||RF.somenteLeitura(rel))return;
   if(btn)btn.textContent='Enviando…';
+  RF.completarChuva(rel);
   if(!(await RF.salvarAgora({semDialogo:true})))return RF.msg('Não foi possível salvar o rascunho. Tente novamente.','erro');
   const antes=RF.clone(rel),snap=RF.clone(rel);delete snap.versoes;delete snap.historico;delete snap._git;snap.versao=nv;snap.enviado_em=iso();snap.enviado_por=RF.quem();snap.dados_fixos=RF.clone(dadosFixos(RF.obra(rel.obra_id)).itens);
   if(RF.git) RF.git.prepararVersao(snap);
@@ -1380,9 +1343,9 @@ async function enviar(rel,semPerguntar){
    rel.versoes.push({v:nv,enviado_em:snap.enviado_em,enviado_por:snap.enviado_por,aprovacoes:{},decisoes:[],areas:RF.clone(RF.cfg.areas),motivo:rel.motivo_revisao||null});
    rel.status='em_analise';rel.versao_atual=nv;rel.primeiro_envio=rel.primeiro_envio||snap.enviado_em;rel.revisao_de=null;rel.motivo_revisao=null;RF.hist(rel,'Enviado para análise ('+nv+')');await RF.salvar(rel);
   }catch(err){for(const k of Object.keys(rel))delete rel[k];Object.assign(rel,antes);throw err;}finally{RF.git?.prepararVersao(null);}
-  RF.pendenteSalvar=false;enviado=true;RF.msg('Relatório '+nv+' enviado para análise.'+(rel._git?' Sincronizado no GitHub.':''));RF.s.passo=9;
+  RF.pendenteSalvar=false;enviado=true;RF.msg('Relatório '+nv+' enviado para análise.'+(rel._git?' Sincronizado no GitHub.':''));RF.s.passo=8;
  }catch(err){RF.msg('Não foi possível registrar o envio: '+(err.message||err),'erro');}
- finally{RF.enviando=false;if(RF.s.rel===rel&&RF.s.passo===9){if(enviado)await render();else{if(btn){btn.textContent='✉ Enviar para análise';btn.disabled=RF.somenteLeitura(rel);}await RF.verificar8(rel);}}}
+ finally{RF.enviando=false;if(RF.s.rel===rel&&RF.s.passo===8){if(enviado)await render();else{if(btn){btn.textContent='✉ Enviar para análise';btn.disabled=RF.somenteLeitura(rel);}await RF.verificar8(rel);}}}
 }
 RF.enviar = enviar;
 
