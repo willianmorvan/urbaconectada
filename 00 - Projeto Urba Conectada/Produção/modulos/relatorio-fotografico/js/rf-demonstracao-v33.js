@@ -163,7 +163,15 @@ RF.calendario = relatorios => {
   };
   const pendente = (obraId, comp) => ['nao', 'rascunho', 'a_corrigir'].includes(situacao(obraId, comp));
   const sugerir = obras => meses.slice().reverse().find(c => obras.some(o => pendente(o.id, c))) || meses[0];
-  return { meses, situacao, sugerir };
+  function opcoesPendentes(obraId, escolha) {
+    const abertas = meses.filter(c => pendente(obraId, c)).reverse();
+    const comp = abertas.includes(escolha) ? escolha : abertas[0];
+    const opcoes = abertas.map(c =>
+      `<option value="${c}" ${c === comp ? 'selected' : ''}>${nomeComp(c)}</option>`
+    ).join('');
+    return { comp, opcoes };
+  }
+  return { meses, situacao, sugerir, opcoesPendentes };
 };
 
 /* ---------- perfil (no teste escolhido na faixa; depois será o login) ---------- */
@@ -408,6 +416,7 @@ function desenharAbas() {
 async function render() {
   if (RF.s.aba !== 'rel' || RF.s.passo !== 1) RF.s.mesManual = null;
   if (RF.s.aba !== 'acomp') RF.s.fa = null;
+  if (RF.s.aba !== 'consulta' && RF.s.origem !== 'consulta') RF.s.fc = null;
   desenharAbas(); const A = $('#app');
   if (!ABAS.find(a => a[0] === RF.s.aba && a[2].includes(RF.perfil()))) RF.s.aba = RF.casa();
   await papelBox();
@@ -435,7 +444,7 @@ async function passo1(A) {
     A.innerHTML = '<div class="cartao" role="alert">Não foi possível carregar as pendências. Reabra a aba Relatório do mês para tentar novamente.</div>';
     return;
   }
-  const { meses, situacao, sugerir } = calendario;
+  const { meses, opcoesPendentes } = calendario;
   if (!meses.length) {
     A.innerHTML = '<div class="cartao">Os relatórios começam em novembro de 2026.</div>';
     return;
@@ -443,20 +452,16 @@ async function passo1(A) {
   const obra = RF.obra(RF.s.obraId) || RF.obra(ult.obra) || RF.obras[0];
   RF.s.obraId = obra.id;
   const obras = RF.obras.map(o => '<option value="'+o.id+'" '+(o.id==obra.id?'selected':'')+'>'+esc(o.nome)+'</option>').join('');
-  const rotulos = { nao: 'Pendente', rascunho: 'Rascunho', a_corrigir: 'A corrigir', em_analise: 'Em análise', aprovado: 'Aprovado', dispensada: 'Dispensada' };
   function listarMeses(o) {
     const manual = RF.s.mesManual;
-    const selecionado = manual?.obraId == o.id && meses.includes(manual.comp) ? manual.comp : sugerir([o]);
-    return meses.map(c => {
-      const estado = rotulos[situacao(o.id, c)] || '';
-      return '<option value="'+c+'" '+(c===selecionado?'selected':'')+'>'+nomeComp(c)+' · '+estado+'</option>';
-    }).join('');
+    const { opcoes } = opcoesPendentes(o.id, manual?.obraId == o.id ? manual.comp : null);
+    return opcoes || '<option value="">Sem pendências</option>';
   }
   const periodos = listarMeses(obra);
   const atalhos=ARM.teste&&['engenheiro','gestor'].includes(RF.perfil())?'<details class="rf-clean-teste"><summary>Ferramentas de teste</summary><div>'+[4,5,6,7,8,9].map(n=>'<button class="btn peq" data-atalho="'+n+'">Etapa '+n+'</button>').join('')+'</div></details>':'';
   A.innerHTML='<div class="cartao rf-clean">'+trilhaEtapas(1,1,false)+'<div class="rf-clean-inner"><h2 class="tit">Obra e competência</h2>'+
     '<div class="rf-clean-fields"><label for="selObra">Obra<select id="selObra" '+(RF.obras.length===1?'disabled':'')+'>'+obras+'</select></label>'+
-    '<label for="selMes">Mês de referência<select id="selMes">'+periodos+'</select></label></div>'+
+    '<label for="selMes">Mês e ano pendentes<select id="selMes">'+periodos+'</select></label></div>'+
     '<div id="estado1" class="rf-clean-status" role="status"></div><div id="acoes1" class="rf-clean-action"></div>'+atalhos+'</div></div>';
   $('#selObra').onchange = e => {
     RF.s.mesManual = null;
@@ -472,9 +477,23 @@ async function passo1(A) {
 
 async function atualizar1() { try { return await atualizar1b(); } catch (e) { const el = $('#estado1'); if (el) el.innerHTML = '<b>⚠ Não foi possível ler o relatório desta obra e mês.</b><br>O arquivo pode estar sendo sincronizado pelo OneDrive ou ficou ilegível. Tente novamente em alguns minutos. (' + esc(e.message || e) + ')'; } }
 async function atualizar1b() {
-  const obraId=+$('#selObra').value,comp=$('#selMes').value,[ano,mes]=comp.split('-').map(Number),obra=RF.obra(obraId);
-  RF.s.obraId=obraId;RF.s.ano=ano;RF.s.mes=mes;
-  const pedido=(RF._inicioPedido||0)+1;RF._inicioPedido=pedido;
+  const obraId = +$('#selObra').value, obra = RF.obra(obraId);
+  const campo = $('#selMes'), comp = campo.value;
+  const pedido = RF._inicioPedido = (RF._inicioPedido || 0) + 1;
+  RF.s.obraId = obraId;
+  campo.disabled = !comp;
+  const testes = $('.rf-clean-teste');
+  if (testes) testes.hidden = !comp;
+  if (!comp) {
+    RF.s.ano = RF.s.mes = RF.s.mesManual = null;
+    localStorage.setItem('rfUlt', JSON.stringify({ obra: obraId }));
+    $('#estado1').innerHTML = '<span class="ok">Não há relatórios pendentes de preenchimento nesta obra.</span>';
+    $('#acoes1').innerHTML = '<button class="btn" data-aba="consulta">Consultar relatórios</button>';
+    return;
+  }
+  const [ano, mes] = comp.split('-').map(Number);
+  RF.s.ano = ano;
+  RF.s.mes = mes;
   $('#acoes1').innerHTML='<button class="btn pri" disabled>Verificando…</button>';
   $('#estado1').textContent='';
   localStorage.setItem('rfUlt',JSON.stringify({obra:obraId,ano,mes}));
@@ -486,11 +505,13 @@ async function atualizar1b() {
   else if (disp) { msg = `Esta obra está <b>dispensada</b> do relatório de ${nomeComp(comp)}. Motivo: ${esc(disp.motivo)}.`; cls = 'aviso'; }
   else if (!rel) { msg = ''; if (edita) { rot = 'Iniciar relatório →'; acao = 'iniciar'; } else { msg = 'Você não preenche relatórios neste perfil.'; cls = 'aviso'; } }
   else {
-    const stN = STATUS[rel.status][0], v = rel.versao_atual ? ' · ' + rel.versao_atual : '';
     if(rel.status==='rascunho'){msg='Rascunho salvo · Etapa '+rel.etapa+' de 9';cls='aviso';rot=edita?'Continuar relatório →':'Consultar relatório →';acao='abrir';if(RF.podeExcluirRascunho(rel))sec='<button type="button" class="rf-excluir" id="btnExcluirInicio">Excluir rascunho</button>';}
     else if(rel.status==='a_corrigir'){msg='Devolvido para correção · '+RF.abertas(rel).length+' ponto(s)';cls='erro';rot=edita?'Corrigir relatório →':'Consultar relatório →';acao='abrir';}
-    else if(rel.status==='em_analise'){msg='Em análise'+v;rot='Consultar relatório →';acao='abrir';if(edita)sec='<button class="btn peq" id="btnRecolher">Recolher para edição</button>';}
-    else{msg='Aprovado'+v;cls='ok';rot='Consultar relatório →';acao='abrir';if(edita)sec='<button class="btn peq" id="btnRevisar">Revisar relatório</button>';}
+    else {
+      // A sincronização pode ter encerrado a pendência após a montagem da lista.
+      RF.s.mesManual = null;
+      return render();
+    }
   }
   if (!disp && comp <= compHoje()) {
     const prazo = RF.prazoDe(comp), dia = iso().slice(0, 10);
@@ -515,13 +536,14 @@ async function atualizar1b() {
   };
   const b = $('#btnAcao1'); if (b) b.onclick = async()=>{b.disabled=true;try{await go();}finally{if(b.isConnected)b.disabled=false;}};
   const ex=$('#btnExcluirInicio');if(ex)ex.onclick=()=>RF.excluirRascunho(rel);
-  const rc = $('#btnRecolher'); if (rc) rc.onclick = () => RF.recolher(rel);
-  const r = $('#btnRevisar'); if (r) r.onclick = async () => {
+}
+
+RF.revisarAprovado = async rel => {
+    if (rel.status !== 'aprovado' || !RF.podeEditar() || !['engenheiro','gestor'].includes(RF.perfil())) return;
     const c = await RF.confirmar('Revisar relatório aprovado', '<p>A versão aprovada continua disponível até a nova ser aprovada. Informe o motivo da revisão:</p><textarea data-campo="motivo" placeholder="Ex.: foto da pavimentação trocada por outra mais recente"></textarea>', 'Iniciar revisão', { valida: v => v.motivo.trim() ? '' : 'Escreva o motivo da revisão.' });
     if (!c) return; rel.status = 'rascunho'; rel.revisao_de = rel.versao_atual; rel.motivo_revisao = c.motivo.trim(); rel.aprovada = { v: rel.versao_atual, em: rel.aprovado_em }; rel.conferido = null; rel.pdf = null; rel.etapa = 2; RF.hist(rel, 'Revisão iniciada sobre ' + rel.versao_atual, c.motivo.trim());
-    try { await RF.salvar(rel); } catch (e) { return RF.msg('Não salvou: ' + e.message, 'erro'); } await RF.abrirRel(obraId, comp, 2);
-  };
-}
+    try { await RF.salvar(rel); } catch (e) { return RF.msg('Não salvou: ' + e.message, 'erro'); } await RF.abrirRel(rel.obra_id, rel.competencia, 2);
+};
 
 
 /* Exclusão apenas de rascunhos inéditos; versões enviadas nunca são apagadas. */
@@ -1064,9 +1086,11 @@ RF.iniciar = async function () {
     if(!window.iniciarGitRF) throw new Error('O módulo de sincronização não carregou. Recarregue a página.');
     RF.git = window.iniciarGitRF(RF, {lerJ, gravarJ, dirDe, travaRel});
     await RF.git.preparar();
+    // No primeiro acesso, aguardar os envios compartilhados antes de oferecer meses vazios.
+    $('#app').innerHTML = '<div class="cartao" role="status">Consultando as entregas…</div>';
+    await RF.git.acompanhar();
   }
-  await render();
-  RF.git?.acompanhar();
+  if (!RF.git || !$('#abas').children.length) await render();
   // Atualiza a data também quando o painel fica aberto de um dia para o outro.
   let dia = iso().slice(0, 10);
   const conferirData = () => {

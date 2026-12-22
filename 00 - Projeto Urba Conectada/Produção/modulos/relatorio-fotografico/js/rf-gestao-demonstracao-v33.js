@@ -200,6 +200,8 @@ function ligarLinhas(A, extra) {
     if (acao === 'pdf') { const s = $(`select[data-vers="${id}"]`); return abrirVersao(rel, s ? s.value : 'atual'); }
     if (acao === 'zip') { const s = $(`select[data-vers="${id}"]`), r = await RF.versaoDe(rel, s ? s.value : 'atual'); return RF.baixarAcervo(r || rel); }
     if (acao === 'hist') return historico(rel);
+    if (acao === 'revisar') return RF.revisarAprovado(rel);
+    if (acao === 'recolher' && rel.status === 'em_analise' && podePreencher()) return RF.recolher(rel);
     if (acao === 'publicar') return RF.git.enviarAnterior(rel);
     if (acao === 'analisar') { RF.s.rev = id; RF.s.revObs = []; return RF.render(); }
   };
@@ -212,21 +214,70 @@ function mesesDoAno(meses, ano) {
 function opcoesMes(numeros, selecionado) {
   return numeros.map(m => `<option value="${m}" ${+selecionado === m ? 'selected' : ''}>${MESES[m-1]}</option>`).join('');
 }
+function podePreencher() {
+  return ['engenheiro', 'gestor'].includes(RF.perfil()) && RF.podeEditar();
+}
+
 RF.gestao.consulta = async A => {
   const meses = RF.competencias();
   RF.copiasConflito.clear(); const todos = (await RF.db.todos('rel')).filter(r => meses.includes(r.competencia)).sort((a, b) => b.competencia.localeCompare(a.competencia) || a.obra_nome.localeCompare(b.obra_nome, 'pt-BR'));
   if (RF.copiasConflito.size) RF.msg('Foram encontradas ' + RF.copiasConflito.size + ' cópia(s) de conflito do OneDrive na pasta dos relatórios (ignoradas): ' + [...RF.copiasConflito].slice(0, 3).join(', '), 'aviso');
-  const f = RF.s.fc = RF.s.fc || { obra: '', mes: '', ano: '' };
-  const disponiveis = mesesDoAno(meses, f.ano);
-  if (!disponiveis.includes(+f.mes)) f.mes = '';
-  const lista = todos.filter(r => (!f.obra || r.obra_id == f.obra) && (!f.mes || +r.competencia.slice(5) === +f.mes) && (!f.ano || r.competencia.slice(0, 4) === String(f.ano)));
-  const anos = [...new Set(meses.map(c => c.slice(0, 4)))];
-  A.innerHTML = `<div class="cartao"><h2 class="tit">Consultar relatórios</h2><p class="sub">Rascunhos, versões enviadas e aprovadas, por obra e mês. Cada versão guarda o seu PDF, as fotos, as observações e as datas.</p>
-  <div class="filtros"><div><label class="cp">Obra</label><select id="fcObra"><option value="">Todas</option>${RF.obras.map(o => `<option value="${o.id}" ${o.id == f.obra ? 'selected' : ''}>${esc(o.nome)}</option>`).join('')}</select></div><div><label class="cp">Mês</label><select id="fcMes"><option value="">Todos</option>${opcoesMes(disponiveis, f.mes)}</select></div><div><label class="cp">Ano</label><select id="fcAno"><option value="">Todos</option>${anos.map(a => `<option ${a === String(f.ano) ? 'selected' : ''}>${a}</option>`).join('')}</select></div></div>
+  const f = RF.s.fc = RF.s.fc || { obra: RF.obra(RF.s.obraId)?.id || RF.obras[0]?.id || '', escolhas: {} };
+  const obras = RF.obras.filter(o => !f.obra || o.id == f.obra);
+  const { opcoesPendentes, situacao } = RF.calendario(todos);
+  const edita = podePreencher();
+  const pendencias = obras.map(o => {
+    const { comp, opcoes } = opcoesPendentes(o.id, f.escolhas[o.id]);
+    const obra = f.obra ? '' : `<div><b>${esc(o.nome)}</b></div>`;
+    if (!comp) return `<div class="filtros">${obra}<span class="sel ok">Sem pendências de preenchimento</span></div>`;
+    const estado = situacao(o.id, comp);
+    const prazo = RF.prazoDe(comp);
+    const reenviar = todos.some(r => r.obra_id == o.id && r.competencia === comp && r.primeiro_envio);
+    const data = reenviar ? 'Reenvio pendente' : (iso().slice(0, 10) > prazo ? 'Em atraso · Prazo encerrado em ' : 'Enviar até ') + fmtD(prazo);
+    return `<div class="filtros" style="margin:0">${obra}
+      <div><label class="cp" for="fcComp-${o.id}">Mês e ano pendentes</label><select id="fcComp-${o.id}" data-competencia="${o.id}">${opcoes}</select></div>
+      <div style="align-self:center">${RF.selo(estado)} <span>${data}</span></div>
+      ${edita ? `<button type="button" class="btn pri" data-preencher="${o.id}">${estado === 'nao' ? 'Preencher relatório' : estado === 'a_corrigir' ? 'Corrigir relatório' : 'Continuar relatório'}</button>` : ''}
+    </div>`;
+  }).join('');
+  const lista = todos.filter(r => !f.obra || r.obra_id == f.obra);
+  const acoes = r => !edita ? '' : r.status === 'aprovado'
+    ? `<button class="btn peq" data-g="revisar" data-id="${r.id}">Revisar</button>`
+    : r.status === 'em_analise' ? `<button class="btn peq" data-g="recolher" data-id="${r.id}">Recolher para edição</button>` : '';
+  A.innerHTML = `<div class="cartao"><h2 class="tit">Consultar relatórios</h2>
+  <div class="filtros" style="gap:16px"><div><label class="cp" for="fcObra">Obra</label><select id="fcObra"><option value="">Todas</option>${RF.obras.map(o => `<option value="${o.id}" ${o.id == f.obra ? 'selected' : ''}>${esc(o.nome)}</option>`).join('')}</select></div>
+  ${f.obra ? pendencias : ''}</div>
+  ${f.obra ? '' : '<div style="display:grid;gap:12px;margin-bottom:12px">'+pendencias+'</div>'}
+  <details id="fcHistorico" ${(f.historico ?? lista.some(r => r.status !== 'aprovado')) ? 'open' : ''}>
+  <summary style="cursor:pointer;color:var(--verde);font-weight:600;padding:12px 0">Histórico de relatórios (${lista.length})</summary>
+  <div style="overflow-x:auto">
   ${lista.length ? `<table class="t"><thead><tr><th>Obra</th><th>Competência</th><th>Situação</th><th>Versão</th><th>Alterado</th><th>Ver / baixar</th><th></th></tr></thead><tbody>${lista.map(r => `<tr><td><b>${esc(r.obra_nome)}</b></td><td>${nomeComp(r.competencia)}</td><td>${RF.selo(r.status)}${r.revisao_de ? '<br><small>revisão de ' + esc(r.revisao_de) + '</small>' : ''}${r.status === 'a_corrigir' ? '<br><small>' + RF.abertas(r).length + ' ponto(s)</small>' : ''}</td><td>${r.versao_atual || '—'}${r.aprovada && r.status !== 'aprovado' ? '<br><small>aprovada: ' + r.aprovada.v + '</small>' : ''}</td><td>${fmtDH(r.alterado_em)}<br><small>${esc(r.alterado_por)}</small></td>
   <td><select data-vers="${r.id}" style="width:auto;padding:4px 6px;font-size:12.5px">${optsVers(r).map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join('')}</select> <button class="btn peq" data-g="pdf" data-id="${r.id}">PDF</button> <button class="btn peq" data-g="zip" data-id="${r.id}">Fotos</button></td>
-  <td><button class="btn peq pri" data-g="abrir" data-id="${r.id}">Abrir</button> <button class="btn peq" data-g="hist" data-id="${r.id}">Histórico</button> ${RF.git?.link(r)||''}</td></tr>`).join('')}</tbody></table>` : '<div class="vazio">Nenhum relatório encontrado com esses filtros.</div>'}</div>`;
-  ['Obra', 'Mes', 'Ano'].forEach(k => $('#fc' + k).onchange = ev => { f[k.toLowerCase()] = ev.target.value; RF.render(); }); ligarLinhas(A);
+  <td><button class="btn peq pri" data-g="abrir" data-id="${r.id}">Abrir</button> <button class="btn peq" data-g="hist" data-id="${r.id}">Histórico</button> ${acoes(r)} ${RF.git?.link(r)||''}</td></tr>`).join('')}</tbody></table>` : '<div class="vazio">Nenhum relatório registrado.</div>'}</div></details></div>`;
+  $('#fcHistorico').ontoggle = e => { f.historico = e.target.open; };
+  $('#fcObra').onchange = e => {
+    f.obra = e.target.value;
+    delete f.historico;
+    if (f.obra) RF.s.obraId = +f.obra;
+    RF.render();
+  };
+  $$('[data-competencia]', A).forEach(campo => campo.onchange = () => {
+    f.escolhas[campo.dataset.competencia] = campo.value;
+    RF.render();
+  });
+  ligarLinhas(A, async e => {
+    const b = e.target.closest('[data-preencher]');
+    if (!b || !podePreencher()) return false;
+    const obraId = +b.dataset.preencher;
+    const comp = $('#fcComp-' + obraId).value;
+    RF.s.obraId = obraId;
+    RF.s.mesManual = { obraId, comp };
+    RF.s.aba = 'rel';
+    RF.s.passo = 1;
+    RF.s.origem = 'consulta';
+    await RF.render();
+    return true;
+  });
 };
 
 /* ---------- ACOMPANHAMENTO (RF-10) ---------- */
@@ -340,6 +391,7 @@ RF.gestao.ajustes = async A => {
 /* ---------- ATALHO DE TESTE (só na cópia de teste; sai antes de publicar) ---------- */
 RF.atalho = async n => { if (RF.preparando) return; RF.preparando = true; try { await atalho(n); } finally { RF.preparando = false; } };
 async function atalho(n) {
+  if (!RF.s.ano || !RF.s.mes) return RF.msg('Não há competência pendente.', 'aviso');
   const obraId = RF.s.obraId, comp = RF.s.ano + '-' + pad(RF.s.mes), obra = RF.obra(obraId);
   if (comp > RF.compHoje()) return RF.msg('Escolha o mês atual ou um mês anterior.', 'aviso');
   let rel = await RF.carregarRel(obraId, comp);
