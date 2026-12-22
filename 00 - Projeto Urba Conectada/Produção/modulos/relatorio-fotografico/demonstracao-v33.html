@@ -151,6 +151,40 @@
 .rf-evo-alerta{grid-column:1/-1;color:#9d3020;font-size:13px}
 .rf-evo-row input:disabled,.rf-evo-row select:disabled{opacity:1;background:#f0f4f1;color:#426254}
 @media(min-width:761px) and (max-width:980px){.rf-evo-head,.rf-evo-row{grid-template-columns:minmax(125px,1fr) 90px minmax(130px,1.3fr) 135px;gap:8px}}
+
+/* Exibe só o formulário enquanto a obra está em edição. */
+body:has(#app>.rf-edicao){background:#fff}
+body:has(#app>.rf-edicao)>:is(.faixa-urba,#hero,.rodape-u,.rf-faixa-demo),
+body:has(#app>.rf-edicao) #papelBox{display:none!important}
+body:has(#app>.rf-edicao)>main{margin:0 auto;max-width:1160px;padding:clamp(12px,2vw,28px) clamp(14px,3vw,36px)}
+#app>.cartao.rf-edicao{margin:0;padding:0;box-shadow:none;border:0;border-radius:0}
+.rf-edicao #passo h2.tit:before{display:none}
+.rf-edicao #passo h2.tit{font-size:clamp(21px,2vw,26px);margin-top:0;line-height:1.2}
+.rf-contexto-edicao{display:flex;align-items:center;gap:12px;margin-bottom:16px;color:#60746a;font-size:13px}
+.rf-obra-edicao{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:42%}
+.rf-contexto-edicao .salvo{text-align:right}
+.rf-contexto-edicao #btnSair,.rf-acoes-etapa .btn:not(.pri){background:none;border:0;box-shadow:none;padding:6px 0;color:#195042;white-space:nowrap}
+.rf-contexto-edicao #btnSair:hover,.rf-acoes-etapa .btn:not(.pri):hover{text-decoration:underline}
+.rf-menu-etapas{position:relative;flex:none}
+.rf-menu-etapas summary{cursor:pointer;color:#195042;font-weight:650;padding:9px 0;list-style:none}
+.rf-menu-etapas summary::-webkit-details-marker{display:none}
+.rf-menu-etapas summary:after{content:'';display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);vertical-align:3px;margin-left:9px}
+.rf-menu-etapas[open] summary:after{transform:rotate(225deg);vertical-align:0}
+.rf-menu-etapas>div{position:absolute;top:100%;left:0;z-index:45;background:white;min-width:min(300px,90vw);max-height:70vh;overflow:auto;padding:6px;border:1px solid #d6e2da;border-radius:12px;box-shadow:0 8px 24px #163b3221}
+.rf-menu-etapas button{font:inherit;color:#204e41;display:block;text-align:left;width:100%;padding:10px 12px;border:0;border-radius:7px;background:transparent}
+.rf-menu-etapas button:is([aria-current],:hover:not(:disabled)){background:#edf6f0;font-weight:600}
+.rf-menu-etapas button:disabled{opacity:.48;cursor:default}
+.rf-menu-etapas .rf-excluir{color:#963c2e}
+.rf-acoes-etapa{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0 0}
+.rf-edicao :is(button,summary):focus-visible{outline:2px solid #df7c16;outline-offset:3px}
+@media(max-width:680px){
+ .rf-contexto-edicao{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;font-size:12px;margin-bottom:15px}
+ .rf-contexto-edicao #btnSair{grid-area:1/3;justify-self:end}
+ .rf-contexto-edicao .salvo{grid-area:1/2;font-size:11px;overflow-wrap:anywhere}
+ .rf-contexto-edicao .rf-obra-edicao{grid-area:2/1/3/3;max-width:100%}
+ .rf-obra-edicao+span{grid-area:2/3;justify-self:end}
+ .rf-menu-etapas button{min-height:42px}
+}
 </style>
 <link rel="stylesheet" href="css/rf-github.css?v=1">
 </head>
@@ -177,7 +211,7 @@
 <script src="../../../Planejamento%20e%20Controle/js/acesso-pastas-demo-v2.js"></script><script src="../../../Planejamento%20e%20Controle/js/acesso-login.js"></script>
 <script src="../../../Planejamento%20e%20Controle/js/pre-carregar.js"></script>
 <script src="js/rf-github.js?v=3"></script>
-<script src="js/rf-demonstracao-v33.js?v=5"></script>
+<script src="js/rf-demonstracao-v33.js?v=6"></script>
 <script src="js/rf-gestao-demonstracao-v33.js?v=5"></script>
 </body>
 </html>

@@ -711,7 +711,26 @@ function trilhaEtapas(n, max, clica) {
 }
 
 /* ---------- cabeçalho comum das etapas 2 a 8 ---------- */
+// No preenchimento, as etapas ficam disponíveis sob demanda.
+function controlesEdicao(rel,n) {
+  const max = Math.max(n,rel.etapa_max || 2);
+  const etapas = PASSOS.map((nome,i) => {
+    const k=i+1;
+    return `<button type="button" data-nav data-ir="${k}" ${k>max?'disabled':''} ${k===n?'aria-current="step"':''}>${k}. ${esc(nome)}</button>`;
+  }).join('');
+  return `<div class="rf-contexto-edicao">
+    <details class="rf-menu-etapas">
+      <summary aria-label="Escolher etapa, etapa atual ${n} de ${PASSOS.length}">Etapa ${n} de ${PASSOS.length}</summary>
+      <div>${etapas}${RF.podeExcluirRascunho(rel)?'<button type="button" class="rf-excluir" id="btnExcluirEtapa">Excluir rascunho</button>':''}</div>
+    </details>
+    <span class="rf-obra-edicao" title="${esc(rel.obra_nome)}">${esc(rel.obra_nome)}</span>
+    <span>${mesCurto(rel.competencia)}</span>
+    <span class="salvo" role="status" id="salvo"></span>
+    <button type="button" class="btn peq" data-nav id="btnSair">Salvar e sair</button>
+  </div>${bannerObs(rel,n)}`;
+}
 function cab(rel, n) {
+  if (!RF.somenteLeitura(rel)) return controlesEdicao(rel,n);
   const ro = RF.somenteLeitura(rel);
   return `${trilhaEtapas(n, rel.etapa_max || 2, true)}
   ${ro ? `<div class="estado aviso">Você está só consultando: ${rel.status === 'em_analise' ? 'o relatório está em análise' : rel.status === 'aprovado' ? 'o relatório está aprovado' : 'seu perfil não preenche relatórios'}.${rel.status === 'em_analise' && ['engenheiro', 'gestor'].includes(RF.perfil()) && RF.podeEditar() ? ' <button class="btn peq" id="btnRecolher">Recolher da análise para editar</button>' : ''}</div>` : ''}${bannerObs(rel, n)}`;
@@ -721,13 +740,24 @@ function bannerObs(rel, n, disc, foto) {
   return `<div class="obsbox"><b>Pontos apontados pela análise</b><ul>${l.map(o => `<li>${o.disc_nome ? '<i>' + esc(o.disc_nome) + ':</i> ' : ''}${esc(o.texto)} <small>(${esc(o.area)}, ${fmtDH(o.em)})</small> <label style="white-space:nowrap"><input type="checkbox" data-corr="${o.id}"> corrigido</label></li>`).join('')}</ul></div>`;
 }
 function rodape(n, rel, extra) {
+  if (!RF.somenteLeitura(rel)) return `<div class="rf-acoes-etapa">
+    <button type="button" class="btn" data-nav data-ir="${n-1}">← Voltar</button>
+    ${n<9?`<button type="button" class="btn pri" data-nav data-prox="${n+1}">Próximo →</button>`:''}
+  </div>`;
   return `<div class="rodape"><button class="btn" data-nav data-ir="${n - 1}">← Voltar</button><span class="salvo" id="salvo"></span><span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${RF.podeExcluirRascunho(rel)?'<button type="button" class="rf-excluir" id="btnExcluirEtapa">Excluir rascunho</button>':''}<button class="btn lar" data-nav id="btnSair">💾 Salvar e sair</button>${n < 9 ? `<button class="btn pri" data-nav data-prox="${n + 1}">Próximo →</button>` : ''}</span></div>`;
 }
 function pendBox(rel, n) { const l = RF.bloqueia(rel, n); return l.length && n !== 2 ? `<div class="pend" id="pendBox"><b>Falta resolver para avançar:</b><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : (n === 2 && l.length ? `<div class="pend"><b>Atenção (não impede de seguir):</b><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''); }
 
 async function passoN(A) {
   const rel = RF.s.rel, n = RF.s.passo; const fn = { 2:p2,3:p3,4:p4,5:pFotos,6:p5,7:p6,8:p7,9:p8 }[n];
-  A.innerHTML = `<div class="cartao">${cab(rel, n)}<div id="passo">${fn(rel)}</div>${rodape(n, rel)}</div>`;
+  const edicao=!RF.somenteLeitura(rel);
+  const mudou=edicao && $('.rf-edicao',A)?.dataset?.passo!==String(n);
+  if (edicao && window.UCDEMO) {
+    const faixa=$$('body > div').find(el=>el.textContent.startsWith('AMBIENTE DE DEMONSTRAÇÃO'));
+    if (faixa) faixa.classList.add('rf-faixa-demo');
+  }
+  A.innerHTML = `<div class="cartao${edicao?' rf-edicao':''}" data-passo="${n}">${cab(rel, n)}<div id="passo">${fn(rel)}</div>${rodape(n, rel)}</div>`;
+  if (mudou) window.scrollTo(0,0);
   RF.camposTexto(A);
   if (RF.somenteLeitura(rel)) $$('#passo input,#passo textarea,#passo select:not([data-ro]),#passo button:not([data-nav]):not([data-ro])').forEach(e => { e.disabled = true; });
   if (n === 3) refreshChuva(); if(n===4) atualizarEvo(); if (n === 9) RF.verificar8 && RF.verificar8(rel);
@@ -1150,6 +1180,15 @@ RF.verificar8=async rel=>{
 };
 
 /* ---------- eventos ---------- */
+document.addEventListener('click', e => {
+  const menu=$('.rf-menu-etapas[open]');
+  if (menu && !menu.contains(e.target)) menu.open=false;
+});
+document.addEventListener('keydown', e => {
+  if (e.key!=='Escape') return;
+  const menu=$('.rf-menu-etapas[open]');
+  if (menu) { menu.open=false; $('summary',menu).focus(); }
+});
 document.addEventListener('click', async e => {
   if ((RF.subindo || RF.preparando) && e.target.closest('button, [data-aba], a')) { e.preventDefault(); e.stopPropagation(); RF.msg(RF.preparando ? 'Aguarde: o relatório de exemplo ainda está sendo preparado.' : 'Aguarde: as fotos ainda estão sendo gravadas.', 'aviso'); return; }
   if(RF.enviando&&!e.target.closest('.modal,.rf-git-dialogo')&&e.target.closest('button,a,[data-aba]')){e.preventDefault();return;}
@@ -1163,7 +1202,7 @@ document.addEventListener('click', async e => {
   if (!RF.s.rel || RF.s.aba !== 'rel' || RF.s.passo < 2) return;
   const rel = RF.s.rel, n = RF.s.passo, ro = RF.somenteLeitura(rel);
   if (n === 3 && (b = t.closest('[data-campo-dia]'))) return escolherCondicao(rel,+b.dataset.campoDia);
-  if ((b = t.closest('[data-ir]'))) { const k = +b.dataset.ir; await RF.salvarAgora(); if (k < 1) return; if (k > (rel.etapa_max || 2)) return RF.msg('Termine as etapas anteriores antes de pular para esta.', 'aviso'); RF.s.passo = k; if (k === 1) RF.s.rel = null; return render(); }
+  if ((b = t.closest('[data-ir]'))) { const k = +b.dataset.ir; if (!(await RF.salvarAgora()) || k < 1) return; if (k > (rel.etapa_max || 2)) return RF.msg('Termine as etapas anteriores antes de pular para esta.', 'aviso'); RF.s.passo = k; if (k === 1) RF.s.rel = null; return render(); }
   if (t.closest('[data-prox]')) {
     if(n===3&&!ro&&!RF.bloqueia(rel,3).length)RF.completarChuva(rel);
     if(!(await RF.salvarAgora()))return;
