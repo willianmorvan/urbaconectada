@@ -1096,12 +1096,10 @@ function p6(rel) {
   const galeria=av.length ? `<div class="rf-acervo-galeria">${cards}</div>
     ${limite<av.length?'<div class="rf-acervo-mais"><button type="button" class="btn" data-ro id="rfAcervoMais">Mostrar mais fotos</button></div>':''}` : '';
   if(ro) return '<h2 class="tit">Fotos avulsas do mês</h2>'+(galeria || '<p class="sub">Nenhuma foto avulsa enviada.</p>');
-  const aberta=$('#rfAvulsasEnviadas')?.open;
   return `<div class="rf-foto-drop rf-acervo-drop" data-drop-fotos="a:" aria-label="Fotos avulsas do mês">
     ${ic}<b>Arraste as fotos avulsas para cá</b>
     <button class="btn pri" type="button" data-add="a:">Selecionar fotos</button>
-    ${galeria?`<details id="rfAvulsasEnviadas" ${aberta?'open':''}><summary>Ver fotos enviadas</summary>${galeria}</details>`:''}
-  </div>`;
+  </div>${galeria}`;
 }
 
 /* ---------- etapa 8: PDF e envio (RF-07) ---------- */
@@ -1304,6 +1302,10 @@ async function addFotosUI(files) {
   return concluirEnvioFotos(rel,files,async progresso=>{
     if(ref==='a:'){
       const r=await adicionarAcervo(rel,files,progresso);
+      if(r.novos||r.reutilizados){
+        RF.s.acervoRel=rel.id;
+        RF.s.acervoLimite=Math.max(24,rel.avulsas.length);
+      }
       return {...r,mensagem:r.novos||r.reutilizados?'Fotos adicionadas.':r.repetidos?'As fotos selecionadas já estavam no acervo.':''};
     }
     const r=await RF.addFotos(rel,files,(i,n)=>progresso.atualizar(i-1,'Armazenando foto '+i+' de '+n+'…'),i=>progresso.atualizar(i));
