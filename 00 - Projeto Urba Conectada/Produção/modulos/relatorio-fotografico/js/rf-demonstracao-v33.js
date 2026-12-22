@@ -48,7 +48,7 @@ RF.confirmar = (titulo, html, ok, opc) => new Promise(res => {
    relatorios\<obra>_<AAAA-MM>.json        um relatório (rascunho/estado atual). Antes de gravar, confere se mudou (campo rev).
    versoes\<obra>_<AAAA-MM>_R00.json       o relatório como foi enviado (nunca muda)
    fotos\obra_<obra>\<AAAA-MM>\<id>.<ext>  foto original, como foi enviada · <id>.json = dados da foto e miniatura
-   parametros.json                         prazo, áreas revisoras e dispensas (aba Ajustes)
+   parametros.json                         áreas revisoras e dispensas (aba Ajustes)
    ?teste=1 no endereço → tudo vai para a subpasta _teste (para o teste guiado não misturar com os relatórios de verdade). */
 const ARM = RF.arm = { raiz: null, teste: !!window.UCDEMO || /[?&]teste=1/.test(location.search) };
 const dirDe = async (partes, criar) => { let h = ARM.raiz; for (const p of partes) h = await h.getDirectoryHandle(p, { create: !!criar }); return h; };
@@ -134,10 +134,37 @@ RF.conectar = async () => {
 };
 
 /* ---------- configuração (sem mexer no código) ---------- */
-const CFG0 = { prazo_dia: 10, areas: ['Qualidade'], dispensas: [], revisores: { 'Qualidade': [], 'Planejamento e Controle': [] }, gestores: [] };
-RF.carregarCfg = async () => { const c = await RF.db.get('cfg', 'geral'); RF.cfg = Object.assign(clone(CFG0), c || {}); RF.cfg.revisores = Object.assign(clone(CFG0.revisores), RF.cfg.revisores || {}); };
+const CFG0 = { prazo_dia: 13, areas: ['Qualidade'], dispensas: [], revisores: { 'Qualidade': [], 'Planejamento e Controle': [] }, gestores: [] };
+RF.carregarCfg = async () => { const c = await RF.db.get('cfg', 'geral'); RF.cfg = Object.assign(clone(CFG0), c || {}, { prazo_dia: CFG0.prazo_dia }); RF.cfg.revisores = Object.assign(clone(CFG0.revisores), RF.cfg.revisores || {}); };
 RF.gravarCfg = async () => { await RF.db.put('cfg', 'geral', RF.cfg); };
-RF.prazoDe = c => { const a = +c.slice(0, 4), m = +c.slice(5); const d = new Date(m === 12 ? a + 1 : a, m === 12 ? 0 : m, Math.min(RF.cfg.prazo_dia, 28)); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+RF.prazoDe = comp => {
+  // O índice de mês do Date começa em zero. Assim, 12 já passa para janeiro.
+  const [ano, mes] = comp.split('-').map(Number);
+  const d = new Date(ano, mes, CFG0.prazo_dia);
+  if (d.getDay() === 6) d.setDate(d.getDate() + 2);
+  else if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+};
+RF.regraPrazo = 'O envio vence no dia 13 do mês seguinte. Se cair em sábado ou domingo, o prazo passa para a segunda-feira seguinte.';
+RF.primeiraComp = '2026-11';
+RF.competencias = () => {
+  const meses = [];
+  for (let c = compHoje(); c >= RF.primeiraComp; c = compAnt(c)) meses.push(c);
+  return meses;
+};
+// A ausência de um arquivo também representa uma entrega pendente.
+RF.calendario = relatorios => {
+  const porId = new Map(relatorios.map(r => [r.obra_id + '_' + r.competencia, r]));
+  const dispensas = new Set(RF.cfg.dispensas.map(d => d.obra_id + '_' + d.comp));
+  const meses = RF.competencias();
+  const situacao = (obraId, comp) => {
+    const id = obraId + '_' + comp;
+    return dispensas.has(id) ? 'dispensada' : porId.get(id)?.status || 'nao';
+  };
+  const pendente = (obraId, comp) => ['nao', 'rascunho', 'a_corrigir'].includes(situacao(obraId, comp));
+  const sugerir = obras => meses.slice().reverse().find(c => obras.some(o => pendente(o.id, c))) || meses[0];
+  return { meses, situacao, sugerir };
+};
 
 /* ---------- perfil (no teste escolhido na faixa; depois será o login) ---------- */
 RF.perfil = () => ($('#perfil') || {}).value || 'engenheiro';
@@ -230,7 +257,11 @@ RF.novoRel = (obra, comp) => ({
   visao: [], visao_excecao: '', avulsas: [], avulsas_ok: false, sem_avulsas: false, conferido: null, pdf: null, devolutiva: [], historico: [{ quando: iso(), quem: RF.quem(), acao: 'Relatório iniciado' }],
   prazo_inicial: RF.prazoDe(comp), criado_em: iso(), alterado_em: iso(), alterado_por: RF.quem()
 });
-RF.carregarRel = async (obraId, comp) => RF.db.get('rel', obraId + '_' + comp);
+RF.carregarRel = async (obraId, comp) => {
+  const r = await RF.db.get('rel', obraId + '_' + comp);
+  if (r && !r.primeiro_envio && r.status === 'rascunho') r.prazo_inicial = RF.prazoDe(comp);
+  return r;
+};
 RF.assin = rel => JSON.stringify([rel.chuva, rel.disciplinas, rel.visao, rel.visao_excecao, rel.avulsas, rel.avulsas_ok, rel.sem_avulsas]);
 const travaRel = (id,fn) => navigator.locks ? navigator.locks.request('urba-demo-rf:'+id,fn) : fn();
 const mesmaOrigem = (a,b) => a.rascunho_uid || b.rascunho_uid ? a.rascunho_uid === b.rascunho_uid : a.criado_em === b.criado_em;
@@ -375,6 +406,8 @@ function desenharAbas() {
   $('#abas').innerHTML = ABAS.filter(a => a[2].includes(RF.perfil())).map(a => `<button data-aba="${a[0]}" class="${RF.s.aba === a[0] ? 'ativa' : ''}">${a[1]}</button>`).join('');
 }
 async function render() {
+  if (RF.s.aba !== 'rel' || RF.s.passo !== 1) RF.s.mesManual = null;
+  if (RF.s.aba !== 'acomp') RF.s.fa = null;
   desenharAbas(); const A = $('#app');
   if (!ABAS.find(a => a[0] === RF.s.aba && a[2].includes(RF.perfil()))) RF.s.aba = RF.casa();
   await papelBox();
@@ -394,23 +427,46 @@ async function carregarAnt(rel) { RF.s.ant = {}; const a = await RF.db.get('rel'
 
 /* ---------- etapa 1: obra e competência (RF-01) ---------- */
 async function passo1(A) {
-  const anoAt=hoje().getFullYear(), atual=compHoje(), anterior=compAnt(atual);
   if(!RF.obras.length||!RF.disc.length){A.innerHTML='<div class="cartao"><h2 class="tit">Cadastro de obras ou disciplinas não encontrado</h2></div>';return;}
   let ult={};try{ult=JSON.parse(localStorage.getItem('rfUlt')||'{}')||{};}catch(e){}
-  const relatorios=await RF.db.todos('rel').catch(()=>[]);
-  const pendentes=relatorios.filter(r=>RF.obra(r.obra_id)&&['a_corrigir','rascunho'].includes(r.status)&&r.competencia<=atual&&r.competencia>=String(anoAt-2)+'-01'&&!RF.cfg.dispensas.some(d=>d.obra_id==r.obra_id&&d.comp===r.competencia)).sort((a,b)=>(Number(b.status==='a_corrigir')-Number(a.status==='a_corrigir'))||String(b.alterado_em||'').localeCompare(String(a.alterado_em||'')));
-  const indicado=pendentes[0];
-  if(!RF.s.obraId||!RF.obra(RF.s.obraId))RF.s.obraId=indicado?indicado.obra_id:(RF.obra(ult.obra)?ult.obra:RF.obras[0].id);
-  if(!RF.s.ano||!RF.s.mes)[RF.s.ano,RF.s.mes]=(indicado&&indicado.obra_id==RF.s.obraId?indicado.competencia:anterior).split('-').map(Number);
-  const selecionado=RF.s.ano+'-'+pad(RF.s.mes);
-  const obras=RF.obras.map(o=>'<option value="'+o.id+'" '+(o.id==RF.s.obraId?'selected':'')+'>'+esc(o.nome)+'</option>').join('');
-  const meses=[];for(let a=anoAt;a>=anoAt-2;a--)for(let m=12;m>=1;m--){const c=a+'-'+pad(m);if(c<=atual)meses.push(c);}
-  const periodos=meses.map(c=>'<option value="'+c+'" '+(c===selecionado?'selected':'')+'>'+nomeComp(c)+'</option>').join('');
+  let calendario;
+  try { calendario = RF.calendario(await RF.db.todos('rel')); }
+  catch {
+    A.innerHTML = '<div class="cartao" role="alert">Não foi possível carregar as pendências. Reabra a aba Relatório do mês para tentar novamente.</div>';
+    return;
+  }
+  const { meses, situacao, sugerir } = calendario;
+  if (!meses.length) {
+    A.innerHTML = '<div class="cartao">Os relatórios começam em novembro de 2026.</div>';
+    return;
+  }
+  const obra = RF.obra(RF.s.obraId) || RF.obra(ult.obra) || RF.obras[0];
+  RF.s.obraId = obra.id;
+  const obras = RF.obras.map(o => '<option value="'+o.id+'" '+(o.id==obra.id?'selected':'')+'>'+esc(o.nome)+'</option>').join('');
+  const rotulos = { nao: 'Pendente', rascunho: 'Rascunho', a_corrigir: 'A corrigir', em_analise: 'Em análise', aprovado: 'Aprovado', dispensada: 'Dispensada' };
+  function listarMeses(o) {
+    const manual = RF.s.mesManual;
+    const selecionado = manual?.obraId == o.id && meses.includes(manual.comp) ? manual.comp : sugerir([o]);
+    return meses.map(c => {
+      const estado = rotulos[situacao(o.id, c)] || '';
+      return '<option value="'+c+'" '+(c===selecionado?'selected':'')+'>'+nomeComp(c)+' · '+estado+'</option>';
+    }).join('');
+  }
+  const periodos = listarMeses(obra);
   const atalhos=ARM.teste&&['engenheiro','gestor'].includes(RF.perfil())?'<details class="rf-clean-teste"><summary>Ferramentas de teste</summary><div>'+[4,5,6,7,8,9].map(n=>'<button class="btn peq" data-atalho="'+n+'">Etapa '+n+'</button>').join('')+'</div></details>':'';
   A.innerHTML='<div class="cartao rf-clean">'+trilhaEtapas(1,1,false)+'<div class="rf-clean-inner"><h2 class="tit">Obra e competência</h2>'+
     '<div class="rf-clean-fields"><label for="selObra">Obra<select id="selObra" '+(RF.obras.length===1?'disabled':'')+'>'+obras+'</select></label>'+
     '<label for="selMes">Mês de referência<select id="selMes">'+periodos+'</select></label></div>'+
     '<div id="estado1" class="rf-clean-status" role="status"></div><div id="acoes1" class="rf-clean-action"></div>'+atalhos+'</div></div>';
+  $('#selObra').onchange = e => {
+    RF.s.mesManual = null;
+    $('#selMes').innerHTML = listarMeses(RF.obra(e.target.value));
+    atualizar1();
+  };
+  $('#selMes').onchange = e => {
+    RF.s.mesManual = { obraId: +$('#selObra').value, comp: e.target.value };
+    atualizar1();
+  };
   await atualizar1();
 }
 
@@ -435,6 +491,20 @@ async function atualizar1b() {
     else if(rel.status==='a_corrigir'){msg='Devolvido para correção · '+RF.abertas(rel).length+' ponto(s)';cls='erro';rot=edita?'Corrigir relatório →':'Consultar relatório →';acao='abrir';}
     else if(rel.status==='em_analise'){msg='Em análise'+v;rot='Consultar relatório →';acao='abrir';if(edita)sec='<button class="btn peq" id="btnRecolher">Recolher para edição</button>';}
     else{msg='Aprovado'+v;cls='ok';rot='Consultar relatório →';acao='abrir';if(edita)sec='<button class="btn peq" id="btnRevisar">Revisar relatório</button>';}
+  }
+  if (!disp && comp <= compHoje()) {
+    const prazo = RF.prazoDe(comp), dia = iso().slice(0, 10);
+    const aberto = !rel || rel.status === 'rascunho' || rel.status === 'a_corrigir';
+    const primeiro = aberto && !rel?.primeiro_envio;
+    const titulo = primeiro ? 'Envio pendente' : aberto ? 'Reenvio pendente' : '';
+    const data = primeiro && dia > prazo ? 'Em atraso · Prazo encerrado em ' + fmtD(prazo)
+      : primeiro && dia === prazo ? 'Vence hoje, ' + fmtD(prazo)
+      : (primeiro ? 'Enviar até ' : 'Prazo do primeiro envio · ') + fmtD(prazo);
+    const detalhe = msg ? '<span class="'+cls+'">'+msg+'</span>' : '';
+    const destaque = primeiro && dia > prazo ? 'erro' : 'ok';
+    msg = '<strong class="'+destaque+'">'+(titulo ? titulo+' · ' : '')+nomeComp(comp)+'</strong>'+
+      (detalhe ? ' · '+detalhe : '')+'<br><span class="'+destaque+'">'+data+'</span>';
+    cls = 'rf-prazo';
   }
   $('#estado1').innerHTML = msg ? `<span class="${cls}">${msg}</span>` : '';
   $('#acoes1').innerHTML = (acao ? `<button class="btn pri" id="btnAcao1" style="font-size:17px;padding:13px 34px">${rot}</button>` : '') + (sec ? (RF.podeExcluirRascunho(rel)?sec:'<details class="rf-clean-more"><summary>Outras ações</summary>'+sec+'</details>') : '');
@@ -836,7 +906,7 @@ document.addEventListener('click', async e => {
 });
 document.addEventListener('change', e => {
   if ((RF.subindo||RF.enviando||RF.confirmando) && e.target.id === 'perfil') { e.target.value = localStorage.getItem('rfPerfil') || 'engenheiro'; RF.msg('Aguarde o fim do envio das fotos.', 'aviso'); return; }
-  const t = e.target, rel = RF.s.rel; if (t.id === 'selObra' || t.id === 'selMes' || t.id === 'selAno') return atualizar1();
+  const t = e.target, rel = RF.s.rel;
   if (t.id === 'perfil') { localStorage.setItem('rfPerfil', t.value); if (RF.s.rel) { RF.salvarAgora(); } RF.s.rel = null; RF.s.passo = 1; RF.s.origem = null; RF.s.aba = RF.casa(); return render(); }
   if (!rel || RF.s.aba !== 'rel' || RF.somenteLeitura(rel)) return;
   if(t.dataset.evoSit){const d=rel.disciplinas.find(x=>x.id===t.dataset.evoSit);if(!d)return;d.na=t.value==='na';d.sem_atividade=t.value==='sem';if(d.sem_atividade&&evoAnt(d)!=null)d.pct=evoAnt(d);RF.alterou();return render();}
@@ -997,6 +1067,16 @@ RF.iniciar = async function () {
   }
   await render();
   RF.git?.acompanhar();
+  // Atualiza a data também quando o painel fica aberto de um dia para o outro.
+  let dia = iso().slice(0, 10);
+  const conferirData = () => {
+    const atual = iso().slice(0, 10);
+    if (document.hidden || dia === atual || document.querySelector('.modal,dialog[open]')) return;
+    dia = atual;
+    if ((RF.s.aba === 'rel' && RF.s.passo === 1) || ['acomp', 'consulta'].includes(RF.s.aba)) render();
+  };
+  document.addEventListener('visibilitychange', conferirData);
+  setInterval(conferirData, 60000);
 };
 RF.iniciar().catch(e=>{ const a=$('#app'); if(a){a.style.display='';a.textContent='Não foi possível iniciar o relatório de demonstração: '+(e.message||e);} console.error(e); });
 })();

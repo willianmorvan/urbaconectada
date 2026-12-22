@@ -206,14 +206,23 @@ function ligarLinhas(A, extra) {
 }
 
 /* ---------- CONSULTAR (RF-09) ---------- */
+function mesesDoAno(meses, ano) {
+  return [...new Set(meses.filter(c => !ano || +c.slice(0, 4) === +ano).map(c => +c.slice(5)))].sort((a,b) => a-b);
+}
+function opcoesMes(numeros, selecionado) {
+  return numeros.map(m => `<option value="${m}" ${+selecionado === m ? 'selected' : ''}>${MESES[m-1]}</option>`).join('');
+}
 RF.gestao.consulta = async A => {
-  RF.copiasConflito.clear(); const todos = (await RF.db.todos('rel')).sort((a, b) => b.competencia.localeCompare(a.competencia) || a.obra_nome.localeCompare(b.obra_nome, 'pt-BR'));
+  const meses = RF.competencias();
+  RF.copiasConflito.clear(); const todos = (await RF.db.todos('rel')).filter(r => meses.includes(r.competencia)).sort((a, b) => b.competencia.localeCompare(a.competencia) || a.obra_nome.localeCompare(b.obra_nome, 'pt-BR'));
   if (RF.copiasConflito.size) RF.msg('Foram encontradas ' + RF.copiasConflito.size + ' cópia(s) de conflito do OneDrive na pasta dos relatórios (ignoradas): ' + [...RF.copiasConflito].slice(0, 3).join(', '), 'aviso');
   const f = RF.s.fc = RF.s.fc || { obra: '', mes: '', ano: '' };
+  const disponiveis = mesesDoAno(meses, f.ano);
+  if (!disponiveis.includes(+f.mes)) f.mes = '';
   const lista = todos.filter(r => (!f.obra || r.obra_id == f.obra) && (!f.mes || +r.competencia.slice(5) === +f.mes) && (!f.ano || r.competencia.slice(0, 4) === String(f.ano)));
-  const anos = [...new Set(todos.map(r => r.competencia.slice(0, 4)).concat([String(RF.hoje().getFullYear())]))].sort().reverse();
+  const anos = [...new Set(meses.map(c => c.slice(0, 4)))];
   A.innerHTML = `<div class="cartao"><h2 class="tit">Consultar relatórios</h2><p class="sub">Rascunhos, versões enviadas e aprovadas, por obra e mês. Cada versão guarda o seu PDF, as fotos, as observações e as datas.</p>
-  <div class="filtros"><div><label class="cp">Obra</label><select id="fcObra"><option value="">Todas</option>${RF.obras.map(o => `<option value="${o.id}" ${o.id == f.obra ? 'selected' : ''}>${esc(o.nome)}</option>`).join('')}</select></div><div><label class="cp">Mês</label><select id="fcMes"><option value="">Todos</option>${MESES.map((m, i) => `<option value="${i + 1}" ${+f.mes === i + 1 ? 'selected' : ''}>${m}</option>`).join('')}</select></div><div><label class="cp">Ano</label><select id="fcAno"><option value="">Todos</option>${anos.map(a => `<option ${a === String(f.ano) ? 'selected' : ''}>${a}</option>`).join('')}</select></div></div>
+  <div class="filtros"><div><label class="cp">Obra</label><select id="fcObra"><option value="">Todas</option>${RF.obras.map(o => `<option value="${o.id}" ${o.id == f.obra ? 'selected' : ''}>${esc(o.nome)}</option>`).join('')}</select></div><div><label class="cp">Mês</label><select id="fcMes"><option value="">Todos</option>${opcoesMes(disponiveis, f.mes)}</select></div><div><label class="cp">Ano</label><select id="fcAno"><option value="">Todos</option>${anos.map(a => `<option ${a === String(f.ano) ? 'selected' : ''}>${a}</option>`).join('')}</select></div></div>
   ${lista.length ? `<table class="t"><thead><tr><th>Obra</th><th>Competência</th><th>Situação</th><th>Versão</th><th>Alterado</th><th>Ver / baixar</th><th></th></tr></thead><tbody>${lista.map(r => `<tr><td><b>${esc(r.obra_nome)}</b></td><td>${nomeComp(r.competencia)}</td><td>${RF.selo(r.status)}${r.revisao_de ? '<br><small>revisão de ' + esc(r.revisao_de) + '</small>' : ''}${r.status === 'a_corrigir' ? '<br><small>' + RF.abertas(r).length + ' ponto(s)</small>' : ''}</td><td>${r.versao_atual || '—'}${r.aprovada && r.status !== 'aprovado' ? '<br><small>aprovada: ' + r.aprovada.v + '</small>' : ''}</td><td>${fmtDH(r.alterado_em)}<br><small>${esc(r.alterado_por)}</small></td>
   <td><select data-vers="${r.id}" style="width:auto;padding:4px 6px;font-size:12.5px">${optsVers(r).map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join('')}</select> <button class="btn peq" data-g="pdf" data-id="${r.id}">PDF</button> <button class="btn peq" data-g="zip" data-id="${r.id}">Fotos</button></td>
   <td><button class="btn peq pri" data-g="abrir" data-id="${r.id}">Abrir</button> <button class="btn peq" data-g="hist" data-id="${r.id}">Histórico</button> ${RF.git?.link(r)||''}</td></tr>`).join('')}</tbody></table>` : '<div class="vazio">Nenhum relatório encontrado com esses filtros.</div>'}</div>`;
@@ -222,24 +231,35 @@ RF.gestao.consulta = async A => {
 
 /* ---------- ACOMPANHAMENTO (RF-10) ---------- */
 RF.gestao.acomp = async A => {
-  const h = RF.hoje(), f = RF.s.fa = RF.s.fa || { mes: h.getMonth() + 1, ano: h.getFullYear(), filtro: 'todas' }, comp = f.ano + '-' + pad(f.mes);
-  const rels = {}; (await RF.db.todos('rel')).forEach(r => { if (r.competencia === comp) rels[r.obra_id] = r; });
-  const disp = {}; RF.cfg.dispensas.filter(d => d.comp === comp).forEach(d => disp[d.obra_id] = d); const hojeS = h.getFullYear() + '-' + pad(h.getMonth() + 1) + '-' + pad(h.getDate());
+  const todos = await RF.db.todos('rel');
+  const { meses, sugerir } = RF.calendario(todos);
+  if (!meses.length) {
+    A.innerHTML = '<div class="cartao">Os relatórios começam em novembro de 2026.</div>';
+    return;
+  }
+  const f = RF.s.fa = RF.s.fa || { filtro: 'todas' };
+  if (!f.manual) [f.ano, f.mes] = sugerir(RF.obras).split('-').map(Number);
+  const anos = [...new Set(meses.map(c => +c.slice(0, 4)))];
+  const disponiveis = mesesDoAno(meses, f.ano);
+  if (!disponiveis.includes(f.mes)) f.mes = disponiveis[0];
+  const comp = f.ano + '-' + pad(f.mes);
+  const rels = {}; todos.forEach(r => { if (r.competencia === comp) rels[r.obra_id] = r; });
+  const disp = {}; RF.cfg.dispensas.filter(d => d.comp === comp).forEach(d => disp[d.obra_id] = d); const hojeS = iso().slice(0, 10);
   const linhas = RF.obras.map(o => {
-    const r = rels[o.id], st = r ? r.status : 'nao', prazo = r ? r.prazo_inicial : RF.prazoDe(comp), env = r && r.primeiro_envio, atraso = !env && comp <= RF.compHoje() && hojeS > prazo ? Math.round((new Date(hojeS) - new Date(prazo)) / 864e5) : 0;
+    const r = rels[o.id], st = r ? r.status : 'nao', prazo = RF.prazoDe(comp), env = r && r.primeiro_envio, atraso = !env && comp <= RF.compHoje() && hojeS > prazo ? Math.round((new Date(hojeS) - new Date(prazo)) / 864e5) : 0;
     let etapa = '—', quem = 'obra'; if (!r) etapa = 'Não iniciado'; else if (st === 'rascunho') { const antG = RF.s.ant; RF.s.ant = {}; const P = RF.pend(r); RF.s.ant = antG; const k = [3, 4, 5, 6, 7].find(k => P[k].length); etapa = k ? RF.PASSOS[k - 1] : (RF.conferidoValido(r) ? 'Enviar para análise' : 'Conferir relatório'); } else if (st === 'a_corrigir') etapa = 'Corrigir ' + RF.abertas(r).length + ' ponto(s) da análise'; else if (st === 'em_analise') { const v = r.versoes[r.versoes.length - 1]; etapa = 'Análise: ' + v.areas.filter(a => !v.aprovacoes[a]).join(', '); quem = 'revisor'; } else { etapa = 'Concluído'; quem = ''; }
     return { o, r, st, prazo, env, atraso, etapa, quem, disp: disp[o.id], resp: (o.f || {}).engenheiro || '—' };
   });
   const base = linhas.filter(l => !l.disp), prev = comp > RF.compHoje() ? 0 : base.length, env = base.filter(l => l.env).length, apr = base.filter(l => l.st === 'aprovado').length;
   const vis = linhas.filter(l => f.filtro === 'todas' || (f.filtro === 'atraso' && l.atraso && !l.disp) || (f.filtro === 'obra' && l.quem === 'obra' && !l.disp) || (f.filtro === 'revisor' && l.quem === 'revisor'));
   A.innerHTML = `<div class="cartao"><h2 class="tit">Acompanhamento das entregas</h2><p class="sub">Todas as obras obrigadas no mês, mesmo as que não começaram. Rascunho e PDF gerado sem envio não contam como entrega.</p>
-  <div class="filtros"><div><label class="cp">Mês</label><select id="faMes">${MESES.map((m, i) => `<option value="${i + 1}" ${f.mes === i + 1 ? 'selected' : ''}>${m}</option>`).join('')}</select></div><div><label class="cp">Ano</label><select id="faAno">${[h.getFullYear() - 2, h.getFullYear() - 1, h.getFullYear()].map(a => `<option ${a === f.ano ? 'selected' : ''}>${a}</option>`).join('')}</select></div>
+  <div class="filtros"><div><label class="cp">Mês</label><select id="faMes">${opcoesMes(disponiveis, f.mes)}</select></div><div><label class="cp">Ano</label><select id="faAno">${anos.map(a => `<option ${a === f.ano ? 'selected' : ''}>${a}</option>`).join('')}</select></div>
   <div><label class="cp">Mostrar</label><select id="faFiltro">${[['todas', 'Todas as obras'], ['atraso', 'Só atrasadas'], ['obra', 'Pendência da obra'], ['revisor', 'Pendência do revisor']].map(x => `<option value="${x[0]}" ${f.filtro === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></div></div>
   <div class="indic"><div class="conta"><b>${env}/${prev}</b>enviados / previstos</div><div class="conta"><b>${apr}/${prev}</b>aprovados / previstos</div><div class="conta"><b>${base.filter(l => l.atraso).length}</b>obra(s) com envio atrasado</div></div>
   <table class="t"><thead><tr><th>Obra</th><th>Responsável</th><th>Prazo de envio</th><th>Última atualização</th><th>Etapa pendente</th><th>Situação</th><th>1º envio</th><th>Aprovação</th><th></th></tr></thead><tbody>${vis.map(l => `<tr><td><b>${esc(l.o.nome)}</b></td><td>${esc(l.resp)}</td><td>${fmtD(l.prazo)}${l.atraso && !l.disp ? `<br><span class="sel er">${l.atraso} dia(s) de atraso</span>` : ''}</td><td>${l.r ? fmtDH(l.r.alterado_em) : '—'}</td><td>${l.disp ? 'Dispensada: ' + esc(l.disp.motivo) : esc(l.etapa)}</td><td>${l.disp ? '<span class="sel cz">Dispensada</span>' : RF.selo(l.st)}</td><td>${fmtD(l.env)}</td><td>${fmtD(l.r && l.r.aprovado_em)}</td>
   <td>${l.r ? `<button class="btn peq" data-g="abrir" data-id="${l.r.id}">Abrir</button> <button class="btn peq" data-g="pdf" data-id="${l.r.id}">PDF</button> <button class="btn peq" data-g="hist" data-id="${l.r.id}">Histórico</button>` : ''}${RF.perfil() === 'gestor' ? (l.disp ? `<button class="btn peq" data-disp="${l.o.id}:desfazer">Desfazer dispensa</button>` : (l.r ? '' : `<button class="btn peq" data-disp="${l.o.id}:dispensar">Dispensar</button>`)) : ''}</td></tr>`).join('') || '<tr><td colspan="9" class="vazio">Nenhuma obra neste filtro.</td></tr>'}</tbody></table>
-  <p class="sub" style="margin-top:10px">Prazo de envio: dia ${RF.cfg.prazo_dia} do mês seguinte (provisório, a homologar; muda em “Ajustes”). Responsável por serviço, além do da obra: ainda a definir.</p></div>`;
-  ['Mes', 'Ano'].forEach(k => $('#fa' + k).onchange = ev => { f[k.toLowerCase()] = +ev.target.value; RF.render(); }); $('#faFiltro').onchange = ev => { f.filtro = ev.target.value; RF.render(); };
+  <p class="sub" style="margin-top:10px">${RF.regraPrazo}</p></div>`;
+  ['Mes', 'Ano'].forEach(k => $('#fa' + k).onchange = ev => { f.manual = true; f[k.toLowerCase()] = +ev.target.value; RF.render(); }); $('#faFiltro').onchange = ev => { f.filtro = ev.target.value; RF.render(); };
   ligarLinhas(A, async e => {
     const d = e.target.closest('[data-disp]'); if (d) {
       const [id, ac] = d.dataset.disp.split(':');
@@ -303,7 +323,7 @@ async function revisao(A) {
 RF.gestao.ajustes = async A => {
   const c = RF.cfg;
   A.innerHTML = `<div class="cartao"><h2 class="tit">Ajustes</h2><p class="sub">Regras que a Produção pode mudar sem mexer no código. O que está aqui vale para todos os relatórios abertos depois da mudança.</p>
-  <div class="linha l2"><div><label class="cp" for="ajPrazo">Dia limite de envio (do mês seguinte)</label><input type="number" id="ajPrazo" min="1" max="28" value="${c.prazo_dia}"><small style="color:var(--cz)">Provisório: a homologar. O prazo de cada relatório guarda a data de quando ele foi aberto.</small></div>
+  <div class="linha l2"><div><b class="cp">Prazo de envio</b><p class="sub">${RF.regraPrazo}</p></div>
   <div><label class="cp">Áreas que precisam aprovar</label><label class="ck" style="margin:4px 0"><input type="checkbox" id="ajQ" ${c.areas.includes('Qualidade') ? 'checked' : ''}>Qualidade</label><label class="ck" style="margin:4px 0"><input type="checkbox" id="ajPC" ${c.areas.includes('Planejamento e Controle') ? 'checked' : ''}>Planejamento e Controle</label><small style="color:var(--cz)">Vale para as próximas versões enviadas.</small></div></div>
   <h3 style="color:var(--verde);margin-top:18px">Quem pode atuar em cada papel</h3><p class="sub">Um e-mail por linha (o mesmo do login). Lista vazia = qualquer pessoa com acesso ao módulo pode escolher esse papel. O engenheiro é sempre liberado.</p>
   <div class="linha l3"><div><label class="cp" for="ajRQ">Revisores · Qualidade</label><textarea id="ajRQ" rows="4">${esc((c.revisores['Qualidade'] || []).join(String.fromCharCode(10)))}</textarea></div>
@@ -311,9 +331,9 @@ RF.gestao.ajustes = async A => {
   <div><label class="cp" for="ajG">Gestores</label><textarea id="ajG" rows="4">${esc((c.gestores || []).join(String.fromCharCode(10)))}</textarea></div></div>
   <div style="margin-top:14px"><button class="btn pri" id="ajSalvar">Salvar ajustes</button></div>
   <hr style="margin:22px 0;border:0;border-top:1px solid #e4e8e5"><h3 style="color:var(--verde)">Onde ficam os dados</h3><p class="sub">${RF.git?'Os rascunhos ficam neste navegador. Envios, revisões e decisões ficam no GitHub em <b>relatorios-demo</b>, por obra, ano e mês de referência. A pasta Aprovados recebe o PDF final e as fotos da versão aprovada.':'Os dados desta demonstração ficam neste navegador.'}</p></div>`;
-  $('#ajSalvar').onclick = async () => { const a = []; if ($('#ajQ').checked) a.push('Qualidade'); if ($('#ajPC').checked) a.push('Planejamento e Controle'); if (!a.length) return RF.msg('Escolha ao menos uma área revisora.', 'aviso'); const p = +$('#ajPrazo').value; if (!(p >= 1 && p <= 28)) return RF.msg('O dia limite precisa ficar entre 1 e 28.', 'aviso'); const lista = id => [...new Set($(id).value.split(/[\s,;]+/).map(x => x.trim().toLowerCase()).filter(x => x.includes('@')))];
+  $('#ajSalvar').onclick = async () => { const a = []; if ($('#ajQ').checked) a.push('Qualidade'); if ($('#ajPC').checked) a.push('Planejamento e Controle'); if (!a.length) return RF.msg('Escolha ao menos uma área revisora.', 'aviso'); const lista = id => [...new Set($(id).value.split(/[\s,;]+/).map(x => x.trim().toLowerCase()).filter(x => x.includes('@')))];
     const gs = lista('#ajG'), em = RF.email(); if (gs.length && em && !RF.arm.teste && !gs.includes(em)) return RF.msg('Inclua o seu e-mail na lista de gestores; senão você perde o acesso a esta aba.', 'aviso');
-    await RF.carregarCfg(); const c2 = RF.cfg; c2.areas = a; c2.prazo_dia = p; c2.revisores = { 'Qualidade': lista('#ajRQ'), 'Planejamento e Controle': lista('#ajRP') }; c2.gestores = gs;
+    await RF.carregarCfg(); const c2 = RF.cfg; c2.areas = a; c2.revisores = { 'Qualidade': lista('#ajRQ'), 'Planejamento e Controle': lista('#ajRP') }; c2.gestores = gs;
     try { await RF.gravarCfg(); } catch (e) { return RF.msg('Não foi possível salvar: ' + (e.message || e), 'erro'); } RF.ajustarPerfis(); RF.msg('Ajustes salvos.'); };
 };
 
