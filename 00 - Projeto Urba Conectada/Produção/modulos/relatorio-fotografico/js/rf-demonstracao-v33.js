@@ -706,23 +706,19 @@ RF.excluirRascunho = async rel => {
 const CASA = '<svg viewBox="0 0 46 46" aria-hidden="true"><path d="M19.6 3.2Q23 .6 26.4 3.2L42.6 17Q44.5 18.6 44.5 21.1L44.5 39.5Q44.5 44.5 39.5 44.5L6.5 44.5Q1.5 44.5 1.5 39.5L1.5 21.1Q1.5 18.6 3.4 17Z"/></svg>';
 function trilhaEtapas(n, max, clica) {
   return `<ol class="etapas" aria-label="Etapas do relatório">${PASSOS.map((p, i) => { const k = i + 1, c = k === n ? 'at' : (k <= max ? 'ok' : '');
-    return `<li class="${c}"><button type="button" ${clica ? `data-nav data-ir="${k}"` : 'disabled'} title="Etapa ${k}: ${esc(p)}" ${k === n ? 'aria-current="step"' : ''}>${CASA}<b>${k}</b></button><span>${esc(p)}</span></li>`; }).join('')}</ol>
+    return `<li class="${c}"><button type="button" ${clica && k<=max ? `data-nav data-ir="${k}"` : 'disabled'} aria-label="Etapa ${k} de ${PASSOS.length}, ${esc(p)}" title="Etapa ${k}: ${esc(p)}" ${k === n ? 'aria-current="step"' : ''}>${CASA}<b>${k}</b></button><span>${esc(p)}</span></li>`; }).join('')}</ol>
   <div class="etapa-kicker">Etapa ${n} de 9</div>`;
 }
 
-/* ---------- cabeçalho comum das etapas 2 a 8 ---------- */
-// No preenchimento, as etapas ficam disponíveis sob demanda.
+/* ---------- Navegação pelas etapas do relatório ---------- */
 function controlesEdicao(rel,n) {
   const max = Math.max(n,rel.etapa_max || 2);
-  const etapas = PASSOS.map((nome,i) => {
-    const k=i+1;
-    return `<button type="button" data-nav data-ir="${k}" ${k>max?'disabled':''} ${k===n?'aria-current="step"':''}>${k}. ${esc(nome)}</button>`;
-  }).join('');
-  return `<div class="rf-contexto-edicao">
-    <details class="rf-menu-etapas">
-      <summary aria-label="Escolher etapa, etapa atual ${n} de ${PASSOS.length}">Etapa ${n} de ${PASSOS.length}</summary>
-      <div>${etapas}${RF.podeExcluirRascunho(rel)?'<button type="button" class="rf-excluir" id="btnExcluirEtapa">Excluir rascunho</button>':''}</div>
-    </details>
+  return `${trilhaEtapas(n,max,true)}
+  <div class="rf-contexto-edicao">
+    ${RF.podeExcluirRascunho(rel) ? `<details class="rf-menu-etapas">
+      <summary aria-label="Outras ações do rascunho" title="Outras ações">•••</summary>
+      <div><button type="button" class="rf-excluir" id="btnExcluirEtapa">Excluir rascunho</button></div>
+    </details>` : ''}
     <span class="rf-obra-edicao" title="${esc(rel.obra_nome)}">${esc(rel.obra_nome)}</span>
     <span>${mesCurto(rel.competencia)}</span>
     <span class="salvo" role="status" id="salvo"></span>

@@ -168,9 +168,14 @@ body:has(#app>.rf-edicao)>main{margin:0 auto;max-width:1160px;padding:clamp(12px
 .rf-menu-etapas{position:relative;flex:none}
 .rf-menu-etapas summary{cursor:pointer;color:#195042;font-weight:650;padding:9px 0;list-style:none}
 .rf-menu-etapas summary::-webkit-details-marker{display:none}
-.rf-menu-etapas summary:after{content:'';display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);vertical-align:3px;margin-left:9px}
-.rf-menu-etapas[open] summary:after{transform:rotate(225deg);vertical-align:0}
-.rf-menu-etapas>div{position:absolute;top:100%;left:0;z-index:45;background:white;min-width:min(300px,90vw);max-height:70vh;overflow:auto;padding:6px;border:1px solid #d6e2da;border-radius:12px;box-shadow:0 8px 24px #163b3221}
+.rf-edicao>.etapa-kicker{display:none}
+.rf-edicao>.etapas{margin:0 0 12px}
+.etapas::before{left:5.5556%;right:5.5556%}
+.rf-edicao>.etapas button{cursor:pointer}
+.rf-edicao>.etapas button:disabled{cursor:default}
+@media(min-width:761px) and (max-width:860px){.rf-edicao>.etapas li span{display:block;position:static;white-space:normal;font-size:10.5px}}
+@media(max-width:760px){.rf-edicao>.etapas li span{display:none}.rf-edicao>.etapas button{width:clamp(24px,8vw,34px);height:clamp(24px,8vw,34px)}.rf-edicao>.etapas button b{padding-top:5px;font-size:12px}.rf-edicao>.etapas::before{top:clamp(12px,4vw,17px)}}
+.rf-menu-etapas>div{position:absolute;top:100%;left:0;z-index:45;background:white;min-width:min(180px,90vw);max-height:70vh;overflow:auto;padding:6px;border:1px solid #d6e2da;border-radius:12px;box-shadow:0 8px 24px #163b3221}
 .rf-menu-etapas button{font:inherit;color:#204e41;display:block;text-align:left;width:100%;padding:10px 12px;border:0;border-radius:7px;background:transparent}
 .rf-menu-etapas button:is([aria-current],:hover:not(:disabled)){background:#edf6f0;font-weight:600}
 .rf-menu-etapas button:disabled{opacity:.48;cursor:default}
@@ -211,7 +216,7 @@ body:has(#app>.rf-edicao)>main{margin:0 auto;max-width:1160px;padding:clamp(12px
 <script src="../../../Planejamento%20e%20Controle/js/acesso-pastas-demo-v2.js"></script><script src="../../../Planejamento%20e%20Controle/js/acesso-login.js"></script>
 <script src="../../../Planejamento%20e%20Controle/js/pre-carregar.js"></script>
 <script src="js/rf-github.js?v=3"></script>
-<script src="js/rf-demonstracao-v33.js?v=6"></script>
+<script src="js/rf-demonstracao-v33.js?v=7"></script>
 <script src="js/rf-gestao-demonstracao-v33.js?v=5"></script>
 </body>
 </html>
