@@ -1,0 +1,699 @@
+{
+ "revisoes": {
+  "R00": {
+   "id": "900002_2026-12",
+   "rascunho_uid": "b0a61722-19e9-45cb-b7cd-273f1c78ae69",
+   "obra_id": 900002,
+   "obra_nome": "Obra Demonstração B",
+   "competencia": "2026-12",
+   "status": "rascunho",
+   "etapa": 8,
+   "etapa_max": 8,
+   "fluxo_etapas": 8,
+   "sem_conferencia": true,
+   "catalogo_disciplinas": 1,
+   "rev": 68,
+   "versao_atual": null,
+   "chuva": {
+    "1": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "2": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "3": {
+     "mm": 30,
+     "condicao": "praticavel"
+    },
+    "4": {
+     "mm": 0,
+     "condicao": "reflexo"
+    },
+    "5": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "6": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "7": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "8": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "9": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "10": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "11": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "12": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "13": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "14": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "15": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "16": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "17": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "18": {
+     "mm": 0,
+     "condicao": "folga"
+    },
+    "19": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "20": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "21": {
+     "mm": 0,
+     "zero_automatico": true
+    },
+    "22": {
+     "mm": 0,
+     "zero_automatico": true
+    }
+   },
+   "disciplinas": [
+    {
+     "id": "d7",
+     "nome": "Canteiro de obras",
+     "extra": false,
+     "minimo": 1,
+     "pct": 100,
+     "sem_atividade": false,
+     "na": false,
+     "just_sem_evidencia": "",
+     "fotos": [],
+     "base_fisica": {
+      "comp": "2026-11",
+      "pct": 100
+     }
+    },
+    {
+     "id": "d1",
+     "nome": "Terraplenagem",
+     "extra": false,
+     "minimo": 1,
+     "pct": 30,
+     "sem_atividade": false,
+     "na": false,
+     "just_sem_evidencia": "",
+     "fotos": [
+      {
+       "id": "f_900002_2026-12_mxytiefxdg9y8",
+       "desc": "ADASD"
+      }
+     ],
+     "base_fisica": {
+      "comp": "2026-11",
+      "pct": 30
+     }
+    },
+    {
+     "id": "d2",
+     "nome": "Drenagem profunda",
+     "extra": false,
+     "minimo": 1,
+     "pct": null,
+     "sem_atividade": false,
+     "na": false,
+     "just_sem_evidencia": "",
+     "fotos": []
+    },
+    {
+     "id": "d4",
+     "nome": "Abastecimento de água",
+     "extra": false,
+     "minimo": 1,
+     "pct": null,
+     "sem_atividade": false,
+     "na": false,
+     "just_sem_evidencia": "",
+     "fotos": []
+    },
+    {
+     "id": "d3",
+     "nome": "Esgotamento sanitário",
+     "extra": false,
+     "minimo": 1,
+     "pct": null,
+     "sem_atividade": false,
+     "na": false,
+     "just_sem_evidencia": "",
+     "fotos": []
+    },
+    {
+     "id": "d8",
+     "nome": "Drenagem superficial",
+     "extra": false,
+     "minimo": 1,
+     "pct": null,
+     "sem_atividade": false,
+     "na": false,
+     "just_sem_evidencia": "",
+     "fotos": []
+    },
+    {
+     "id": "d5",
+     "nome": "Pavimentação",
+     "extra": false,
+     "minimo": 1,
+     "pct": 40,
+     "sem_atividade": false,
+     "na": false,
+     "just_sem_evidencia": "",
+     "fotos": [],
+     "base_fisica": {
+      "comp": "2026-11",
+      "pct": 40
+     }
+    },
+    {
+     "id": "d9",
+     "nome": "Obras complementares",
+     "extra": false,
+     "minimo": 1,
+     "pct": null,
+     "sem_atividade": false,
+     "na": false,
+     "just_sem_evidencia": "",
+     "fotos": []
+    },
+    {
+     "id": "d10",
+     "nome": "Áreas edificáveis",
+     "extra": false,
+     "minimo": 1,
+     "pct": null,
+     "sem_atividade": false,
+     "na": false,
+     "just_sem_evidencia": "",
+     "fotos": []
+    },
+    {
+     "id": "d6",
+     "nome": "Rede elétrica",
+     "extra": false,
+     "minimo": 1,
+     "pct": null,
+     "sem_atividade": false,
+     "na": false,
+     "just_sem_evidencia": "",
+     "fotos": []
+    },
+    {
+     "id": "d11",
+     "nome": "Arborização urbana",
+     "extra": false,
+     "minimo": 1,
+     "pct": null,
+     "sem_atividade": false,
+     "na": false,
+     "just_sem_evidencia": "",
+     "fotos": []
+    },
+    {
+     "id": "d12",
+     "nome": "Obra de lançamento",
+     "extra": false,
+     "minimo": 1,
+     "pct": 100,
+     "sem_atividade": false,
+     "na": false,
+     "just_sem_evidencia": "",
+     "fotos": [],
+     "base_fisica": {
+      "comp": "2026-11",
+      "pct": 100
+     }
+    }
+   ],
+   "visao": [
+    {
+     "id": "f_900002_2026-12_mxytes4a5u5n4",
+     "desc": "VISÃO GERAL DA OBRA"
+    }
+   ],
+   "visao_excecao": "",
+   "avulsas": [
+    {
+     "id": "f_900002_2026-12_mxytekv0qkt9m"
+    },
+    {
+     "id": "f_900002_2026-12_mxyteli60rd7k"
+    }
+   ],
+   "avulsas_ok": false,
+   "sem_avulsas": false,
+   "conferido": null,
+   "pdf": null,
+   "devolutiva": [],
+   "prazo_inicial": "2027-01-13",
+   "criado_em": "2026-12-22T11:39:51",
+   "alterado_em": "2026-12-22T11:58:51",
+   "alterado_por": "Usuário Demonstração · Engenheiro da obra",
+   "versao": "R00",
+   "enviado_em": "2026-12-22T11:59:03",
+   "enviado_por": "Usuário Demonstração · Engenheiro da obra",
+   "dados_fixos": [
+    {
+     "k": "Cidade / UF",
+     "v": "Ribeirão Preto / SP",
+     "ob": 1
+    },
+    {
+     "k": "Tipo",
+     "v": "Loteamento aberto",
+     "ob": 1
+    },
+    {
+     "k": "Quantidade de lotes",
+     "v": "240",
+     "ob": 1
+    },
+    {
+     "k": "Área total (m²)",
+     "v": "120.000",
+     "ob": 1
+    },
+    {
+     "k": "Área útil (m²)",
+     "v": "67.200",
+     "ob": 1
+    },
+    {
+     "k": "Extensão viária (m)",
+     "v": "2.640",
+     "ob": 0
+    }
+   ]
+  }
+ },
+ "fotos": {
+  "f_900002_2026-12_mxytiefxdg9y8": {
+   "id": "f_900002_2026-12_mxytiefxdg9y8",
+   "ext": "jpg",
+   "rel_id": "900002_2026-12",
+   "nome": "WhatsApp Image 2026-11-25 at 14.24.00.jpeg",
+   "tipo": "image/jpeg",
+   "tam": 1705442,
+   "mod": 1797267942000,
+   "hash": "61f7f64871d8523c1f0fd1712a7babc6d27fa0642333ba949bee5f73913e5192",
+   "w": 4160,
+   "h": 2340,
+   "em": "2026-12-22T11:47:24",
+   "origem": "R00",
+   "sha": "2d69adec6adaa6ae8efb61b8a7e500713b6b3387"
+  },
+  "f_900002_2026-12_mxytes4a5u5n4": {
+   "id": "f_900002_2026-12_mxytes4a5u5n4",
+   "ext": "jpg",
+   "rel_id": "900002_2026-12",
+   "nome": "WhatsApp Image 2026-11-25 at 14.23.59.jpeg",
+   "tipo": "image/jpeg",
+   "tam": 1671738,
+   "mod": 1797267941000,
+   "hash": "5c34756efe0f0c885249e24f29c1e9dfefc823b3656fb4440c997bd71f9d0475",
+   "w": 4160,
+   "h": 2340,
+   "em": "2026-12-22T11:44:35",
+   "origem": "R00",
+   "sha": "d21903705b8b027224ca938fcd00ef14926652cb"
+  },
+  "f_900002_2026-12_mxytekv0qkt9m": {
+   "id": "f_900002_2026-12_mxytekv0qkt9m",
+   "ext": "jpg",
+   "rel_id": "900002_2026-12",
+   "nome": "WhatsApp Image 2026-11-25 at 14.23.59.jpeg",
+   "tipo": "image/jpeg",
+   "tam": 1671738,
+   "mod": 1797267941000,
+   "hash": "5c34756efe0f0c885249e24f29c1e9dfefc823b3656fb4440c997bd71f9d0475",
+   "w": 4160,
+   "h": 2340,
+   "em": "2026-12-22T11:44:26",
+   "origem": "R00",
+   "sha": "d21903705b8b027224ca938fcd00ef14926652cb"
+  },
+  "f_900002_2026-12_mxyteli60rd7k": {
+   "id": "f_900002_2026-12_mxyteli60rd7k",
+   "ext": "jpg",
+   "rel_id": "900002_2026-12",
+   "nome": "WhatsApp Image 2026-11-25 at 14.24.00.jpeg",
+   "tipo": "image/jpeg",
+   "tam": 1705442,
+   "mod": 1797267942000,
+   "hash": "61f7f64871d8523c1f0fd1712a7babc6d27fa0642333ba949bee5f73913e5192",
+   "w": 4160,
+   "h": 2340,
+   "em": "2026-12-22T11:44:27",
+   "origem": "R00",
+   "sha": "2d69adec6adaa6ae8efb61b8a7e500713b6b3387"
+  }
+ },
+ "seq": 7,
+ "rel": {
+  "id": "900002_2026-12",
+  "rascunho_uid": "b0a61722-19e9-45cb-b7cd-273f1c78ae69",
+  "obra_id": 900002,
+  "obra_nome": "Obra Demonstração B",
+  "competencia": "2026-12",
+  "status": "em_analise",
+  "etapa": 8,
+  "etapa_max": 8,
+  "fluxo_etapas": 8,
+  "sem_conferencia": true,
+  "catalogo_disciplinas": 1,
+  "rev": 69,
+  "versao_atual": "R00",
+  "versoes": [
+   {
+    "v": "R00",
+    "enviado_em": "2026-12-22T11:59:03",
+    "enviado_por": "Usuário Demonstração · Engenheiro da obra",
+    "aprovacoes": {},
+    "decisoes": [],
+    "areas": [
+     "Qualidade"
+    ],
+    "motivo": null
+   }
+  ],
+  "chuva": {
+   "1": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "2": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "3": {
+    "mm": 30,
+    "condicao": "praticavel"
+   },
+   "4": {
+    "mm": 0,
+    "condicao": "reflexo"
+   },
+   "5": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "6": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "7": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "8": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "9": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "10": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "11": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "12": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "13": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "14": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "15": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "16": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "17": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "18": {
+    "mm": 0,
+    "condicao": "folga"
+   },
+   "19": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "20": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "21": {
+    "mm": 0,
+    "zero_automatico": true
+   },
+   "22": {
+    "mm": 0,
+    "zero_automatico": true
+   }
+  },
+  "disciplinas": [
+   {
+    "id": "d7",
+    "nome": "Canteiro de obras",
+    "extra": false,
+    "minimo": 1,
+    "pct": 100,
+    "sem_atividade": false,
+    "na": false,
+    "just_sem_evidencia": "",
+    "fotos": [],
+    "base_fisica": {
+     "comp": "2026-11",
+     "pct": 100
+    }
+   },
+   {
+    "id": "d1",
+    "nome": "Terraplenagem",
+    "extra": false,
+    "minimo": 1,
+    "pct": 30,
+    "sem_atividade": false,
+    "na": false,
+    "just_sem_evidencia": "",
+    "fotos": [
+     {
+      "id": "f_900002_2026-12_mxytiefxdg9y8",
+      "desc": "ADASD"
+     }
+    ],
+    "base_fisica": {
+     "comp": "2026-11",
+     "pct": 30
+    }
+   },
+   {
+    "id": "d2",
+    "nome": "Drenagem profunda",
+    "extra": false,
+    "minimo": 1,
+    "pct": null,
+    "sem_atividade": false,
+    "na": false,
+    "just_sem_evidencia": "",
+    "fotos": []
+   },
+   {
+    "id": "d4",
+    "nome": "Abastecimento de água",
+    "extra": false,
+    "minimo": 1,
+    "pct": null,
+    "sem_atividade": false,
+    "na": false,
+    "just_sem_evidencia": "",
+    "fotos": []
+   },
+   {
+    "id": "d3",
+    "nome": "Esgotamento sanitário",
+    "extra": false,
+    "minimo": 1,
+    "pct": null,
+    "sem_atividade": false,
+    "na": false,
+    "just_sem_evidencia": "",
+    "fotos": []
+   },
+   {
+    "id": "d8",
+    "nome": "Drenagem superficial",
+    "extra": false,
+    "minimo": 1,
+    "pct": null,
+    "sem_atividade": false,
+    "na": false,
+    "just_sem_evidencia": "",
+    "fotos": []
+   },
+   {
+    "id": "d5",
+    "nome": "Pavimentação",
+    "extra": false,
+    "minimo": 1,
+    "pct": 40,
+    "sem_atividade": false,
+    "na": false,
+    "just_sem_evidencia": "",
+    "fotos": [],
+    "base_fisica": {
+     "comp": "2026-11",
+     "pct": 40
+    }
+   },
+   {
+    "id": "d9",
+    "nome": "Obras complementares",
+    "extra": false,
+    "minimo": 1,
+    "pct": null,
+    "sem_atividade": false,
+    "na": false,
+    "just_sem_evidencia": "",
+    "fotos": []
+   },
+   {
+    "id": "d10",
+    "nome": "Áreas edificáveis",
+    "extra": false,
+    "minimo": 1,
+    "pct": null,
+    "sem_atividade": false,
+    "na": false,
+    "just_sem_evidencia": "",
+    "fotos": []
+   },
+   {
+    "id": "d6",
+    "nome": "Rede elétrica",
+    "extra": false,
+    "minimo": 1,
+    "pct": null,
+    "sem_atividade": false,
+    "na": false,
+    "just_sem_evidencia": "",
+    "fotos": []
+   },
+   {
+    "id": "d11",
+    "nome": "Arborização urbana",
+    "extra": false,
+    "minimo": 1,
+    "pct": null,
+    "sem_atividade": false,
+    "na": false,
+    "just_sem_evidencia": "",
+    "fotos": []
+   },
+   {
+    "id": "d12",
+    "nome": "Obra de lançamento",
+    "extra": false,
+    "minimo": 1,
+    "pct": 100,
+    "sem_atividade": false,
+    "na": false,
+    "just_sem_evidencia": "",
+    "fotos": [],
+    "base_fisica": {
+     "comp": "2026-11",
+     "pct": 100
+    }
+   }
+  ],
+  "visao": [
+   {
+    "id": "f_900002_2026-12_mxytes4a5u5n4",
+    "desc": "VISÃO GERAL DA OBRA"
+   }
+  ],
+  "visao_excecao": "",
+  "avulsas": [
+   {
+    "id": "f_900002_2026-12_mxytekv0qkt9m"
+   },
+   {
+    "id": "f_900002_2026-12_mxyteli60rd7k"
+   }
+  ],
+  "avulsas_ok": false,
+  "sem_avulsas": false,
+  "conferido": null,
+  "pdf": null,
+  "devolutiva": [],
+  "historico": [
+   {
+    "quando": "2026-12-22T11:39:51",
+    "quem": "Usuário Demonstração · Engenheiro da obra",
+    "acao": "Relatório iniciado"
+   },
+   {
+    "quando": "2026-12-22T11:59:03",
+    "quem": "Usuário Demonstração · Engenheiro da obra",
+    "acao": "Enviado para análise (R00)"
+   }
+  ],
+  "prazo_inicial": "2027-01-13",
+  "criado_em": "2026-12-22T11:39:51",
+  "alterado_em": "2026-12-22T11:59:04",
+  "alterado_por": "Usuário Demonstração · Engenheiro da obra",
+  "primeiro_envio": "2026-12-22T11:59:03",
+  "revisao_de": null,
+  "motivo_revisao": null,
+  "_git": "b68eb2d6-2cfe-4b0e-b530-a456d158c7b4"
+ }
+}
