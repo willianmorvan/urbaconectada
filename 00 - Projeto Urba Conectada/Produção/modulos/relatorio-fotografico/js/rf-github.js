@@ -375,6 +375,59 @@ window.iniciarGitRF=function (RF, local) {
     return RF.pendenteSalvar||RF.subindo||RF.enviando||RF.confirmando||RF.s.rev||
       (RF.s.aba==='rel'&&RF.s.passo>1)||document.querySelector('.modal,dialog[open]');
   }
+  // Um espelho é uma cópia de leitura. Um índice mais novo pode ter removido
+  // a publicação mesmo sem acrescentar outra. Não tocar em edições independentes.
+  async function retirarEspelho(id,p) {
+    return travaRel(id,async()=>{
+      if(pacotes.get(id)!==p || gravando || ocupado())return false;
+      const nome=id+'.json', salvo=await lerJ(espelho,nome);
+      if(salvo?.rel?._git===p.rel._git && salvo.seq===p.seq)
+        await (await dirDe(espelho)).removeEntry(nome);
+      pacotes.delete(id);
+      for(const k of Object.keys(p.fotos))if(imagens.get(k)?.id===id)imagens.delete(k);
+      for(const v of p.rel.versoes)miniaturas.delete(pastaVersao(id,v.v));
+      atualizarTela=true;
+      return true;
+    });
+  }
+
+  // Limpeza pontual do teste de 17/12. Verificar a origem do envio A e a
+  // assinatura do rascunho B, pois a mesma competência pode ser usada de novo.
+  async function limparTesteDezembro() {
+    if(!window.UCDEMO || !RF.arm?.teste || RF._raizTeste)return;
+    const a='900001_2026-12', b='900002_2026-12';
+    const origem='2f896911-db41-4c38-9474-c8950df57105';
+    const p=pacotes.get(a);
+    if(p?.rel.rascunho_uid===origem && [3,4].includes(p.seq) &&
+       p.rel.status==='em_analise' && p.rel.versao_atual==='R00' && !p.rel.aprovado_em) {
+      await retirarEspelho(a,p);
+      ultimoIndice=Math.max(ultimoIndice,5);
+    }
+    for(const id of [a,b])await travaRel(id,async()=>{
+      if(pacotes.has(id))return;
+      const nome=id+'.json', r=await lerJ(['relatorios'],nome);
+      if(!r || r.id!==id || id!==r.obra_id+'_'+r.competencia ||
+         r.status!=='rascunho' || r._git || r.versoes?.length || r.versao_atual ||
+         r.primeiro_envio || r.revisao_de || r.aprovada || r.aprovado_em)return;
+      if(id===a){
+        if(r.rascunho_uid!==origem || !(r.alterado_em<='2026-12-17T17:38:25'))return;
+      }else if(r.obra_nome!=='Obra Demonstração B' ||
+               r.alterado_por!=='Usuário Demonstração · Engenheiro da obra' ||
+               !/^2026-12-17T17:35:[0-5]\d$/.test(r.alterado_em))return;
+      let vd;
+      try{vd=await dirDe(['versoes']);}catch(e){if(e.name!=='NotFoundError')throw e;}
+      if(vd)for await(const f of vd.values())if(f.name.startsWith(id+'_R'))return;
+      const fotos=new Set(RF.idsFotos(r));
+      await (await dirDe(['relatorios'])).removeEntry(nome);
+      for(const k of fotos){
+        if(!k.startsWith('f_'+id+'_') || !/^f_[\w-]+$/.test(k))continue;
+        await original.del('foto',k);
+        await original.del('fmeta',k);
+        delete RF.fm[k];
+      }
+    });
+  }
+
   async function atualizar(manual=false){
     if(gravando||lendo||(!manual&&document.hidden))return;
     lendo=true;
@@ -390,7 +443,8 @@ window.iniciarGitRF=function (RF, local) {
         novos.push(p);
       }
       if(gravando)return;
-      if(novos.length&&ocupado()){
+      const removidos=[...pacotes].filter(([id,p])=>p.seq<idx.seq && !Object.hasOwn(idx.relatorios,id));
+      if((novos.length||removidos.length)&&ocupado()){
         const msg='Há alterações no GitHub. Volte à lista para atualizar.';
         if(ultimoAviso!==msg||manual)RF.msg(msg,'aviso');
         aviso('GitHub · Atualização pendente',true);ultimoAviso=msg;return;
@@ -404,12 +458,13 @@ window.iniciarGitRF=function (RF, local) {
         if(gravando||ocupado())return;
         await guardar(p);atualizarTela=true;
       }
+      for(const [id,p] of removidos)await retirarEspelho(id,p);
       ultimoIndice=Math.max(ultimoIndice,idx.seq);
       if(atualizarTela&&!ocupado()&&!gravando){await RF.render();atualizarTela=false;}
       if(gravando)return;
       intervalo=20000;ultimoAviso='';
       aviso('GitHub · Atualizado às '+hora());
-      if(manual)RF.msg(novos.length?'Relatórios atualizados.':'A consulta está atualizada.');
+      if(manual)RF.msg((novos.length||removidos.length)?'Relatórios atualizados.':'A consulta está atualizada.');
     }catch(e){
       if(gravando)return;
       intervalo=e.espera?300000:60000;
@@ -431,6 +486,8 @@ window.iniciarGitRF=function (RF, local) {
         }catch(_){/* Se a cópia local não abrir, buscar o registro no GitHub. */}
       }
     }catch(_){/* O navegador pode estar sem espaço para cópias. */}
+    try {await limparTesteDezembro();}
+    catch(e){RF.msg('Não foi possível concluir a limpeza das cópias de teste neste navegador.','aviso');}
     painel=document.createElement('div');painel.className='rf-git-barra';
     painel.innerHTML='<span role="status">GitHub · Consultando…</span><button type="button">Atualizar</button><button type="button">Autorizar gravação</button>';
     const [status,botao,auth]=painel.children;
