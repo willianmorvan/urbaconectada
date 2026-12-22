@@ -1053,13 +1053,20 @@ function atualizarStatusFotos(rel){
 }
 /* ---------- etapa 5: visão geral (RF-05) ---------- */
 RF.legendaVisao = (f,i) => RF.maiusculo(String(f?.desc||'').trim()||(i===0?'VISÃO GERAL DA OBRA':'VISTA COMPLEMENTAR DA OBRA'));
+// Data de inclusão da foto no relatório, independente da competência e do envio para análise.
+RF.dataEnvioVisao = foto => {
+  const em = RF.fm[foto.id]?.em;
+  if (!em || !Number.isFinite(Date.parse(em))) return 'Data de envio indisponível';
+  const [data,hora] = fmtDH(em).split(' ');
+  return 'Enviada em '+data+' às '+hora;
+};
 RF.limiteVisao = (rel,q) => Math.max(0,Math.min(q,2-rel.visao.length));
 function p5(rel) {
   const dup=RF.duplicadas(rel),ro=RF.somenteLeitura(rel),q=rel.visao.length;
   const cam='<svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 13h10m-5-5v10m23-5h10m-5-5v10M10 13l9 8m19-8-9 8M17 21h14v12H17zM21 33v5h6v-5"/><circle cx="24" cy="27" r="2"/><path d="M7 40l8-5m26 5-8-5"/></svg>';
   const slots=Array.from({length:Math.max(2,q)},(_,i)=>{
     const f=rel.visao[i],titulo=i===0?'Foto principal':i===1?'Foto complementar':'Foto excedente';
-    if(f)return '<article class="rf-aerea-slot preenchida"><div class="rf-aerea-slot-top"><div><b>'+titulo+'</b><small>'+esc(RF.legendaVisao(f,i))+'</small></div><span class="rf-aerea-check">✓ Adicionada</span></div>'+cartaoFoto(rel,'v:',i,f,false,dup)+'</article>';
+    if(f)return '<article class="rf-aerea-slot preenchida"><div class="rf-aerea-slot-top"><div><b>'+titulo+'</b><small>'+esc(RF.legendaVisao(f,i))+'</small></div><span class="rf-aerea-check">'+esc(RF.dataEnvioVisao(f))+'</span></div>'+cartaoFoto(rel,'v:',i,f,false,dup)+'</article>';
     return '<article class="rf-aerea-slot"><div class="rf-aerea-slot-top"><div><b>'+titulo+'</b><small>'+(i===0?'Panorama de toda a obra':'Outro ângulo da obra · opcional')+'</small></div><span class="rf-aerea-num">'+(i+1)+'/2</span></div><div class="rf-aerea-drop '+(ro?'readonly':'')+'" '+(!ro?'data-drop-fotos="v:"':'')+'>'+cam+'<strong>'+(ro?'Sem foto cadastrada':'Arraste uma foto aérea')+'</strong>'+(!ro?'<span>ou escolha no computador</span><button class="btn pri" type="button" data-add="v:">Selecionar '+(q===0&&i===0?'fotos':'foto')+'</button>':'')+'</div></article>';
   }).join('');
   const exc=!q?'<details class="rf-aerea-excecao" '+(rel.visao_excecao?'open':'')+'><summary>Não tenho fotos aéreas neste mês</summary><label class="cp" for="visExc">Motivo</label><textarea id="visExc" rows="2" placeholder="Ex.: DRONE INDISPONÍVEL NESTE MÊS">'+esc(rel.visao_excecao||'')+'</textarea></details>':'';
