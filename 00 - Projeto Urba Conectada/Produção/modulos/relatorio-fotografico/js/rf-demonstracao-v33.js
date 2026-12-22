@@ -524,6 +524,7 @@ function desenharAbas() {
   $('#abas').innerHTML = ABAS.filter(a => a[2].includes(RF.perfil())).map(a => `<button data-aba="${a[0]}" class="${RF.s.aba === a[0] ? 'ativa' : ''}">${a[1]}</button>`).join('');
 }
 async function render() {
+  if (guiado) return guiado();
   if (RF.s.aba !== 'rel' || RF.s.passo !== 1) RF.s.mesManual = null;
   if (RF.s.aba !== 'acomp') RF.s.fa = null;
   if (RF.s.aba !== 'consulta' && RF.s.origem !== 'consulta') RF.s.fc = null;
@@ -548,7 +549,7 @@ async function carregarAnt(rel) {
   const editavel=!RF.somenteLeitura(rel);
   if (await RF.prepararEvolucao(rel,editavel)) {
     RF.pendenteSalvar=true;
-    RF.msg('Evolução física atualizada com os percentuais anteriores. Confira a etapa 4.');
+    if (!guiado) RF.msg('Evolução física atualizada com os percentuais anteriores. Confira a etapa 4.');
   }
 }
 
@@ -1386,5 +1387,7 @@ RF.iniciar = async function () {
   document.addEventListener('visibilitychange', conferirData);
   setInterval(conferirData, 60000);
 };
+// A tela guiada usa as mesmas regras, rascunhos e operações de envio.
+const guiado = window.criarRelatorioGuiado?.(RF, { limiteDe, avaliarReflexo });
 RF.iniciar().catch(e=>{ const a=$('#app'); if(a){a.style.display='';a.textContent='Não foi possível iniciar o relatório de demonstração: '+(e.message||e);} console.error(e); });
 })();

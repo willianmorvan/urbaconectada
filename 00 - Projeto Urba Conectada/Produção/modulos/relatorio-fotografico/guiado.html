@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<!-- MRV-CLASSIFICACAO: USO-INTERNO -->
+<head>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://api.github.com/repos/willianmorvan/urbaconectada/ https://raw.githubusercontent.com/willianmorvan/urbaconectada/; form-action 'none'; object-src 'none'">
+<script src="../../../demo-v15-fotos.js"></script>
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="mrv-classificacao" content="uso-interno">
+<title>Relatório guiado | Urba</title>
+<link rel="icon" type="image/svg+xml" href="../../../Planejamento%20e%20Controle/assets/favicon-urba.svg">
+
+<link rel="stylesheet" href="css/rf.css?v=23">
+
+<link rel="stylesheet" href="css/rf-github.css?v=1">
+<link rel="stylesheet" href="css/guiado.css?v=1">
+</head>
+<body>
+<div id="msgs" role="status" aria-live="polite"></div>
+<div hidden>
+  <div id="abas"></div>
+  <div class="perfil"><select id="perfil" aria-label="Perfil"><option value="engenheiro">Engenheiro</option><option value="gestor">Gestor</option><option value="qualidade">Qualidade</option><option value="pc">Planejamento e Controle</option></select></div>
+</div>
+<main>
+  <div id="app"><p role="status">Buscando o próximo relatório…</p></div>
+  <details id="sincronia"><summary>Sincronização</summary><span id="heroSub"></span></details>
+</main>
+<dialog id="pergunta" aria-labelledby="perguntaTitulo"></dialog>
+<script src="../../../Planejamento%20e%20Controle/js/acesso-pastas-demo-v2.js"></script><script src="../../../Planejamento%20e%20Controle/js/acesso-login.js"></script>
+<script src="js/rf-github.js?v=3"></script>
+<script src="js/guiado.js?v=1"></script>
+<script src="js/rf-demonstracao-v33.js?v=11"></script>
+<script src="js/rf-gestao-demonstracao-v33.js?v=7"></script>
+</body>
+</html>

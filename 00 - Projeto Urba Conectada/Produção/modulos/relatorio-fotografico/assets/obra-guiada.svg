@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 166" fill="none">
+  <defs>
+    <g id="arvore">
+      <path d="M-12-22C-12-34-6-51 0-51S12-34 12-22C12-5-12-5-12-22" fill="#75ab86"/>
+      <path d="M0 0v-33m0 12 5-6m-5 12-6-6" stroke="#154c41" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="casa">
+      <path d="M0 0v-36l23-17 23 17V0" fill="#fffdf6"/>
+      <path d="M46 0v-36h33V0" fill="#d0e6d9"/>
+      <path d="m23-53 22 18h38L61-53Z" fill="#30715e"/>
+      <path d="M-3-34 23-54l24 19" stroke="#194b40" stroke-linecap="round" stroke-width="4"/>
+      <path d="M8-28h13v11H8zm22 28v-25h10V0M54-27h9v11h-9zm14 0h7v11h-7z" fill="#21584e"/>
+      <path d="M9-27h11v5H9z" fill="#f6a93b"/>
+    </g>
+  </defs>
+  <circle cx="180" cy="70" r="44" fill="#ffdf94"/>
+  <g stroke="#adcac0" stroke-width="2" stroke-linecap="round"><path d="M9 68h13q9-18 24-5 8-3 11 5h17M195 23h10q5-13 18-7 6-2 10 7h13"/></g>
+  <path fill="#dceae0" d="M8 132Q90 58 155 103q47-29 99-9v44H8Z"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M84 117V27h10v90m-9-6 8-12-8-11 8-11-8-11 8-11-8-11 8-11M59 32 88 8l82 24M89 8v24" stroke="#ce7c2b" stroke-width="2.5"/>
+    <path d="M48 32h132v9H48z" fill="#f5a438"/>
+    <path d="M54 36h119" stroke="#fff5c8" stroke-width="2" stroke-dasharray="5 7"/>
+    <path d="M48 40h18v12H48zM95 42h16v15H95z" fill="#255c50"/>
+    <path d="M100 45h8v7h-8z" fill="#c4e7d8"/>
+    <path d="M153 42v20l-4 6 4 5 4-5-4-6m0 11q0 7 4 3" stroke="#265849" stroke-width="1.8"/>
+  </g>
+  <use href="#arvore" transform="translate(43 138) scale(1.24)"/>
+  <use href="#arvore" transform="translate(229 138) scale(1.04)"/>
+  <use href="#casa" transform="translate(140 137) scale(.94)"/>
+  <use href="#casa" transform="translate(68 141) scale(1.21)"/>
+  <path d="M17 143q4-14 17-10c6-17 24-16 29 0q17-5 21 10Zm156 0q3-11 15-8c8-21 29-20 35-5q15-4 18 13Z" fill="#417d64"/>
+  <path d="M9 143h241m-190 9h64m9 0h17m53 0h23" stroke="#265749" stroke-linecap="round" stroke-width="2.4"/>
+</svg>
